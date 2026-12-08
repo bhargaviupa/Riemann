@@ -28,9 +28,9 @@ precisely because σ≥½. Also ψ(x)=Σe^{-πn²x}≤Σe^{-πnx}≤e^{-πx}/(1�
 Put a=σ/2≥¼. If a≤1, Γ(a)≤Γ(¼)<4 (Γ decreases on (0,1]). If a>1, use
 t^{a−1}e^{-t/2}≤(2(a−1)/e)^{a−1}≤(2a)^{a} to get Γ(a)≤2(2a)^a=2σ^{σ/2}. So for
 σ≥½ and |s|≥2, |ξ(s)|≤½+(3/2)|s|²·(4+2|s|^{|s|/2})≤A exp(|s|log|s|).
-For σ<½ use ξ(s)=ξ(1−s), where Re(1−s)>½ and |1−s|≤|s|+1≤(3/2)|s|; since
-log((3/2)|s|)≤2log|s| for |s|≥2, we get (3/2)|s|·2log|s|·(…)≤3|s|log|s|, so the
-bound holds with exponent 4|s|log|s| (and any constant absorbed into A). ∎
+For σ<½ use ξ(s)=ξ(1−s) with Re(1−s)>½ and |1−s|≤|s|+1≤(3/2)|s|: by the case already proved,
+|ξ(s)|≤A exp((3/2)|s|·log((3/2)|s|))≤A exp(3|s|log|s|), because log((3/2)|s|)≤2log|s| for |s|≥2.
+So the bound holds in all cases with exponent 4|s|log|s|. ∎
 
 ## Lemma 4 (infinitely many zeros)
 ξ has infinitely many zeros, and has order exactly 1.

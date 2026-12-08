@@ -26,7 +26,8 @@ Log-derivative of the equation written as ζ(s)=2(2π)^{s−1}sin(πs/2)Γ(1−s
 For Re z≥1: |dig(z)|≤C log(|z|+2).
 *Proof.* G4: dig(z)=−γ_E+Σ_{n≥1}(z−1)/(n(n+z−1)). For Re(z−1)≥0, |n+z−1|≥(n+|z−1|)/√2, so
 the sum is ≤√2Σ_n|z−1|/(n(n+|z−1|))=√2Σ_n(1/n−1/(n+|z−1|))=√2(dig(1+|z−1|)+γ_E)=O(log(|z|+2))
-(dig is real increasing; dig(y)≤log y for y≥1 by G7/A5). ∎
+(for a≥0 the sum Σ(1/n−1/(n+a)) increases with a and equals H_a≤1+log a at integers, so it is
+≤1+log(a+2)). ∎
 
 ## Lemma 8.2 (partial fractions for ζ'/ζ)
 Uniformly for −1≤σ≤2, |t|≥2:  ζ'/ζ(s)=Σ_{|t−γ|<1}1/(s−ρ)+O(log|t|).
@@ -35,7 +36,7 @@ Uniformly for −1≤σ≤2, |t|≥2:  ζ'/ζ(s)=Σ_{|t−γ|<1}1/(s−ρ)+O(log
 Also ξ'/ξ(s)=1/s+1/(s−1)−½logπ+½dig(s/2)+ζ'/ζ(s). Hence
  ζ'/ζ(s)=Σ_ρ[1/(s−ρ)−1/(s₀−ρ)]−½dig(s/2)+½dig(s₀/2)−(1/s+1/(s−1))+(1/s₀+1/(s₀−1))+ζ'/ζ(s₀).
 Here ζ'/ζ(s₀)=O(1) (σ=2), 1/s-terms are O(1), and dig(s/2),dig(s₀/2)=O(log|t|) (Re(s/2)≥−½:
-use dig(z)=dig(z+1)−1/z, then 8.1). For |t−γ|≥1: |1/(s−ρ)−1/(s₀−ρ)|≤3/(t−γ)², and by file 04
+use dig(z)=dig(z+2)−1/z−1/(z+1), then 8.1 with Re(z+2)≥1). For |t−γ|≥1: |1/(s−ρ)−1/(s₀−ρ)|≤3/(t−γ)², and by file 04
 Cor. 1 the zeros with k≤|t−γ|<k+1 number O(log(|t|+k)); so Σ≤CΣ_k log(|t|+k)/k²=O(log|t|).
 For |t−γ|<1: |s₀−ρ|≥1, those terms total O(#)=O(log|t|). ∎
 
@@ -59,7 +60,7 @@ boundary. Residues of (−ζ'/ζ)(s)x^s/s inside:
  s=0: x^s/s has a simple pole and ζ(0)≠0, ζ'/ζ(0)=log2π (8.0): residue −log2π.
 **3. Estimates.** Left side σ=−U: |ζ'/ζ|≤C log(U+|t|+2) there (distance ½ from the trivial
 zeros keeps cot bounded), so |∫|≤x^{-U}C∫_{-T}^{T}log(U+|t|+2)/(U+|t|)dt≤Cx^{-U}log²(U+T)→0 as
-M→∞ (x>1). Horizontal sides: ≤(1/2π)(1/T)[∫_{−1}^{c}C'log²T·x^σdσ+∫_{−∞}^{−1}C log(|σ|+T+2)x^σdσ]
+M→∞ (x>1). Horizontal sides (for 2≤σ≤c, if c>2, use |ζ'/ζ(s)|≤−ζ'/ζ(2)): ≤(1/2π)(1/T)[∫_{−1}^{c}C'log²T·x^σdσ+∫_{−∞}^{−1}C log(|σ|+T+2)x^σdσ]
 =O(x log²T/(T log x)+log T/(Tx log x)) → 0 as n→∞.
 Letting M→∞ then n→∞:
  Ψ0(x)=x−lim_nΣ_{|γ|<T_n}x^ρ/ρ−log2π+Σ_{k≥1}x^{-2k}/(2k), and Σ_kx^{-2k}/(2k)=−½log(1−x^{-2}).

@@ -16,7 +16,20 @@ log M(σ) is convex: M(σ)≤M(a)^{(b−σ)/(b−a)}M(b)^{(σ−a)/(b−a)}.
 |g|=|f|M(a)^{-(b−σ)/(b−a)}M(b)^{-(σ−a)/(b−a)}, so |g|≤1 on both lines and g is bounded;
 PL1 gives |g|≤1. ∎
 
-## PL3 (consequence used for ζ; made precise in H.lind)
-If |f|≤C₁|t|^{k₁} on σ=a and ≤C₂|t|^{k₂} on σ=b (|t|≥1), f of finite order in the strip,
-then |f(σ+it)|≪|t|^{k₁(b−σ)/(b−a)+k₂(σ−a)/(b−a)} (apply PL2 to f(s)(s−c₀)^{-k(s)}-type
-linear interpolation of exponents; details when used).
+## PL3 (half-strip, polynomial growth: interpolation of exponents)
+Let f be holomorphic in a<σ<b, t>1, continuous on the closure, with |f(s)|≤At^K there, and
+|f(a+it)|≤Ct^{k₁}, |f(b+it)|≤Ct^{k₂} for t≥1. Then |f(σ+it)|≤C't^{k(σ)} for t≥1, where
+k(σ)=k₁(b−σ)/(b−a)+k₂(σ−a)/(b−a).
+*Proof.* Let k(s)=k₁+(k₂−k₁)(s−a)/(b−a) (complex-linear) and F(s)=f(s)exp(−k(s)log(−is)), principal
+log (for t≥1, −is=t−iσ lies in the right half-plane). Then
+Re[k(s)log(−is)]=k(σ)log|s|+((k₂−k₁)/(b−a))·t·arctan(σ/t), and |t arctan(σ/t)|≤|σ|. Hence
+c₀|f||s|^{-k(σ)}≤|F|≤c₀^{-1}|f||s|^{-k(σ)} with c₀>0 depending only on a,b,k₁,k₂, and t≤|s|≤(1+|a|+|b|)t.
+So F is bounded by some M on the three boundary pieces (σ=a, σ=b, t=1) and |F|≤A't^{K'} inside. For
+ε>0 put F_ε=F·e^{iεs}: |e^{iεs}|=e^{−εt}≤1, and F_ε→0 as t→∞. Maximum modulus on [a,b]×[1,T], T
+large: |F_ε|≤M; let ε→0: |F|≤M. ∎
+
+## PL4 (Hadamard's three circles)
+Let f be holomorphic on r₁≤|z|≤r₃, M(r)=max_{|z|=r}|f|. For r₁<r₂<r₃:
+ M(r₂)≤M(r₁)^{1−a}M(r₃)^{a}, a=log(r₂/r₁)/log(r₃/r₁).
+*Proof.* g(w)=f(e^w) is bounded, continuous on log r₁≤Re w≤log r₃ and holomorphic inside, with
+sup_{Re w=log r}|g|=M(r). Apply PL2. ∎

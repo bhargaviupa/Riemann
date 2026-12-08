@@ -23,11 +23,14 @@ of ζ there would be a pole of 1/ζ. ∎
 Zeros ρ of ξ, w_ρ=1−1/ρ. Define λ_n=lim_{T→∞}Σ_{|γ|<T}[1−w_ρ^n] (symmetric sum).
 
 **Lemma E1.3 (absolutely convergent form).** λ_n=nλ₁+Σ_ρ[1−w_ρ^n−n(1−w_ρ)], the last sum
-absolutely convergent, and λ₁=Σ_ρRe(1/ρ)=1+γ_E/2−½log4π>0 (file 02).
-*Proof.* 1−w=1/ρ, so Σ_{|γ|<T}[1−w^n]=nΣ_{|γ|<T}1/ρ+Σ_{|γ|<T}[1−w^n−n(1−w)]. For |ρ|≥2,
-|1−w|≤½ and with u=1−w=1/ρ one has w=1−u and 1−w^n−nu=−Σ_{k≥2}C(n,k)(−u)^k, so
-|1−w^n−n(1−w)|≤Σ_{k≥2}C(n,k)|u|^k≤½n²|u|²(1+|u|)^{n−2}≤½n²|ρ|^{-2}max(1,|w|)^{n}·e^{n/|ρ|}-type
-bound; for |ρ|≥n this is ≤n²|ρ|^{-2}, and the finitely many |ρ|<n are finite terms. So the series converges absolutely, and Σ|ρ|^{-2}<∞ (file 02). ∎
+absolutely convergent, with the uniform bound
+ |1−w^n−n(1−w)|≤½n²·max(1,|w|)^n/|ρ|²  for every zero ρ,
+and λ₁=Σ_ρRe(1/ρ)=1+γ_E/2−½log4π>0 (file 02, Prop. 5).
+*Proof.* 1−w=1/ρ, so Σ_{|γ|<T}[1−w^n]=nΣ_{|γ|<T}1/ρ+Σ_{|γ|<T}[1−w^n−n(1−w)]; the first sum tends to
+λ₁ (symmetric limit, file 02). Since 1−w^j=(1−w)Σ_{i<j}w^i,
+ 1−w^n−n(1−w)=(1−w)Σ_{j=0}^{n−1}(w^j−1)=−(1−w)²Σ_{j=1}^{n−1}Σ_{i=0}^{j−1}w^i,
+whose modulus is ≤|ρ|^{-2}Σ_{j=1}^{n−1}j·max(1,|w|)^{j−1}≤½n²max(1,|w|)^n/|ρ|². As |w_ρ|→1 and
+Σ|ρ|^{-2}<∞ (file 02) the series converges absolutely. ∎
 
 **Theorem E1.4 (Li).** RH ⇔ λ_n≥0 for all n≥1.
 *Proof.* |w_ρ|²=|ρ−1|²/|ρ|²=1+(1−2β)/|ρ|². So |w_ρ|=1 ⇔ β=½, and |w_ρ|→1 as |γ|→∞.
@@ -35,11 +38,10 @@ bound; for |ρ|≥n this is ≤n²|ρ|^{-2}, and the finitely many |ρ|<n are fi
 2(1−cos nφ)≥0, so λ_n≥0 (limit of nonnegative partial sums over symmetric sets).
 (⇐) Suppose RH fails. Zeros pair as ρ,1−ρ (β<½ and β>½); |w_{1−ρ}|=1/|w_ρ|<1 when |w_ρ|>1. Let
 r=max|w_ρ|>1 (the maximum exists: |w|→1), attained by finitely many zeros w_j=re^{iφ_j}, j≤m, and
-choose r'<r such that every other zero has |w|≤r' (possible: only finitely many zeros have
-|w|>1+ε for each ε>0, and if r' would have to exceed 1 anyway we may take r'=max of the remaining
-finitely many values >1 together with 1+ε). By E1.3,
+let r'=max(1, max{|w_ρ|: |w_ρ|<r}); then 1≤r'<r, because for every ε>0 only finitely many zeros
+have |w_ρ|>1+ε (|w_ρ|²=1+(1−2β)/|ρ|²). By E1.3,
  λ_n=nλ₁+Σ_j[1−w_j^n−n(1−w_j)]+Σ_{other}[1−w^n−n(1−w)].
-Third sum: |·|≤½n²r'^nΣ|ρ|^{-2}=O(n²r'^n). Second sum: =−r^nΣ_jcos(nφ_j)+O(n). By Dirichlet's
+Third sum: by E1.3, |·|≤½n²r'^nΣ|ρ|^{-2}=O(n²r'^n). Second sum: =−r^nΣ_jcos(nφ_j)+O(n). By Dirichlet's
 simultaneous approximation, there are infinitely many n with all |nφ_j mod 2π|<π/3, i.e.
 cos(nφ_j)>½. For such n: λ_n≤−½m r^n+O(n²r'^n)+O(n)<0 for n large. ∎
 

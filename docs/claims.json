@@ -73,7 +73,7 @@
   },
   {
    "id": "L0.phragmen",
-   "title": "Phragmen-Lindelof strip theorem and three lines (PL3 interpolation form deferred to H.lind)",
+   "title": "Phragmen-Lindelof (strip, half-strip with polynomial growth), three lines, three circles",
    "level": 0,
    "status": "DONE",
    "deps": [

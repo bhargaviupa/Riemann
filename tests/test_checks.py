@@ -16,3 +16,7 @@ def test_mertens_ineq():
 def test_real_neg(): assert rc.check_real_zeta_negative() < 0
 def test_RvM_path():
     for T, a, b in rc.check_RvM((30.0,)): assert abs(a - b) < 5e-3
+
+def test_asym_fe_and_logderiv0():
+    assert rc.check_asym_FE() < 1e-20
+    a, b = rc.check_zeta_logderiv_at_0(); assert a < 1e-15 and b < 1e-20

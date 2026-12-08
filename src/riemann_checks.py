@@ -148,3 +148,71 @@ if __name__ == "__main__":
     print("max zeta(x), x in (0,1) (<0) :", check_real_zeta_negative())
     print("(T, S via contour path, S via zero count; differ by O(1/T)):")
     for row in check_RvM(): print("  ", row)
+
+
+# ---------------- file 05 checks ----------------
+from mpmath import zetazero as _zz
+
+def Psi0(x):
+    tot = mpf(0)
+    for n in range(2, int(x) + 1):
+        for p in primes_upto_small(n):
+            q = p
+            while q <= n:
+                if q == n: tot += log(p)
+                q *= p
+    return tot
+
+def primes_upto_small(n):
+    return [p for p in range(2, n + 1) if all(p % d for d in range(2, int(p ** .5) + 1)) and n % p == 0]
+
+def Psi_direct(x):
+    s = mpf(0); n = 2
+    while n < x:
+        for p in range(2, n + 1):
+            if n % p == 0:
+                m = n
+                while m % p == 0: m //= p
+                if m == 1: s += log(p)
+                break
+        n += 1
+    return s
+
+def explicit(x, nzeros):
+    x = mpf(x)
+    zs = sum(2 * ((x ** zetazero(k)) / zetazero(k)).real for k in range(1, nzeros + 1))
+    return x - zs - log(2 * pi) - log(1 - x ** -2) / 2
+
+def check_explicit(xs=(10.5, 30.3, 100.7), counts=(25, 100, 200)):
+    out = []
+    for x in xs:
+        exact = Psi_direct(x)
+        out.append((x, float(exact), [float(abs(explicit(x, k) - exact)) for k in counts]))
+    return out
+
+def check_zeta_logderiv_at_0():
+    return abs(mp.diff(zeta, 0) / zeta(0) - log(2 * pi)), abs(zeta(0) + mpf(1) / 2)
+
+def check_asym_FE(s=mpc("0.3", "2.5")):
+    return abs(zeta(1 - s) - 2 * (2 * pi) ** (-s) * mp.cos(pi * s / 2) * gamma(s) * zeta(s))
+
+def check_partial_fractions(t=60.0, sig=0.3):
+    s = mpc(sig, t)
+    lhs = mp.diff(zeta, s) / zeta(s)
+    k = 1; part = mpc(0)
+    while True:
+        r = zetazero(k)
+        if r.imag > t + 1: break
+        if r.imag > t - 1: part += 1 / (s - r) + 1 / (s - r.conjugate())  # both rho and rho-bar if near
+        k += 1
+    # only zeros with 0<gamma give |t-gamma|<1; conjugates have gamma<0 so |t-(-gamma)|>1 for t>2
+    part = sum(1 / (s - zetazero(j)) for j in range(1, k) if abs(t - zetazero(j).imag) < 1)
+    return abs(lhs - part), float(log(t))
+
+if __name__ == "__main__":
+    print("\n-- file 05 --")
+    print("zeta'/zeta(0)-log2pi, zeta(0)+1/2:", check_zeta_logderiv_at_0())
+    print("asymmetric FE error     :", check_asym_FE())
+    print("partial fractions |diff|, log t:", check_partial_fractions())
+    print("explicit formula (x, Psi0(x), |err| with 25/100/200 zeros):")
+    for r in check_explicit(): print("  ", r)

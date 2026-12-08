@@ -145,15 +145,17 @@
   },
   {
    "id": "R.05",
-   "title": "Explicit formula for psi(x), J(x), pi(x) (R7,R8,R10)",
+   "title": "Explicit formula for Psi(x) (von Mangoldt); symmetric-truncation statement closes R10",
    "level": 1,
-   "status": "TODO",
+   "status": "DONE",
    "deps": [
     "R.02",
     "R.04",
-    "L0.mellin"
+    "L0.mellin",
+    "L0.gamma",
+    "R.03"
    ],
-   "file": null
+   "file": "docs/05-explicit-formula.md"
   },
   {
    "id": "R.06",
@@ -437,6 +439,16 @@
    "status": "OPEN",
    "deps": [
     "Q.hp"
+   ],
+   "file": null
+  },
+  {
+   "id": "R.05b",
+   "title": "Riemann's J(x) and pi(x) formulas via Li(x^rho)",
+   "level": 1,
+   "status": "TODO",
+   "deps": [
+    "R.05"
    ],
    "file": null
   }

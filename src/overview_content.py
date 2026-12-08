@@ -48,7 +48,7 @@ CHAPTERS = [
    "Truncated form with explicit remainder: Ψ(x) = x − Σ_{|γ|≤T} x^ρ/ρ + O(x log²(xT)/T). This is the version used for error terms.",
    "Riemann's own form: J(x) = Li(x) − Σ_ρ Li(x^ρ) − log 2 + ∫_x^∞ dt/(t(t²−1) log t), and π(x) = Σ μ(n)/n · J(x^(1/n))."],
   checked="With 1000 zeros, π(1000.5) from the formula is 167.99 (true value 168). Truncated sums converge to Ψ(x) at the predicted rate.",
-  gap="The constant −log 2 in Riemann's J-formula is confirmed numerically but our derivation of it is not complete (node R.05b is marked partial)."),
+  gap="None internal. The constant −log 2 is log ξ(0): it is obtained by transforming each term of the formula, matching it against the Hadamard product, and continuing the resulting identity of entire functions to s = 0 (Theorem 11′)."),
 
  dict(id="pnt", years="1896 – 1899", title="The prime number theorem and the zero-free region",
   nodes=["R.03", "R.06", "H.zfree", "R.06b"], files=["docs/03-no-zeros-on-re-s-equals-1.md", "docs/06-prime-number-theorem.md", "docs/H1-zero-free-region.md"],
@@ -187,7 +187,6 @@ HONEST = [
 ]
 
 STILL_OPEN_INTERNAL = [
- ("R.05b", "Derive the constant −log 2 in Riemann's formula for J(x)."),
  ("R.07", "Prove the Riemann–Siegel formula with its first correction term (saddle-point analysis)."),
  ("H.hl, H.sel, H.lev, H.con", "Turn the outlines for zeros on the line into full proofs, starting with the mean square of ζ on the line."),
  ("H.lit", "Littlewood's sign-change theorem for π(x) − Li(x)."),

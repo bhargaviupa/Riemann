@@ -7,7 +7,7 @@
 | 1737 | Euler | Euler product; divergence of sum 1/p | L0.euler (DONE) | H |
 | 1859 | Riemann | ★ Memoir: continuation, functional equation, xi, explicit formula for J(x), conjecture on zeros | R.01 (DONE), R.02 (DONE), R.05 (DONE), E.rh (OPEN) | H |
 | 1893 | Hadamard | ★ Factorization of entire functions; proves product formula for xi | L0.hadamard (DONE), R.02 (DONE) | H |
-| 1895 | von Mangoldt | Proves Riemann's explicit formula (Chebyshev psi form) | R.05 (DONE), R.05t (DONE), R.05b (PARTIAL) | H |
+| 1895 | von Mangoldt | Proves Riemann's explicit formula (Chebyshev psi form) | R.05 (DONE), R.05t (DONE), R.05b (DONE) | H |
 | 1896 | Hadamard; de la Vallee Poussin | ★ Independently prove zeta(1+it)!=0 and hence the prime number theorem | R.03 (DONE), R.06 (DONE) | H |
 | 1899 | de la Vallee Poussin | Zero-free region and error term in PNT | H.zfree (DONE), R.06b (DONE) | H |
 | 1901 | von Koch | RH <=> pi(x)=Li(x)+O(sqrt(x) log x) | E.psi (DONE), E.psi_conv (DONE) | H |

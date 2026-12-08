@@ -455,12 +455,13 @@
   },
   {
    "id": "R.05b",
-   "title": "Riemann's J(x), pi(x) formulas: proved up to identification of the constant (-log 2), which is verified numerically only",
+   "title": "Riemann's J(x), pi(x) formulas including the constant -log 2 = log xi(0) (Theorems 11, 11')",
    "level": 1,
-   "status": "PARTIAL",
+   "status": "DONE",
    "deps": [
     "R.05",
-    "R.05t"
+    "R.05t",
+    "R.02"
    ],
    "file": "docs/05b-truncated-explicit-formula-and-J.md"
   },

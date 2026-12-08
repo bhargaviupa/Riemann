@@ -42,7 +42,7 @@ graph TD
   Q_bk["Q.bk<br/>Berry-Keating (1999): H=xp semiclassics reproduc"]:::todo
   Q_moments["Q.moments<br/>Keating-Snaith (2000): moments of zeta vs charac"]:::todo
   Q_bbm["Q.bbm<br/>Bender-Brody-Muller (2017) PT-symmetric Hamilton"]:::open
-  R_05b["R.05b<br/>Riemann's J(x), pi(x) formulas: proved up to ide"]:::cited
+  R_05b["R.05b<br/>Riemann's J(x), pi(x) formulas including the con"]:::done
   R_06b["R.06b<br/>PNT with error term x*exp(-c sqrt(log x)) from z"]:::done
   E_psi_conv["E.psi_conv<br/>Psi(x)-x=O(x^theta) => no zeros with Re>theta (s"]:::done
   E_mert_conv["E.mert_conv<br/>M(x)=O(x^theta) => no zeros with Re>theta (Merte"]:::done
@@ -147,6 +147,7 @@ graph TD
   Q_hp --> Q_bbm
   R_05 --> R_05b
   R_05t --> R_05b
+  R_02 --> R_05b
   R_05t --> R_06b
   H_zfree --> R_06b
   R_06 --> R_06b

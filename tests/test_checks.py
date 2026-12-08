@@ -64,3 +64,7 @@ def test_function_field_hasse():
     import function_field as ff
     rows = ff.experiment(pmax=400)
     assert max(abs(r[2]) for r in rows) <= 1
+
+def test_J_constant():
+    a, lhs, rhs = rc.check_J_constant(3, 300)
+    assert a < 1e-15 and abs(lhs - rhs) < 2e-3

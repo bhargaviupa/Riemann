@@ -489,3 +489,14 @@ def check_exact_smooth_identity(t=40.0):
     lhs = Lam(s)
     rhs = I(s) + I(1 - s) - exp((1 - s) ** 2) / (1 - s) - exp(s ** 2) / s
     return abs(lhs - rhs) / abs(lhs)
+
+def check_J_constant(s=3, N=1000):
+    """Theorem 11': (a) transform lemma for one zero; (b) identity (I) at real s>1 with K=-log 2:
+    log zeta(s) = [2^-s li(2)+E1((s-1)L)] - sum_rho[2^-s Ei(rho L)+E1((s-rho)L)] - log2*2^-s + sum_n[2^-s E1(2nL)-E1((s+2n)L)]."""
+    L = log(2); s = mpf(s); r = zeros_list(1)[0]
+    lhs = s * _quad(lambda u: _ei(r * u) * mp.exp(-s * u), mp.linspace(L, L + 40, 161))        # x=e^u
+    a = abs(lhs - (2 ** (-s) * _ei(r * L) + mp.e1((s - r) * L)))
+    zsum = 2 * sum((2 ** (-s) * _ei(r * L) + mp.e1((s - r) * L)).real for r in zeros_list(N))
+    nsum = sum(2 ** (-s) * mp.e1(2 * n * L) - mp.e1((s + 2 * n) * L) for n in range(1, 60))
+    rhs = 2 ** (-s) * _li(2) + mp.e1((s - 1) * L) - zsum - L * 2 ** (-s) + nsum
+    return a, log(mp.zeta(s)), rhs

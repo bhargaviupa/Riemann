@@ -81,8 +81,27 @@ Heisenberg-length rule: resolving individual zeros needs orbit lengths up to ≈
 regularized by the smooth cutoff; with a sharp cutoff the convergence is only conditional.)
 
 ## 4. Exploratory directions (not claims)
-1. **Orbit count vs height.** Measure the minimal X(T) giving 95% zero recovery for T up to 10⁴–10⁵
-   (needs more zeros; the Odlyzko–Schönhage algorithm or Riemann–Siegel Z-scan); test X(T)~T/2π.
+1. **Orbit count vs height — first result** (`src/orbit_scaling.py`, zeros #10000–10150 in
+   `data/zeros_10000_10150.txt`). Blind prediction (no zeros used as input) in three windows; rms
+   position error in units of the local mean spacing, smooth cutoff at X:
+
+   | X / (T/2π) | T≈300 (94 zeros) | T≈1350 (102 zeros) | T≈9940 (151 zeros) |
+   |---|---|---|---|
+   | no primes (θ only) | 0.243 | 0.267 | 0.261 |
+   | 0.1 | 0.145 (4 orbits) | 0.137 (12) | 0.103 (50) |
+   | 0.25 | 0.100 (8) | 0.097 (24) | 0.078 (96) |
+   | 0.5 | 0.064 (14) | 0.076 (38) | 0.064 (161) |
+   | 1 | 0.042 (23) | 0.060 (61) | 0.053 (277) |
+   | 3 | 0.026 (49) | 0.044 (140) | 0.040 (680) |
+
+   In every run the number of predicted crossings equals the number of true zeros (no missing or
+   spurious zeros), even with a handful of orbits. Reading: (a) at fixed X/(T/2π) the accuracy is
+   roughly height-independent (0.04–0.06 spacings at X=T/2π), consistent with the Heisenberg-length
+   rule; (b) accuracy improves only slowly with X — roughly halving per decade — as expected from a
+   conditionally convergent sum; (c) the one-to-one matching is **not** guaranteed in general: it
+   must fail near close pairs of zeros (Lehmer phenomena), none of which lie in these windows.
+   Open follow-up: find the smallest X that separates a known close pair (e.g. near t≈7005) and
+   test whether it scales like the inverse gap. Small samples; exploratory, not a theorem.
 2. **Corrections to GUE.** Fit the variance deficit 0.180−0.144 against the Bogomolny–Keating
    formula to see whether the arithmetic correction predicts it quantitatively at T~1400.
 3. **Where does Σ² saturate** as a function of T? Berry predicts a height-dependent plateau from the

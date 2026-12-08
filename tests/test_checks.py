@@ -36,3 +36,13 @@ def test_theta_null_at_i():
 def test_li_coefficients():
     res, T = rc.check_Li(3)
     for n, a, b in res: assert abs(a - b) < 5e-4 and b > 0
+
+def test_spectral_stats_and_orbits():
+    import math, spectral_stats as ss, orbit_sum as osum, zeros_data
+    g = zeros_data.load(1000); x = ss.unfold(g)
+    s = [x[i + 1] - x[i] for i in range(len(x) - 1)]
+    assert abs(sum(s) / len(s) - 1) < 0.01
+    assert ss.ks(s, ss.gue_cdf) < 0.08 < ss.ks(s, lambda v: 1 - math.exp(-v))
+    pts = osum.S_actual(g)[::2]; act = [v for _, v in pts]
+    L = osum.lambda_table(300); est = [osum.S_orbits(t, L, True) for t, _ in pts]
+    assert osum.corr(act, est) > 0.99

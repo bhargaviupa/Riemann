@@ -258,6 +258,17 @@
    "breakthrough": false
   },
   {
+   "year": 1980,
+   "who": "Odlyzko",
+   "what": "Large-scale numerical computation of zeros; GUE agreement (first papers 1980s)",
+   "nodes": [
+    "Q.pair",
+    "Q.num_gue"
+   ],
+   "conf": "M",
+   "breakthrough": false
+  },
+  {
    "year": 1984,
    "who": "Robin",
    "what": "RH <=> sigma(n)<e^gamma n loglog n for n>5040",
@@ -275,6 +286,16 @@
     "E.mert"
    ],
    "conf": "H",
+   "breakthrough": false
+  },
+  {
+   "year": 1985,
+   "who": "Berry",
+   "what": "Semiclassical theory of spectral rigidity: number-variance saturation from short orbits",
+   "nodes": [
+    "Q.num_gue"
+   ],
+   "conf": "M",
    "breakthrough": false
   },
   {

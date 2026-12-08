@@ -46,6 +46,8 @@ graph TD
   R_06b["R.06b<br/>PNT with error term x*exp(-c sqrt(log x)) from z"]:::todo
   E_psi_conv["E.psi_conv<br/>Psi(x)-x=O(x^theta) => no zeros with Re>theta (s"]:::done
   E_mert_conv["E.mert_conv<br/>M(x)=O(x^theta) => no zeros with Re>theta (Merte"]:::done
+  Q_num_gue["Q.num_gue<br/>Experiment: spacing/pair-correlation/number-vari"]:::done
+  Q_orbit["Q.orbit<br/>Experiment: S(T) and the zeros themselves reprod"]:::done
   L0_base --> L0_abel
   L0_abel --> L0_gamma
   L0_base --> L0_gamma
@@ -139,6 +141,9 @@ graph TD
   L0_abel --> E_psi_conv
   L0_euler --> E_mert_conv
   L0_abel --> E_mert_conv
+  R_04 --> Q_num_gue
+  R_05 --> Q_orbit
+  R_04 --> Q_orbit
   classDef done fill:#cfe8cf;
   classDef cited fill:#fff2b3;
   classDef todo fill:#eee;

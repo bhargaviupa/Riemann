@@ -29,8 +29,10 @@
 | 1974 | Levinson | ★ At least 1/3 of the zeros are on the line | H.lev (TODO) | H |
 | 1974 | Deligne | ★ Proves the Weil conjectures, hence RH for varieties over finite fields | F.weil (TODO) | H |
 | 1980 | Newman | Short analytic proof of the PNT (Zagier's exposition 1997) | R.06 (DONE) | H |
+| 1980 | Odlyzko | Large-scale numerical computation of zeros; GUE agreement (first papers 1980s) | Q.pair (TODO), Q.num_gue (DONE) | M |
 | 1984 | Robin | RH <=> sigma(n)<e^gamma n loglog n for n>5040 | E.robin (TODO) | H |
 | 1985 | Odlyzko; te Riele | Disprove the Mertens conjecture |M(x)|<sqrt(x) | E.mert (TODO) | H |
+| 1985 | Berry | Semiclassical theory of spectral rigidity: number-variance saturation from short orbits | Q.num_gue (DONE) | M |
 | 1989 | Conrey | At least 2/5 of the zeros are on the line | H.con (TODO) | H |
 | 1997 | Li | RH <=> lambda_n>=0 for all n | E.li (DONE) | H |
 | 1999 | Berry; Keating | ★ H=xp semiclassical model: smooth zero counting reproduced; quantum chaos without time-reversal symmetry | Q.bk (TODO) | H |

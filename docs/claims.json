@@ -488,6 +488,27 @@
     "L0.abel"
    ],
    "file": "docs/E1-rh-equivalences.md"
+  },
+  {
+   "id": "Q.num_gue",
+   "title": "Experiment: spacing/pair-correlation/number-variance of 1000 computed zeros vs GUE and Poisson",
+   "level": 4,
+   "status": "DONE",
+   "deps": [
+    "R.04"
+   ],
+   "file": "docs/Q1-spectral-and-quantum-side.md"
+  },
+  {
+   "id": "Q.orbit",
+   "title": "Experiment: S(T) and the zeros themselves reproduced from prime-power orbits (Gutzwiller-type, smooth cutoff)",
+   "level": 4,
+   "status": "DONE",
+   "deps": [
+    "R.05",
+    "R.04"
+   ],
+   "file": "docs/Q1-spectral-and-quantum-side.md"
   }
  ]
 }

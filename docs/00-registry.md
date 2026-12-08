@@ -1,0 +1,21 @@
+# Gap registry for Riemann (1859)
+
+Numbering follows the order of the memoir. "Ed." = Edwards, *Riemann's Zeta Function*.
+
+| ID | Claim in the paper | Status | Who / where | Our file |
+|----|--------------------|--------|-------------|----------|
+| R1 | Euler product ζ(s)=∏(1-p^-s)^-1, Re s>1 | PROVED-R (classical) | Euler | 01 |
+| R2 | Meromorphic continuation of ζ, only pole s=1; functional equation | PROVED-R | Riemann (theta + Mellin) | 01 |
+| R3 | ξ(s)=½s(s-1)π^{-s/2}Γ(s/2)ζ(s) is entire, ξ(s)=ξ(1-s) | PROVED-R | Riemann | 01 |
+| R4 | Zeros of ζ in the critical strip only (nontrivial); Re s=1 free of zeros | GAP-CLOSED | Hadamard, de la Vallée Poussin 1896 | 02 (todo) |
+| R5 | ξ has Hadamard product ξ(s)=ξ(0)∏(1-s/ρ) (Riemann: "very probably") | GAP-CLOSED | Hadamard 1893 (order 1 growth) | 02 (todo) |
+| R6 | N(T)=(T/2π)log(T/2π)-T/2π+O(log T) ("approximately") | GAP-CLOSED | von Mangoldt 1905 | 03 (todo) |
+| R7 | Explicit formula for J(x)=Σ π(x^{1/n})/n via zeros | GAP-CLOSED (Riemann's J formula) | von Mangoldt 1895 (ψ form), Landau | 04 (todo) |
+| R8 | π(x) = Σ μ(n)/n J(x^{1/n}) and Li(x) main term | PROVED-R modulo R7 | Riemann | 04 (todo) |
+| R9 | Prime number theorem π(x)~x/log x | Not claimed by Riemann; follows from R4 | Hadamard, dlVP 1896 | 05 (todo) |
+| R10| Series over zeros converges (order of summation, pairing ρ,1-ρ) | GAP-OURS (need careful statement) | von Mangoldt: symmetric truncation | 04 (todo) |
+| R11| All nontrivial zeros have Re ρ = 1/2 | **OPEN** (RH) | Riemann: "very probable", unproved | — |
+| R12| Riemann–Siegel asymptotic formula for Z(t) | From Nachlass, not in memoir | Siegel 1932 | 06 (todo) |
+| R13| Numerical: first zeros on the line | verification only | Riemann (Nachlass), Gram, etc. | src |
+
+Order of work: 01 (done below) → 02 → 03 → 04 → 05, then extensions.

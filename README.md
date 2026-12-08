@@ -1,0 +1,18 @@
+# Riemann: a consistent, gap-annotated development of the zeta function theory
+
+Goal: rebuild the theory starting from Riemann's 1859 memoir
+*Über die Anzahl der Primzahlen unter einer gegebenen Grösse*, filling every
+gap with a self-contained proof, and then see what can be extended.
+
+Honest status: the Riemann Hypothesis (RH) is **open**. Nothing here claims a proof.
+Every statement carries a status tag (see `docs/00-registry.md`):
+
+| tag | meaning |
+|-----|---------|
+| `PROVED-R`  | proved in Riemann's paper itself |
+| `GAP-CLOSED`| stated by Riemann without proof; proved later (cite) and re-derived here |
+| `GAP-OURS`  | gap we still have to write a proof for |
+| `OPEN`      | unresolved in the literature (RH) |
+
+Layout: `docs/` proofs and registry, `src/riemann_checks.py` numerical checks,
+`tests/` pytest wrappers. Run `python3 src/riemann_checks.py`.

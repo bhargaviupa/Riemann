@@ -104,3 +104,47 @@ if __name__ == "__main__":
     print("sum Re(1/rho) vs 0.0230957:", raw, corr)
     for t in (1, 3, 7):
         print("Hadamard ratio t=%d       :" % t, hadamard_ratio(t))
+
+
+# ---------------- files 03, 04 checks ----------------
+from mpmath import cos as _cos, arg as _arg
+
+def check_mertens(sigmas=(1.05, 1.2, 2.0), ts=(0.7, 3.0, 14.13, 21.02)):
+    """min over tested points of |z(s)|^3 |z(s+it)|^4 |z(s+2it)|  (>=1 by (*))"""
+    return min(abs(zeta(mpf(s))) ** 3 * abs(zeta(mpc(s, t))) ** 4 * abs(zeta(mpc(s, 2 * t)))
+               for s in sigmas for t in ts)
+
+def check_trig_identity():
+    import math
+    return max(abs(3 + 4 * math.cos(x) + math.cos(2 * x) - 2 * (1 + math.cos(x)) ** 2)
+               for x in [0.1 * k for k in range(63)])
+
+def check_real_zeta_negative():
+    return max(zeta(mpf(x) / 100) for x in range(1, 100))      # must be < 0
+
+def S_via_path(T, steps=4000):
+    """pi*S(T) = arg zeta(2+iT) (principal, since Re>0) + unwrapped change of arg along sigma:2->1/2"""
+    prev = _arg(zeta(mpc(2, T))); total = prev
+    for k in range(1, steps + 1):
+        s = mpc(2 - 1.5 * k / steps, T)
+        a = _arg(zeta(s)); d = a - prev
+        while d > mp.pi: d -= 2 * mp.pi
+        while d < -mp.pi: d += 2 * mp.pi
+        total += d; prev = a
+    return total / mp.pi
+
+def S_via_count(T):
+    n = 0
+    while zetazero(n + 1).imag <= T: n += 1
+    return n - (T / (2 * pi) * log(T / (2 * pi)) - T / (2 * pi) + mpf(7) / 8)
+
+def check_RvM(Ts=(30.0, 60.5, 100.3)):
+    return [(T, float(S_via_path(mpf(T))), float(S_via_count(mpf(T)))) for T in Ts]
+
+if __name__ == "__main__":
+    print("\n-- files 03/04 --")
+    print("3+4cos+cos2 = 2(1+cos)^2 err:", check_trig_identity())
+    print("min |z|^3|z|^4|z| (>=1)      :", check_mertens())
+    print("max zeta(x), x in (0,1) (<0) :", check_real_zeta_negative())
+    print("(T, S via contour path, S via zero count; differ by O(1/T)):")
+    for row in check_RvM(): print("  ", row)

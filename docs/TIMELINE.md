@@ -8,23 +8,34 @@
 | 1859 | Riemann | ★ Memoir: continuation, functional equation, xi, explicit formula for J(x), conjecture on zeros | R.01 (DONE), R.02 (DONE), R.05 (TODO), E.rh (OPEN) | H |
 | 1893 | Hadamard | ★ Factorization of entire functions; proves product formula for xi | L0.hadamard (DONE), R.02 (DONE) | H |
 | 1895 | von Mangoldt | Proves Riemann's explicit formula (Chebyshev psi form) | R.05 (TODO) | H |
-| 1896 | Hadamard; de la Vallee Poussin | ★ Independently prove zeta(1+it)!=0 and hence the prime number theorem | R.03 (TODO), R.06 (TODO) | H |
+| 1896 | Hadamard; de la Vallee Poussin | ★ Independently prove zeta(1+it)!=0 and hence the prime number theorem | R.03 (DONE), R.06 (TODO) | H |
 | 1899 | de la Vallee Poussin | Zero-free region and error term in PNT | H.zfree (TODO) | H |
 | 1901 | von Koch | RH <=> pi(x)=Li(x)+O(sqrt(x) log x) | E.psi (TODO) | H |
-| 1905 | von Mangoldt | Proves N(T)=(T/2pi)log(T/2pi)-T/2pi+O(log T) | R.04 (TODO) | H |
+| 1905 | von Mangoldt | Proves N(T)=(T/2pi)log(T/2pi)-T/2pi+O(log T) | R.04 (DONE) | H |
 | 1914 | Hardy | ★ Infinitely many zeros on Re s=1/2 | H.Z (TODO), H.hardy (TODO) | H |
 | 1914 | Littlewood | ★ pi(x)-Li(x) changes sign infinitely often | H.lit (TODO) | H |
+| 1914 | Polya (attribution to Hilbert uncertain) | ★ Hilbert-Polya idea: zeros as eigenvalues of a self-adjoint operator (origin story to be verified) | Q.hp (OPEN) | M |
 | 1921 | Hardy; Littlewood | ★ Approximate functional equation / mean values; N0(T)>>T (check exact statement) | H.afe (TODO), H.hl (TODO) | M |
 | 1932 | Siegel | Publishes the Riemann-Siegel formula from Riemann's unpublished notes | R.07 (TODO) | H |
+| 1933 | Hasse | RH for elliptic curves over finite fields (first function-field case) | F.weil (TODO) | H |
 | 1942 | Selberg | ★ A positive proportion of zeros lies on the line (N0(T)>>T log T) | H.sel (TODO) | H |
+| 1948 | Weil | ★ RH for curves over finite fields; blueprint for the Weil conjectures | F.weil (TODO) | H |
 | 1949 | Selberg; Erdos | Elementary proofs of the prime number theorem | R.06 (TODO) | H |
+| 1956 | Selberg | ★ Trace formula; zeta function of a hyperbolic surface with RH-type statement (eigenvalue interpretation) | S.sel (TODO) | H |
 | 1958 | Vinogradov; Korobov | Improved zero-free region (exponent-pair / exponential sums) | H.zfree (TODO) | H |
+| 1971 | Gutzwiller | Trace formula connecting quantum spectra and periodic orbits | S.gutz (TODO) | H |
 | 1973 | Montgomery | ★ Pair correlation of zeros; link to random matrix statistics | no node yet | H |
+| 1973.5 | Dyson (via Montgomery) | Recognises pair correlation of zeros = GUE; Odlyzko's numerics (1980s) confirm | Q.pair (TODO) | M |
 | 1974 | Levinson | ★ At least 1/3 of the zeros are on the line | H.lev (TODO) | H |
+| 1974 | Deligne | ★ Proves the Weil conjectures, hence RH for varieties over finite fields | F.weil (TODO) | H |
 | 1984 | Robin | RH <=> sigma(n)<e^gamma n loglog n for n>5040 | E.robin (TODO) | H |
 | 1985 | Odlyzko; te Riele | Disprove the Mertens conjecture |M(x)|<sqrt(x) | E.mert (TODO) | H |
 | 1989 | Conrey | At least 2/5 of the zeros are on the line | H.con (TODO) | H |
 | 1997 | Li | RH <=> lambda_n>=0 for all n | E.li (TODO) | H |
+| 1999 | Berry; Keating | ★ H=xp semiclassical model: smooth zero counting reproduced; quantum chaos without time-reversal symmetry | Q.bk (TODO) | H |
+| 1999 | Connes | Trace formula in noncommutative geometry; spectral realization of zeros as absorption spectrum | Q.bk (TODO) | M |
+| 2000 | Keating; Snaith | ★ Moments of |zeta| and CUE characteristic polynomials | Q.moments (TODO) | H |
 | 2011 | Bui; Conrey; Young | At least 41% of zeros on the line (Feng 2012: 41.28%) | H.con (TODO) | M |
+| 2017 | Bender; Brody; Muller | PT-symmetric Hamiltonian claimed to relate to zeros; self-adjointness disputed | Q.bbm (OPEN) | M |
 | 2018 | Rodgers; Tao | ★ de Bruijn-Newman constant Lambda>=0 (Newman's conjecture) | E.dbn (TODO) | H |
 | 2021 | Platt; Trudgian | RH verified for |Im rho|<=3*10^12 (earlier: Gourdon 2004, ~10^13 zeros) | no node yet | M |

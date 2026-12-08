@@ -13,8 +13,8 @@ graph TD
   L0_euler["L0.euler<br/>Euler product and unique factorisation"]:::done
   R_01["R.01<br/>Continuation, functional equation, xi entire (R1"]:::done
   R_02["R.02<br/>xi of order 1; Hadamard product; sum Re(1/rho) ("]:::done
-  R_03["R.03<br/>No zeros on Re s=1; Mertens 3-4-1 inequality (R4"]:::todo
-  R_04["R.04<br/>Riemann-von Mangoldt N(T) formula (R6)"]:::todo
+  R_03["R.03<br/>No zeros on Re s=1; Mertens 3-4-1 inequality (R4"]:::done
+  R_04["R.04<br/>Riemann-von Mangoldt N(T) formula (R6)"]:::done
   R_05["R.05<br/>Explicit formula for psi(x), J(x), pi(x) (R7,R8,"]:::todo
   R_06["R.06<br/>Prime number theorem (R9)"]:::todo
   R_07["R.07<br/>Riemann-Siegel formula (R12)"]:::todo
@@ -34,6 +34,14 @@ graph TD
   E_robin["E.robin<br/>Robin: RH <=> sigma(n)<e^gamma n loglog n (n>504"]:::todo
   E_li["E.li<br/>Li criterion: RH <=> lambda_n>=0 for all n"]:::todo
   E_dbn["E.dbn<br/>de Bruijn-Newman constant Lambda>=0 (Rodgers-Tao"]:::todo
+  S_sel["S.sel<br/>Selberg trace formula (1956): spectral side = ge"]:::todo
+  S_gutz["S.gutz<br/>Gutzwiller trace formula (1971): quantum density"]:::todo
+  F_weil["F.weil<br/>Function-field RH: Hasse (1933), Weil (1948), De"]:::todo
+  Q_hp["Q.hp<br/>Hilbert-Polya program: find self-adjoint H with "]:::open
+  Q_pair["Q.pair<br/>Montgomery pair correlation (1973) and GUE stati"]:::todo
+  Q_bk["Q.bk<br/>Berry-Keating (1999): H=xp semiclassics reproduc"]:::todo
+  Q_moments["Q.moments<br/>Keating-Snaith (2000): moments of zeta vs charac"]:::todo
+  Q_bbm["Q.bbm<br/>Bender-Brody-Muller (2017) PT-symmetric Hamilton"]:::open
   L0_base --> L0_abel
   L0_abel --> L0_gamma
   L0_base --> L0_gamma
@@ -54,9 +62,12 @@ graph TD
   L0_abel --> R_02
   R_01 --> R_03
   L0_euler --> R_03
+  L0_abel --> R_03
   R_02 --> R_04
+  R_03 --> R_04
   L0_gamma --> R_04
   L0_jensen --> R_04
+  L0_abel --> R_04
   R_02 --> R_05
   R_04 --> R_05
   L0_mellin --> R_05
@@ -95,6 +106,22 @@ graph TD
   R_02 --> E_li
   R_02 --> E_dbn
   L0_poisson --> E_dbn
+  R_05 --> S_sel
+  S_sel --> S_gutz
+  R_01 --> F_weil
+  R_05 --> F_weil
+  R_04 --> Q_hp
+  F_weil --> Q_hp
+  S_gutz --> Q_hp
+  R_05 --> Q_pair
+  R_04 --> Q_pair
+  H_zfree --> Q_pair
+  R_04 --> Q_bk
+  Q_hp --> Q_bk
+  S_gutz --> Q_bk
+  Q_pair --> Q_moments
+  H_afe --> Q_moments
+  Q_hp --> Q_bbm
   classDef done fill:#cfe8cf;
   classDef cited fill:#fff2b3;
   classDef todo fill:#eee;

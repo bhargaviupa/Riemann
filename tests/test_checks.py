@@ -10,3 +10,9 @@ def test_count():
     n, approx = rc.check_zero_counting(50)
     assert abs(n - approx) < 2
 def test_line():    assert rc.check_zeros_on_line(10) < 1e-20
+
+def test_mertens_ineq():
+    assert rc.check_mertens() >= 1 and rc.check_trig_identity() < 1e-12
+def test_real_neg(): assert rc.check_real_zeta_negative() < 0
+def test_RvM_path():
+    for T, a, b in rc.check_RvM((30.0,)): assert abs(a - b) < 5e-3

@@ -1,27 +1,358 @@
-{"_note":"Dates/attributions from memory. conf: H=high, M=medium (verify exact result/date against the paper before citing in a proof file). 'nodes' = claims.json ids it feeds; [] = no node yet. 'breakthrough' marks turning points.",
- "events":[
- {"year":1737,"who":"Euler","what":"Euler product; divergence of sum 1/p","nodes":["L0.euler"],"conf":"H","breakthrough":false},
- {"year":1859,"who":"Riemann","what":"Memoir: continuation, functional equation, xi, explicit formula for J(x), conjecture on zeros","nodes":["R.01","R.02","R.05","E.rh"],"conf":"H","breakthrough":true},
- {"year":1893,"who":"Hadamard","what":"Factorization of entire functions; proves product formula for xi","nodes":["L0.hadamard","R.02"],"conf":"H","breakthrough":true},
- {"year":1895,"who":"von Mangoldt","what":"Proves Riemann's explicit formula (Chebyshev psi form)","nodes":["R.05"],"conf":"H","breakthrough":false},
- {"year":1896,"who":"Hadamard; de la Vallee Poussin","what":"Independently prove zeta(1+it)!=0 and hence the prime number theorem","nodes":["R.03","R.06"],"conf":"H","breakthrough":true},
- {"year":1899,"who":"de la Vallee Poussin","what":"Zero-free region and error term in PNT","nodes":["H.zfree"],"conf":"H","breakthrough":false},
- {"year":1901,"who":"von Koch","what":"RH <=> pi(x)=Li(x)+O(sqrt(x) log x)","nodes":["E.psi"],"conf":"H","breakthrough":false},
- {"year":1905,"who":"von Mangoldt","what":"Proves N(T)=(T/2pi)log(T/2pi)-T/2pi+O(log T)","nodes":["R.04"],"conf":"H","breakthrough":false},
- {"year":1914,"who":"Hardy","what":"Infinitely many zeros on Re s=1/2","nodes":["H.Z","H.hardy"],"conf":"H","breakthrough":true},
- {"year":1914,"who":"Littlewood","what":"pi(x)-Li(x) changes sign infinitely often","nodes":["H.lit"],"conf":"H","breakthrough":true},
- {"year":1921,"who":"Hardy; Littlewood","what":"Approximate functional equation / mean values; N0(T)>>T (check exact statement)","nodes":["H.afe","H.hl"],"conf":"M","breakthrough":true},
- {"year":1932,"who":"Siegel","what":"Publishes the Riemann-Siegel formula from Riemann's unpublished notes","nodes":["R.07"],"conf":"H","breakthrough":false},
- {"year":1942,"who":"Selberg","what":"A positive proportion of zeros lies on the line (N0(T)>>T log T)","nodes":["H.sel"],"conf":"H","breakthrough":true},
- {"year":1949,"who":"Selberg; Erdos","what":"Elementary proofs of the prime number theorem","nodes":["R.06"],"conf":"H","breakthrough":false},
- {"year":1958,"who":"Vinogradov; Korobov","what":"Improved zero-free region (exponent-pair / exponential sums)","nodes":["H.zfree"],"conf":"H","breakthrough":false},
- {"year":1973,"who":"Montgomery","what":"Pair correlation of zeros; link to random matrix statistics","nodes":[],"conf":"H","breakthrough":true},
- {"year":1974,"who":"Levinson","what":"At least 1/3 of the zeros are on the line","nodes":["H.lev"],"conf":"H","breakthrough":true},
- {"year":1984,"who":"Robin","what":"RH <=> sigma(n)<e^gamma n loglog n for n>5040","nodes":["E.robin"],"conf":"H","breakthrough":false},
- {"year":1985,"who":"Odlyzko; te Riele","what":"Disprove the Mertens conjecture |M(x)|<sqrt(x)","nodes":["E.mert"],"conf":"H","breakthrough":false},
- {"year":1989,"who":"Conrey","what":"At least 2/5 of the zeros are on the line","nodes":["H.con"],"conf":"H","breakthrough":false},
- {"year":1997,"who":"Li","what":"RH <=> lambda_n>=0 for all n","nodes":["E.li"],"conf":"H","breakthrough":false},
- {"year":2011,"who":"Bui; Conrey; Young","what":"At least 41% of zeros on the line (Feng 2012: 41.28%)","nodes":["H.con"],"conf":"M","breakthrough":false},
- {"year":2018,"who":"Rodgers; Tao","what":"de Bruijn-Newman constant Lambda>=0 (Newman's conjecture)","nodes":["E.dbn"],"conf":"H","breakthrough":true},
- {"year":2021,"who":"Platt; Trudgian","what":"RH verified for |Im rho|<=3*10^12 (earlier: Gourdon 2004, ~10^13 zeros)","nodes":[],"conf":"M","breakthrough":false}
- ]}
+{
+ "_note": "Dates/attributions from memory. conf: H=high, M=medium (verify exact result/date against the paper before citing in a proof file). 'nodes' = claims.json ids it feeds; [] = no node yet. 'breakthrough' marks turning points.",
+ "events": [
+  {
+   "year": 1737,
+   "who": "Euler",
+   "what": "Euler product; divergence of sum 1/p",
+   "nodes": [
+    "L0.euler"
+   ],
+   "conf": "H",
+   "breakthrough": false
+  },
+  {
+   "year": 1859,
+   "who": "Riemann",
+   "what": "Memoir: continuation, functional equation, xi, explicit formula for J(x), conjecture on zeros",
+   "nodes": [
+    "R.01",
+    "R.02",
+    "R.05",
+    "E.rh"
+   ],
+   "conf": "H",
+   "breakthrough": true
+  },
+  {
+   "year": 1893,
+   "who": "Hadamard",
+   "what": "Factorization of entire functions; proves product formula for xi",
+   "nodes": [
+    "L0.hadamard",
+    "R.02"
+   ],
+   "conf": "H",
+   "breakthrough": true
+  },
+  {
+   "year": 1895,
+   "who": "von Mangoldt",
+   "what": "Proves Riemann's explicit formula (Chebyshev psi form)",
+   "nodes": [
+    "R.05"
+   ],
+   "conf": "H",
+   "breakthrough": false
+  },
+  {
+   "year": 1896,
+   "who": "Hadamard; de la Vallee Poussin",
+   "what": "Independently prove zeta(1+it)!=0 and hence the prime number theorem",
+   "nodes": [
+    "R.03",
+    "R.06"
+   ],
+   "conf": "H",
+   "breakthrough": true
+  },
+  {
+   "year": 1899,
+   "who": "de la Vallee Poussin",
+   "what": "Zero-free region and error term in PNT",
+   "nodes": [
+    "H.zfree"
+   ],
+   "conf": "H",
+   "breakthrough": false
+  },
+  {
+   "year": 1901,
+   "who": "von Koch",
+   "what": "RH <=> pi(x)=Li(x)+O(sqrt(x) log x)",
+   "nodes": [
+    "E.psi"
+   ],
+   "conf": "H",
+   "breakthrough": false
+  },
+  {
+   "year": 1905,
+   "who": "von Mangoldt",
+   "what": "Proves N(T)=(T/2pi)log(T/2pi)-T/2pi+O(log T)",
+   "nodes": [
+    "R.04"
+   ],
+   "conf": "H",
+   "breakthrough": false
+  },
+  {
+   "year": 1914,
+   "who": "Hardy",
+   "what": "Infinitely many zeros on Re s=1/2",
+   "nodes": [
+    "H.Z",
+    "H.hardy"
+   ],
+   "conf": "H",
+   "breakthrough": true
+  },
+  {
+   "year": 1914,
+   "who": "Littlewood",
+   "what": "pi(x)-Li(x) changes sign infinitely often",
+   "nodes": [
+    "H.lit"
+   ],
+   "conf": "H",
+   "breakthrough": true
+  },
+  {
+   "year": 1914,
+   "who": "Polya (attribution to Hilbert uncertain)",
+   "what": "Hilbert-Polya idea: zeros as eigenvalues of a self-adjoint operator (origin story to be verified)",
+   "nodes": [
+    "Q.hp"
+   ],
+   "conf": "M",
+   "breakthrough": true
+  },
+  {
+   "year": 1921,
+   "who": "Hardy; Littlewood",
+   "what": "Approximate functional equation / mean values; N0(T)>>T (check exact statement)",
+   "nodes": [
+    "H.afe",
+    "H.hl"
+   ],
+   "conf": "M",
+   "breakthrough": true
+  },
+  {
+   "year": 1932,
+   "who": "Siegel",
+   "what": "Publishes the Riemann-Siegel formula from Riemann's unpublished notes",
+   "nodes": [
+    "R.07"
+   ],
+   "conf": "H",
+   "breakthrough": false
+  },
+  {
+   "year": 1933,
+   "who": "Hasse",
+   "what": "RH for elliptic curves over finite fields (first function-field case)",
+   "nodes": [
+    "F.weil"
+   ],
+   "conf": "H",
+   "breakthrough": false
+  },
+  {
+   "year": 1942,
+   "who": "Selberg",
+   "what": "A positive proportion of zeros lies on the line (N0(T)>>T log T)",
+   "nodes": [
+    "H.sel"
+   ],
+   "conf": "H",
+   "breakthrough": true
+  },
+  {
+   "year": 1948,
+   "who": "Weil",
+   "what": "RH for curves over finite fields; blueprint for the Weil conjectures",
+   "nodes": [
+    "F.weil"
+   ],
+   "conf": "H",
+   "breakthrough": true
+  },
+  {
+   "year": 1949,
+   "who": "Selberg; Erdos",
+   "what": "Elementary proofs of the prime number theorem",
+   "nodes": [
+    "R.06"
+   ],
+   "conf": "H",
+   "breakthrough": false
+  },
+  {
+   "year": 1956,
+   "who": "Selberg",
+   "what": "Trace formula; zeta function of a hyperbolic surface with RH-type statement (eigenvalue interpretation)",
+   "nodes": [
+    "S.sel"
+   ],
+   "conf": "H",
+   "breakthrough": true
+  },
+  {
+   "year": 1958,
+   "who": "Vinogradov; Korobov",
+   "what": "Improved zero-free region (exponent-pair / exponential sums)",
+   "nodes": [
+    "H.zfree"
+   ],
+   "conf": "H",
+   "breakthrough": false
+  },
+  {
+   "year": 1971,
+   "who": "Gutzwiller",
+   "what": "Trace formula connecting quantum spectra and periodic orbits",
+   "nodes": [
+    "S.gutz"
+   ],
+   "conf": "H",
+   "breakthrough": false
+  },
+  {
+   "year": 1973,
+   "who": "Montgomery",
+   "what": "Pair correlation of zeros; link to random matrix statistics",
+   "nodes": [],
+   "conf": "H",
+   "breakthrough": true
+  },
+  {
+   "year": 1973.5,
+   "who": "Dyson (via Montgomery)",
+   "what": "Recognises pair correlation of zeros = GUE; Odlyzko's numerics (1980s) confirm",
+   "nodes": [
+    "Q.pair"
+   ],
+   "conf": "M",
+   "breakthrough": false
+  },
+  {
+   "year": 1974,
+   "who": "Levinson",
+   "what": "At least 1/3 of the zeros are on the line",
+   "nodes": [
+    "H.lev"
+   ],
+   "conf": "H",
+   "breakthrough": true
+  },
+  {
+   "year": 1974,
+   "who": "Deligne",
+   "what": "Proves the Weil conjectures, hence RH for varieties over finite fields",
+   "nodes": [
+    "F.weil"
+   ],
+   "conf": "H",
+   "breakthrough": true
+  },
+  {
+   "year": 1984,
+   "who": "Robin",
+   "what": "RH <=> sigma(n)<e^gamma n loglog n for n>5040",
+   "nodes": [
+    "E.robin"
+   ],
+   "conf": "H",
+   "breakthrough": false
+  },
+  {
+   "year": 1985,
+   "who": "Odlyzko; te Riele",
+   "what": "Disprove the Mertens conjecture |M(x)|<sqrt(x)",
+   "nodes": [
+    "E.mert"
+   ],
+   "conf": "H",
+   "breakthrough": false
+  },
+  {
+   "year": 1989,
+   "who": "Conrey",
+   "what": "At least 2/5 of the zeros are on the line",
+   "nodes": [
+    "H.con"
+   ],
+   "conf": "H",
+   "breakthrough": false
+  },
+  {
+   "year": 1997,
+   "who": "Li",
+   "what": "RH <=> lambda_n>=0 for all n",
+   "nodes": [
+    "E.li"
+   ],
+   "conf": "H",
+   "breakthrough": false
+  },
+  {
+   "year": 1999,
+   "who": "Berry; Keating",
+   "what": "H=xp semiclassical model: smooth zero counting reproduced; quantum chaos without time-reversal symmetry",
+   "nodes": [
+    "Q.bk"
+   ],
+   "conf": "H",
+   "breakthrough": true
+  },
+  {
+   "year": 1999,
+   "who": "Connes",
+   "what": "Trace formula in noncommutative geometry; spectral realization of zeros as absorption spectrum",
+   "nodes": [
+    "Q.bk"
+   ],
+   "conf": "M",
+   "breakthrough": false
+  },
+  {
+   "year": 2000,
+   "who": "Keating; Snaith",
+   "what": "Moments of |zeta| and CUE characteristic polynomials",
+   "nodes": [
+    "Q.moments"
+   ],
+   "conf": "H",
+   "breakthrough": true
+  },
+  {
+   "year": 2011,
+   "who": "Bui; Conrey; Young",
+   "what": "At least 41% of zeros on the line (Feng 2012: 41.28%)",
+   "nodes": [
+    "H.con"
+   ],
+   "conf": "M",
+   "breakthrough": false
+  },
+  {
+   "year": 2017,
+   "who": "Bender; Brody; Muller",
+   "what": "PT-symmetric Hamiltonian claimed to relate to zeros; self-adjointness disputed",
+   "nodes": [
+    "Q.bbm"
+   ],
+   "conf": "M",
+   "breakthrough": false
+  },
+  {
+   "year": 2018,
+   "who": "Rodgers; Tao",
+   "what": "de Bruijn-Newman constant Lambda>=0 (Newman's conjecture)",
+   "nodes": [
+    "E.dbn"
+   ],
+   "conf": "H",
+   "breakthrough": true
+  },
+  {
+   "year": 2021,
+   "who": "Platt; Trudgian",
+   "what": "RH verified for |Im rho|<=3*10^12 (earlier: Gourdon 2004, ~10^13 zeros)",
+   "nodes": [],
+   "conf": "M",
+   "breakthrough": false
+  }
+ ]
+}

@@ -121,24 +121,27 @@
    "id": "R.03",
    "title": "No zeros on Re s=1; Mertens 3-4-1 inequality (R4)",
    "level": 1,
-   "status": "TODO",
+   "status": "DONE",
    "deps": [
     "R.01",
-    "L0.euler"
+    "L0.euler",
+    "L0.abel"
    ],
-   "file": null
+   "file": "docs/03-no-zeros-on-re-s-equals-1.md"
   },
   {
    "id": "R.04",
    "title": "Riemann-von Mangoldt N(T) formula (R6)",
    "level": 1,
-   "status": "TODO",
+   "status": "DONE",
    "deps": [
     "R.02",
+    "R.03",
     "L0.gamma",
-    "L0.jensen"
+    "L0.jensen",
+    "L0.abel"
    ],
-   "file": null
+   "file": "docs/04-zero-counting-N-of-T.md"
   },
   {
    "id": "R.05",
@@ -346,6 +349,94 @@
    "deps": [
     "R.02",
     "L0.poisson"
+   ],
+   "file": null
+  },
+  {
+   "id": "S.sel",
+   "title": "Selberg trace formula (1956): spectral side = geometric side on hyperbolic surfaces; zeta analogue with Laplace eigenvalues",
+   "level": 4,
+   "status": "TODO",
+   "deps": [
+    "R.05"
+   ],
+   "file": null
+  },
+  {
+   "id": "S.gutz",
+   "title": "Gutzwiller trace formula (1971): quantum density of states = sum over classical periodic orbits",
+   "level": 4,
+   "status": "TODO",
+   "deps": [
+    "S.sel"
+   ],
+   "file": null
+  },
+  {
+   "id": "F.weil",
+   "title": "Function-field RH: Hasse (1933), Weil (1948), Deligne (1974): the analogue is a theorem, zeros = eigenvalues of Frobenius",
+   "level": 4,
+   "status": "TODO",
+   "deps": [
+    "R.01",
+    "R.05"
+   ],
+   "file": null
+  },
+  {
+   "id": "Q.hp",
+   "title": "Hilbert-Polya program: find self-adjoint H with spectrum {gamma_n}; RH <=> H exists",
+   "level": 4,
+   "status": "OPEN",
+   "deps": [
+    "R.04",
+    "F.weil",
+    "S.gutz"
+   ],
+   "file": null
+  },
+  {
+   "id": "Q.pair",
+   "title": "Montgomery pair correlation (1973) and GUE statistics; Odlyzko numerics",
+   "level": 4,
+   "status": "TODO",
+   "deps": [
+    "R.05",
+    "R.04",
+    "H.zfree"
+   ],
+   "file": null
+  },
+  {
+   "id": "Q.bk",
+   "title": "Berry-Keating (1999): H=xp semiclassics reproduces N(T) smooth part and log-terms; Connes' trace formula approach",
+   "level": 4,
+   "status": "TODO",
+   "deps": [
+    "R.04",
+    "Q.hp",
+    "S.gutz"
+   ],
+   "file": null
+  },
+  {
+   "id": "Q.moments",
+   "title": "Keating-Snaith (2000): moments of zeta vs characteristic polynomials of CUE; Conrey-Farmer-Keating-Rubinstein-Snaith recipe",
+   "level": 4,
+   "status": "TODO",
+   "deps": [
+    "Q.pair",
+    "H.afe"
+   ],
+   "file": null
+  },
+  {
+   "id": "Q.bbm",
+   "title": "Bender-Brody-Muller (2017) PT-symmetric Hamiltonian proposal and its critique (self-adjointness unresolved)",
+   "level": 4,
+   "status": "OPEN",
+   "deps": [
+    "Q.hp"
    ],
    "file": null
   }

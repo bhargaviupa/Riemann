@@ -155,6 +155,16 @@
    "breakthrough": true
   },
   {
+   "year": 1924,
+   "who": "Artin",
+   "what": "Zeta functions of curves over finite fields and their RH",
+   "nodes": [
+    "F.weil"
+   ],
+   "conf": "M",
+   "breakthrough": false
+  },
+  {
    "year": 1932,
    "who": "Siegel",
    "what": "Publishes the Riemann-Siegel formula from Riemann's unpublished notes",
@@ -202,6 +212,16 @@
     "R.06"
    ],
    "conf": "H",
+   "breakthrough": false
+  },
+  {
+   "year": 1950,
+   "who": "de Bruijn",
+   "what": "Heat-flow deformation of Xi preserves real zeros forward in time",
+   "nodes": [
+    "E.dbn"
+   ],
+   "conf": "M",
    "breakthrough": false
   },
   {
@@ -271,6 +291,16 @@
    ],
    "conf": "H",
    "breakthrough": true
+  },
+  {
+   "year": 1976,
+   "who": "Newman",
+   "what": "Defines the constant Lambda; conjectures Lambda>=0",
+   "nodes": [
+    "E.dbn"
+   ],
+   "conf": "M",
+   "breakthrough": false
   },
   {
    "year": 1980,
@@ -414,10 +444,22 @@
    "breakthrough": true
   },
   {
+   "year": 2020,
+   "who": "Pratt; Robles; Zaharescu; Zeindler",
+   "what": "More than 5/12 of zeros on the critical line",
+   "nodes": [
+    "H.con"
+   ],
+   "conf": "M",
+   "breakthrough": false
+  },
+  {
    "year": 2021,
    "who": "Platt; Trudgian",
    "what": "RH verified for |Im rho|<=3*10^12 (earlier: Gourdon 2004, ~10^13 zeros)",
-   "nodes": [],
+   "nodes": [
+    "H.num_line"
+   ],
    "conf": "M",
    "breakthrough": false
   }

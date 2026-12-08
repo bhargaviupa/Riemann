@@ -446,3 +446,46 @@ if __name__ == "__main__":
     print("|chi(-0.1+it)| / (t/2pi)^0.6 -> 1:", check_chi_size())
     print("M(10^6), max |M(n)|/sqrt(n) for 200<n<=10^6:", mertens_table())
     print("|log zeta(0.75+it)|/log t:", check_logzeta_small())
+
+
+# ---------------- file 07 checks ----------------
+def V_weight(s, y):
+    f = lambda v: (gamma((s + mpc(3, v)) / 2) / gamma(s / 2) * (mp.sqrt(pi) * y) ** (-mpc(3, v)) * exp(mpc(3, v) ** 2) / mpc(3, v))
+    return quad(f, [-7, -3, 0, 3, 7]) / (2 * pi)
+
+def check_smooth_AFE(t=40.0, nmax=60):
+    s = mpc(0.5, t)
+    chi = pi ** (s - 0.5) * gamma((1 - s) / 2) / gamma(s / 2)
+    S1 = sum(mpf(n) ** (-s) * V_weight(s, n) for n in range(1, nmax + 1))
+    S2 = sum(mpf(n) ** (s - 1) * V_weight(1 - s, n) for n in range(1, nmax + 1))
+    R = -(exp((1 - s) ** 2) / (1 - s) + exp(s ** 2) / s) / (pi ** (-s / 2) * gamma(s / 2))
+    return abs(zeta(s) - (S1 + chi * S2 + R)), [float(abs(V_weight(s, y))) for y in (1, 2, 4, 8, 16, 32)]
+
+def rs_theta(t): return mp.im(mp.loggamma(mpc(0.25, t / 2))) - t / 2 * log(pi)
+
+def check_riemann_siegel(ts=(100.0, 1000.3, 12345.6)):
+    out = []
+    for t in ts:
+        t = mpf(t); a = mp.sqrt(t / (2 * pi)); N = int(mp.floor(a)); p = a - N
+        th = rs_theta(t)
+        main = 2 * sum(mp.cos(th - t * log(n)) / mp.sqrt(n) for n in range(1, N + 1))
+        C0 = mp.cos(2 * pi * (p * p - p - mpf(1) / 16)) / mp.cos(2 * pi * p)
+        corr = (-1) ** (N - 1) * (t / (2 * pi)) ** (-0.25) * C0
+        Z = mp.siegelz(t)
+        out.append((float(t), float(abs(Z - main)), float(abs(Z - main - corr)), float(t ** -0.75)))
+    return out
+
+if __name__ == "__main__":
+    print("\n-- file 07 --")
+    print("smooth AFE |error|, |V_s(y)| for y=1,2,4,...,32 at t=40:", check_smooth_AFE())
+    print("Riemann-Siegel (t, |Z-main|, |Z-main-C0 term|, t^-3/4):", check_riemann_siegel())
+
+
+def check_exact_smooth_identity(t=40.0):
+    """Lambda(s) = I(s) + I(1-s) - e^{(1-s)^2}/(1-s) - e^{s^2}/s with I(s) = (1/2 pi i) int_(3) Lambda(s+u) e^{u^2} du/u."""
+    s = mpc(0.5, t)
+    Lam = lambda w: pi ** (-w / 2) * gamma(w / 2) * zeta(w)
+    I = lambda w: quad(lambda v: Lam(w + mpc(3, v)) * exp(mpc(3, v) ** 2) / mpc(3, v), [-8, -4, 0, 4, 8]) / (2 * pi)
+    lhs = Lam(s)
+    rhs = I(s) + I(1 - s) - exp((1 - s) ** 2) / (1 - s) - exp(s ** 2) / s
+    return abs(lhs - rhs) / abs(lhs)

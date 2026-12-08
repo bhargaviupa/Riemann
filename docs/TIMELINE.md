@@ -17,31 +17,35 @@
 | 1914 | Hardy | ★ Infinitely many zeros on Re s=1/2 | H.Z (DONE), H.hardy (DONE) | H |
 | 1914 | Littlewood | ★ pi(x)-Li(x) changes sign infinitely often | H.lit (TODO) | H |
 | 1914 | Polya (attribution to Hilbert uncertain) | ★ Hilbert-Polya idea: zeros as eigenvalues of a self-adjoint operator (origin story to be verified) | Q.hp (OPEN) | M |
-| 1921 | Hardy; Littlewood | ★ Approximate functional equation / mean values; N0(T)>>T (check exact statement) | H.afe (TODO), H.hl (TODO) | M |
-| 1932 | Siegel | Publishes the Riemann-Siegel formula from Riemann's unpublished notes | R.07 (TODO) | H |
-| 1933 | Hasse | RH for elliptic curves over finite fields (first function-field case) | F.weil (TODO) | H |
-| 1942 | Selberg | ★ A positive proportion of zeros lies on the line (N0(T)>>T log T) | H.sel (TODO) | H |
-| 1948 | Weil | ★ RH for curves over finite fields; blueprint for the Weil conjectures | F.weil (TODO) | H |
+| 1921 | Hardy; Littlewood | ★ Approximate functional equation / mean values; N0(T)>>T (check exact statement) | H.afe (PARTIAL), H.hl (PARTIAL) | M |
+| 1924 | Artin | Zeta functions of curves over finite fields and their RH | F.weil (PARTIAL) | M |
+| 1932 | Siegel | Publishes the Riemann-Siegel formula from Riemann's unpublished notes | R.07 (PARTIAL) | H |
+| 1933 | Hasse | RH for elliptic curves over finite fields (first function-field case) | F.weil (PARTIAL) | H |
+| 1942 | Selberg | ★ A positive proportion of zeros lies on the line (N0(T)>>T log T) | H.sel (PARTIAL) | H |
+| 1948 | Weil | ★ RH for curves over finite fields; blueprint for the Weil conjectures | F.weil (PARTIAL) | H |
 | 1949 | Selberg; Erdos | Elementary proofs of the prime number theorem | R.06 (DONE) | H |
+| 1950 | de Bruijn | Heat-flow deformation of Xi preserves real zeros forward in time | E.dbn (PARTIAL) | M |
 | 1956 | Selberg | ★ Trace formula; zeta function of a hyperbolic surface with RH-type statement (eigenvalue interpretation) | S.sel (TODO) | H |
 | 1958 | Vinogradov; Korobov | Improved zero-free region (exponent-pair / exponential sums) | H.zfree (DONE) | H |
 | 1971 | Gutzwiller | Trace formula connecting quantum spectra and periodic orbits | S.gutz (TODO) | H |
 | 1973 | Montgomery | ★ Pair correlation of zeros; link to random matrix statistics | no node yet | H |
 | 1973.5 | Dyson (via Montgomery) | Recognises pair correlation of zeros = GUE; Odlyzko's numerics (1980s) confirm | Q.pair (TODO) | M |
-| 1974 | Levinson | ★ At least 1/3 of the zeros are on the line | H.lev (TODO) | H |
-| 1974 | Deligne | ★ Proves the Weil conjectures, hence RH for varieties over finite fields | F.weil (TODO) | H |
+| 1974 | Levinson | ★ At least 1/3 of the zeros are on the line | H.lev (PARTIAL) | H |
+| 1974 | Deligne | ★ Proves the Weil conjectures, hence RH for varieties over finite fields | F.weil (PARTIAL) | H |
+| 1976 | Newman | Defines the constant Lambda; conjectures Lambda>=0 | E.dbn (PARTIAL) | M |
 | 1980 | Newman | Short analytic proof of the PNT (Zagier's exposition 1997) | R.06 (DONE) | H |
 | 1980 | Odlyzko | Large-scale numerical computation of zeros; GUE agreement (first papers 1980s) | Q.pair (TODO), Q.num_gue (DONE) | M |
 | 1984 | Robin | RH <=> sigma(n)<e^gamma n loglog n for n>5040 | E.robin (TODO) | H |
 | 1985 | Odlyzko; te Riele | Disprove the Mertens conjecture |M(x)|<sqrt(x) | E.mert (DONE) | H |
 | 1985 | Berry | Semiclassical theory of spectral rigidity: number-variance saturation from short orbits | Q.num_gue (DONE) | M |
-| 1989 | Conrey | At least 2/5 of the zeros are on the line | H.con (TODO) | H |
+| 1989 | Conrey | At least 2/5 of the zeros are on the line | H.con (PARTIAL) | H |
 | 1997 | Li | RH <=> lambda_n>=0 for all n | E.li (DONE) | H |
 | 1999 | Berry; Keating | ★ H=xp semiclassical model: smooth zero counting reproduced; quantum chaos without time-reversal symmetry | Q.bk (TODO) | H |
 | 1999 | Connes | Trace formula in noncommutative geometry; spectral realization of zeros as absorption spectrum | Q.bk (TODO) | M |
 | 1999 | Bombieri; Lagarias | Clarify Li's criterion (positivity, asymptotics of lambda_n under/without RH) | E.li (DONE) | M |
 | 2000 | Keating; Snaith | ★ Moments of |zeta| and CUE characteristic polynomials | Q.moments (TODO) | H |
-| 2011 | Bui; Conrey; Young | At least 41% of zeros on the line (Feng 2012: 41.28%) | H.con (TODO) | M |
+| 2011 | Bui; Conrey; Young | At least 41% of zeros on the line (Feng 2012: 41.28%) | H.con (PARTIAL) | M |
 | 2017 | Bender; Brody; Muller | PT-symmetric Hamiltonian claimed to relate to zeros; self-adjointness disputed | Q.bbm (OPEN) | M |
-| 2018 | Rodgers; Tao | ★ de Bruijn-Newman constant Lambda>=0 (Newman's conjecture) | E.dbn (TODO) | H |
-| 2021 | Platt; Trudgian | RH verified for |Im rho|<=3*10^12 (earlier: Gourdon 2004, ~10^13 zeros) | no node yet | M |
+| 2018 | Rodgers; Tao | ★ de Bruijn-Newman constant Lambda>=0 (Newman's conjecture) | E.dbn (PARTIAL) | H |
+| 2020 | Pratt; Robles; Zaharescu; Zeindler | More than 5/12 of zeros on the critical line | H.con (PARTIAL) | M |
+| 2021 | Platt; Trudgian | RH verified for |Im rho|<=3*10^12 (earlier: Gourdon 2004, ~10^13 zeros) | H.num_line (DONE) | M |

@@ -17,15 +17,15 @@ graph TD
   R_04["R.04<br/>Riemann-von Mangoldt N(T) formula (R6)"]:::done
   R_05["R.05<br/>Explicit formula for Psi(x) (von Mangoldt); symm"]:::done
   R_06["R.06<br/>Prime number theorem (Newman route, from zeta(1+"]:::done
-  R_07["R.07<br/>Riemann-Siegel formula (R12)"]:::todo
+  R_07["R.07<br/>Riemann-Siegel formula (sharp cutoff, C0 correct"]:::cited
   H_zfree["H.zfree<br/>de la Vallee Poussin zero-free region (Vinogrado"]:::done
   H_Z["H.Z<br/>Hardy Z-function: real on the line, |Z|=|zeta|"]:::done
   H_hardy["H.hardy<br/>Hardy 1914: infinitely many zeros on Re s=1/2"]:::done
-  H_afe["H.afe<br/>Approximate functional equation; mean value of |"]:::todo
-  H_hl["H.hl<br/>Hardy-Littlewood 1921: N0(T) >> T (positive-dens"]:::todo
-  H_sel["H.sel<br/>Selberg 1942: N0(T) >> T log T (positive proport"]:::todo
-  H_lev["H.lev<br/>Levinson 1974: at least 1/3 of zeros on the line"]:::todo
-  H_con["H.con<br/>Conrey 1989: at least 2/5 of zeros on the line"]:::todo
+  H_afe["H.afe<br/>Approximate functional equation; mean value of |"]:::cited
+  H_hl["H.hl<br/>Hardy-Littlewood 1921: N0(T) >> T (positive-dens"]:::cited
+  H_sel["H.sel<br/>Selberg 1942: N0(T) >> T log T (positive proport"]:::cited
+  H_lev["H.lev<br/>Levinson 1974: at least 1/3 of zeros on the line"]:::cited
+  H_con["H.con<br/>Conrey 1989: at least 2/5 of zeros on the line ["]:::cited
   H_lind["H.lind<br/>Convexity bound zeta(1/2+it) << t^{1/4+eps}; Lin"]:::done
   H_lit["H.lit<br/>Littlewood: pi(x)-Li(x) changes sign infinitely "]:::todo
   E_rh["E.rh<br/>Riemann Hypothesis: all nontrivial zeros on Re s"]:::open
@@ -33,10 +33,10 @@ graph TD
   E_psi["E.psi<br/>von Koch: RH <=> Psi(x)-x=O(x^{1/2} log^2 x) <=>"]:::done
   E_robin["E.robin<br/>Robin: RH <=> sigma(n)<e^gamma n loglog n (n>504"]:::todo
   E_li["E.li<br/>Li criterion: RH <=> lambda_n>=0 (both direction"]:::done
-  E_dbn["E.dbn<br/>de Bruijn-Newman constant Lambda>=0 (Rodgers-Tao"]:::todo
+  E_dbn["E.dbn<br/>de Bruijn-Newman: heat flow and zero dynamics de"]:::cited
   S_sel["S.sel<br/>Selberg trace formula (1956): spectral side = ge"]:::todo
   S_gutz["S.gutz<br/>Gutzwiller trace formula (1971): quantum density"]:::todo
-  F_weil["F.weil<br/>Function-field RH: Hasse (1933), Weil (1948), De"]:::todo
+  F_weil["F.weil<br/>Function-field RH (Hasse/Weil/Deligne): statemen"]:::cited
   Q_hp["Q.hp<br/>Hilbert-Polya program: find self-adjoint H with "]:::open
   Q_pair["Q.pair<br/>Montgomery pair correlation (1973) and GUE stati"]:::todo
   Q_bk["Q.bk<br/>Berry-Keating (1999): H=xp semiclassics reproduc"]:::todo
@@ -50,6 +50,8 @@ graph TD
   Q_orbit["Q.orbit<br/>Experiment: S(T) and the zeros themselves reprod"]:::done
   R_05t["R.05t<br/>Truncated explicit formula with explicit remaind"]:::done
   E_lh["E.lh<br/>RH => log zeta = o(log t) right of the line => L"]:::done
+  R_07a["R.07a<br/>Exact smoothed approximate functional equation ("]:::done
+  H_num_line["H.num_line<br/>Numerical: first 1000 zeros on the line and simp"]:::done
   L0_base --> L0_abel
   L0_abel --> L0_gamma
   L0_base --> L0_gamma
@@ -86,6 +88,7 @@ graph TD
   L0_abel --> R_06
   R_01 --> R_07
   L0_abel --> R_07
+  R_07a --> R_07
   R_03 --> H_zfree
   R_04 --> H_zfree
   R_02 --> H_zfree
@@ -96,7 +99,7 @@ graph TD
   R_01 --> H_hardy
   L0_poisson --> H_hardy
   H_Z --> H_afe
-  R_07 --> H_afe
+  R_07a --> H_afe
   L0_mellin --> H_afe
   H_hardy --> H_hl
   H_afe --> H_hl
@@ -160,6 +163,10 @@ graph TD
   L0_jensen --> E_lh
   L0_phragmen --> E_lh
   H_lind --> E_lh
+  R_01 --> R_07a
+  L0_gamma --> R_07a
+  H_Z --> H_num_line
+  R_04 --> H_num_line
   classDef done fill:#cfe8cf;
   classDef cited fill:#fff2b3;
   classDef todo fill:#eee;

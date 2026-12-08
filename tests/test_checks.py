@@ -55,3 +55,12 @@ def test_truncated_and_riemann_pi():
 def test_chi_and_mertens():
     assert all(abs(v - 1) < 1e-3 for v in rc.check_chi_size())
     M, worst = rc.mertens_table(10**5); assert M == -48 and worst[0] < 1
+
+def test_riemann_siegel_and_smooth_identity():
+    for t, e0, e1, scale in rc.check_riemann_siegel((1000.3,)): assert e1 < scale and e1 < e0
+    assert rc.check_exact_smooth_identity(25.0) < 1e-15
+
+def test_function_field_hasse():
+    import function_field as ff
+    rows = ff.experiment(pmax=400)
+    assert max(abs(r[2]) for r in rows) <= 1

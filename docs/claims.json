@@ -171,14 +171,15 @@
   },
   {
    "id": "R.07",
-   "title": "Riemann-Siegel formula (R12)",
+   "title": "Riemann-Siegel formula (sharp cutoff, C0 correction): stated and verified numerically; saddle-point proof not written",
    "level": 1,
-   "status": "TODO",
+   "status": "PARTIAL",
    "deps": [
     "R.01",
-    "L0.abel"
+    "L0.abel",
+    "R.07a"
    ],
-   "file": null
+   "file": "docs/07-approximate-functional-equation-and-riemann-siegel.md"
   },
   {
    "id": "H.zfree",
@@ -218,58 +219,58 @@
   },
   {
    "id": "H.afe",
-   "title": "Approximate functional equation; mean value of |zeta|^2 (Hardy-Littlewood 1918/21)",
+   "title": "Approximate functional equation; mean value of |zeta|^2 (Hardy-Littlewood 1918/21) [outline only]",
    "level": 2,
-   "status": "TODO",
+   "status": "PARTIAL",
    "deps": [
     "H.Z",
-    "R.07",
+    "R.07a",
     "L0.mellin"
    ],
-   "file": null
+   "file": "docs/H3-zeros-on-the-line-outline.md"
   },
   {
    "id": "H.hl",
-   "title": "Hardy-Littlewood 1921: N0(T) >> T (positive-density-type lower bound)",
+   "title": "Hardy-Littlewood 1921: N0(T) >> T (positive-density-type lower bound) [outline only]",
    "level": 2,
-   "status": "TODO",
+   "status": "PARTIAL",
    "deps": [
     "H.hardy",
     "H.afe"
    ],
-   "file": null
+   "file": "docs/H3-zeros-on-the-line-outline.md"
   },
   {
    "id": "H.sel",
-   "title": "Selberg 1942: N0(T) >> T log T (positive proportion)",
+   "title": "Selberg 1942: N0(T) >> T log T (positive proportion) [outline only]",
    "level": 2,
-   "status": "TODO",
+   "status": "PARTIAL",
    "deps": [
     "H.hl",
     "R.04"
    ],
-   "file": null
+   "file": "docs/H3-zeros-on-the-line-outline.md"
   },
   {
    "id": "H.lev",
-   "title": "Levinson 1974: at least 1/3 of zeros on the line",
+   "title": "Levinson 1974: at least 1/3 of zeros on the line [outline only]",
    "level": 2,
-   "status": "TODO",
+   "status": "PARTIAL",
    "deps": [
     "H.sel",
     "L0.phragmen"
    ],
-   "file": null
+   "file": "docs/H3-zeros-on-the-line-outline.md"
   },
   {
    "id": "H.con",
-   "title": "Conrey 1989: at least 2/5 of zeros on the line",
+   "title": "Conrey 1989: at least 2/5 of zeros on the line [outline only]",
    "level": 2,
-   "status": "TODO",
+   "status": "PARTIAL",
    "deps": [
     "H.lev"
    ],
-   "file": null
+   "file": "docs/H3-zeros-on-the-line-outline.md"
   },
   {
    "id": "H.lind",
@@ -355,14 +356,14 @@
   },
   {
    "id": "E.dbn",
-   "title": "de Bruijn-Newman constant Lambda>=0 (Rodgers-Tao) and RH <=> Lambda<=0",
+   "title": "de Bruijn-Newman: heat flow and zero dynamics derived and tested; Lambda>=0 (Rodgers-Tao) and RH <=> Lambda<=0 cited",
    "level": 3,
-   "status": "TODO",
+   "status": "PARTIAL",
    "deps": [
     "R.02",
     "L0.poisson"
    ],
-   "file": null
+   "file": "docs/E3-de-bruijn-newman.md"
   },
   {
    "id": "S.sel",
@@ -386,14 +387,14 @@
   },
   {
    "id": "F.weil",
-   "title": "Function-field RH: Hasse (1933), Weil (1948), Deligne (1974): the analogue is a theorem, zeros = eigenvalues of Frobenius",
+   "title": "Function-field RH (Hasse/Weil/Deligne): statement, positivity mechanism for elliptic curves (inputs cited), numerical test",
    "level": 4,
-   "status": "TODO",
+   "status": "PARTIAL",
    "deps": [
     "R.01",
     "R.05"
    ],
-   "file": null
+   "file": "docs/F1-function-fields.md"
   },
   {
    "id": "Q.hp",
@@ -541,6 +542,28 @@
     "H.lind"
    ],
    "file": "docs/E2-mertens-and-lindelof-under-RH.md"
+  },
+  {
+   "id": "R.07a",
+   "title": "Exact smoothed approximate functional equation (Theorem 12) with weight bounds",
+   "level": 1,
+   "status": "DONE",
+   "deps": [
+    "R.01",
+    "L0.gamma"
+   ],
+   "file": "docs/07-approximate-functional-equation-and-riemann-siegel.md"
+  },
+  {
+   "id": "H.num_line",
+   "title": "Numerical: first 1000 zeros on the line and simple (sign changes of Z = argument-principle count)",
+   "level": 2,
+   "status": "DONE",
+   "deps": [
+    "H.Z",
+    "R.04"
+   ],
+   "file": "docs/H3-zeros-on-the-line-outline.md"
   }
  ]
 }

@@ -51,3 +51,7 @@ def test_truncated_and_riemann_pi():
     for x, T, err, bound in rc.check_truncated((50.5,), (100,)): assert err < bound
     a, b = rc.C0_check(1000); assert abs(a - b) < 2e-3
     assert abs(rc.pi_riemann(1000.5, 1000) - 168) < 0.3
+
+def test_chi_and_mertens():
+    assert all(abs(v - 1) < 1e-3 for v in rc.check_chi_size())
+    M, worst = rc.mertens_table(10**5); assert M == -48 and worst[0] < 1

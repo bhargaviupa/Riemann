@@ -91,6 +91,28 @@
    "breakthrough": false
   },
   {
+   "year": 1908,
+   "who": "Lindelof",
+   "what": "Convexity of mu(sigma); Lindelof hypothesis",
+   "nodes": [
+    "H.lind"
+   ],
+   "conf": "M",
+   "breakthrough": false
+  },
+  {
+   "year": 1912,
+   "who": "Littlewood",
+   "what": "Under RH: log zeta is small right of the line; M(x)=O(x^{1/2+eps}) equivalence",
+   "nodes": [
+    "E.mert",
+    "E.mert_conv",
+    "E.lh"
+   ],
+   "conf": "M",
+   "breakthrough": false
+  },
+  {
    "year": 1914,
    "who": "Hardy",
    "what": "Infinitely many zeros on Re s=1/2",

@@ -9,7 +9,7 @@ graph TD
   L0_mellin["L0.mellin<br/>Mellin transform and inversion; Perron formula"]:::done
   L0_jensen["L0.jensen<br/>Jensen formula, Borel-Caratheodory, zero countin"]:::done
   L0_hadamard["L0.hadamard<br/>Hadamard factorization theorem"]:::done
-  L0_phragmen["L0.phragmen<br/>Phragmen-Lindelof strip theorem and three lines "]:::done
+  L0_phragmen["L0.phragmen<br/>Phragmen-Lindelof (strip, half-strip with polyno"]:::done
   L0_euler["L0.euler<br/>Euler product and unique factorisation"]:::done
   R_01["R.01<br/>Continuation, functional equation, xi entire (R1"]:::done
   R_02["R.02<br/>xi of order 1; Hadamard product; sum Re(1/rho) ("]:::done
@@ -26,10 +26,10 @@ graph TD
   H_sel["H.sel<br/>Selberg 1942: N0(T) >> T log T (positive proport"]:::todo
   H_lev["H.lev<br/>Levinson 1974: at least 1/3 of zeros on the line"]:::todo
   H_con["H.con<br/>Conrey 1989: at least 2/5 of zeros on the line"]:::todo
-  H_lind["H.lind<br/>Convexity bound and Lindelof hypothesis equivale"]:::todo
+  H_lind["H.lind<br/>Convexity bound zeta(1/2+it) << t^{1/4+eps}; Lin"]:::done
   H_lit["H.lit<br/>Littlewood: pi(x)-Li(x) changes sign infinitely "]:::todo
   E_rh["E.rh<br/>Riemann Hypothesis: all nontrivial zeros on Re s"]:::open
-  E_mert["E.mert<br/>RH <=> M(x)=O(x^{1/2+eps})"]:::todo
+  E_mert["E.mert<br/>RH <=> M(x)=O(x^{1/2+eps}) (both directions prov"]:::done
   E_psi["E.psi<br/>von Koch: RH <=> Psi(x)-x=O(x^{1/2} log^2 x) <=>"]:::done
   E_robin["E.robin<br/>Robin: RH <=> sigma(n)<e^gamma n loglog n (n>504"]:::todo
   E_li["E.li<br/>Li criterion: RH <=> lambda_n>=0 (both direction"]:::done
@@ -49,6 +49,7 @@ graph TD
   Q_num_gue["Q.num_gue<br/>Experiment: spacing/pair-correlation/number-vari"]:::done
   Q_orbit["Q.orbit<br/>Experiment: S(T) and the zeros themselves reprod"]:::done
   R_05t["R.05t<br/>Truncated explicit formula with explicit remaind"]:::done
+  E_lh["E.lh<br/>RH => log zeta = o(log t) right of the line => L"]:::done
   L0_base --> L0_abel
   L0_abel --> L0_gamma
   L0_base --> L0_gamma
@@ -105,13 +106,18 @@ graph TD
   L0_phragmen --> H_lev
   H_lev --> H_con
   L0_phragmen --> H_lind
-  H_afe --> H_lind
+  L0_gamma --> H_lind
+  R_01 --> H_lind
+  L0_abel --> H_lind
   R_05 --> H_lit
   R_06 --> H_lit
   R_02 --> E_rh
   R_04 --> E_rh
-  R_05 --> E_mert
+  L0_jensen --> E_mert
+  L0_phragmen --> E_mert
   L0_mellin --> E_mert
+  E_mert_conv --> E_mert
+  H_lind --> E_mert
   R_05t --> E_psi
   R_04 --> E_psi
   E_psi_conv --> E_psi
@@ -151,6 +157,9 @@ graph TD
   R_05 --> R_05t
   R_04 --> R_05t
   L0_mellin --> R_05t
+  L0_jensen --> E_lh
+  L0_phragmen --> E_lh
+  H_lind --> E_lh
   classDef done fill:#cfe8cf;
   classDef cited fill:#fff2b3;
   classDef todo fill:#eee;

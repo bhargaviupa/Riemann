@@ -273,14 +273,16 @@
   },
   {
    "id": "H.lind",
-   "title": "Convexity bound and Lindelof hypothesis equivalents",
+   "title": "Convexity bound zeta(1/2+it) << t^{1/4+eps}; Lindelof hypothesis stated",
    "level": 2,
-   "status": "TODO",
+   "status": "DONE",
    "deps": [
     "L0.phragmen",
-    "H.afe"
+    "L0.gamma",
+    "R.01",
+    "L0.abel"
    ],
-   "file": null
+   "file": "docs/H4-convexity-and-lindelof.md"
   },
   {
    "id": "H.lit",
@@ -306,14 +308,17 @@
   },
   {
    "id": "E.mert",
-   "title": "RH <=> M(x)=O(x^{1/2+eps})",
+   "title": "RH <=> M(x)=O(x^{1/2+eps}) (both directions proved)",
    "level": 3,
-   "status": "TODO",
+   "status": "DONE",
    "deps": [
-    "R.05",
-    "L0.mellin"
+    "L0.jensen",
+    "L0.phragmen",
+    "L0.mellin",
+    "E.mert_conv",
+    "H.lind"
    ],
-   "file": null
+   "file": "docs/E2-mertens-and-lindelof-under-RH.md"
   },
   {
    "id": "E.psi",
@@ -524,6 +529,18 @@
     "L0.mellin"
    ],
    "file": "docs/05b-truncated-explicit-formula-and-J.md"
+  },
+  {
+   "id": "E.lh",
+   "title": "RH => log zeta = o(log t) right of the line => Lindelof hypothesis",
+   "level": 3,
+   "status": "DONE",
+   "deps": [
+    "L0.jensen",
+    "L0.phragmen",
+    "H.lind"
+   ],
+   "file": "docs/E2-mertens-and-lindelof-under-RH.md"
   }
  ]
 }

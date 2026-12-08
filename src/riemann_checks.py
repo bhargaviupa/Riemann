@@ -405,3 +405,44 @@ if __name__ == "__main__":
         print("x=", x, " J exact", float(J_exact(x)), " J Riemann (N=0,100,1000):", [float(J_riemann(x, N)) for N in (0, 100, 1000)])
     for x in (100.5, 1000.5, 10000.5):
         print("x=", x, " pi exact", pi_exact(x), " pi_Riemann (N=0,50,300,1000):", [float(pi_riemann(x, N)) for N in (0, 50, 300, 1000)], " li:", float(_li(x)))
+
+
+# ---------------- files H4, E2 checks ----------------
+def check_convexity(Ts=(50, 200, 800, 3000), step=0.25):
+    """sup over t in [T/2, T] of |zeta(1/2+it)| / t^(1/4) (convexity says bounded; Lindelof says -> 0 like t^(-1/4+eps))."""
+    out = []
+    for T in Ts:
+        m = 0.0; t = T / 2
+        while t <= T:
+            m = max(m, float(abs(zeta(mpc(0.5, t))) / mpf(t) ** 0.25)); t += step
+        out.append((T, round(m, 4)))
+    return out
+
+def check_chi_size(sig=-0.1, ts=(10.0, 100.0, 1000.0)):
+    chi = lambda s: pi ** (s - 0.5) * gamma((1 - s) / 2) / gamma(s / 2)
+    return [float(abs(chi(mpc(sig, t))) / mpf(t / (2 * pi)) ** (0.5 - sig)) for t in ts]   # -> 1
+
+def mertens_table(N=10**6):
+    mu = [1] * (N + 1); isp = bytearray([1]) * (N + 1)
+    for p in range(2, N + 1):
+        if isp[p]:
+            for m in range(p, N + 1, p):
+                isp[m] = 0 if m > p else 1; mu[m] = -mu[m]
+            pp = p * p
+            for m in range(pp, N + 1, pp): mu[m] = 0
+    M = 0; worst = (0.0, 0); 
+    for n in range(1, N + 1):
+        M += mu[n]
+        if n > 200 and abs(M) / n ** 0.5 > worst[0]: worst = (abs(M) / n ** 0.5, n)
+    return M, worst
+
+def check_logzeta_small(sig=0.75, ts=(100.0, 1000.0, 10000.0)):
+    """|log zeta(sigma+it)| / log t at a few heights (E2.2 under RH: -> 0)."""
+    return [float(abs(log(zeta(mpc(sig, t)))) / log(mpf(t))) for t in ts]
+
+if __name__ == "__main__":
+    print("\n-- files H4 / E2 --")
+    print("sup |zeta(1/2+it)| t^-1/4 over [T/2,T]:", check_convexity())
+    print("|chi(-0.1+it)| / (t/2pi)^0.6 -> 1:", check_chi_size())
+    print("M(10^6), max |M(n)|/sqrt(n) for 200<n<=10^6:", mertens_table())
+    print("|log zeta(0.75+it)|/log t:", check_logzeta_small())

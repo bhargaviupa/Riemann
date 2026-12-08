@@ -2,7 +2,7 @@
 Writes docs/GRAPH.md (mermaid) and prints a build order. Usage: python3 src/claims_graph.py"""
 import json, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-STATUS = {"DONE", "CITED", "TODO", "OPEN", "BASE"}
+STATUS = {"DONE", "CITED", "TODO", "OPEN", "BASE", "PARTIAL"}
 
 def load():
     return json.loads((ROOT / "docs/claims.json").read_text())["claims"]
@@ -20,7 +20,7 @@ def validate(claims):
             errs.append(f"{c['id']}: DONE but file missing")
         if c["status"] == "DONE":   # from-scratch rule: DONE may not rest on TODO
             for d in c["deps"]:
-                if d in byid and byid[d]["status"] in ("TODO", "CITED"):
+                if d in byid and byid[d]["status"] in ("TODO", "CITED", "PARTIAL"):
                     errs.append(f"{c['id']}: DONE but depends on unfinished {d}")
     return errs
 
@@ -44,7 +44,7 @@ def report(claims):
         for d in byid[i]["deps"]:
             if d in seen: continue
             seen.add(d)
-            if byid[d]["status"] in ("TODO", "CITED"): debt.setdefault(d, set())
+            if byid[d]["status"] in ("TODO", "CITED", "PARTIAL"): debt.setdefault(d, set())
             leaves(d, seen)
     for c in claims:
         if c["status"] == "DONE":
@@ -52,7 +52,7 @@ def report(claims):
     return sorted(debt)
 
 def mermaid(claims):
-    sym = {"DONE": ":::done", "CITED": ":::cited", "TODO": ":::todo", "OPEN": ":::open", "BASE": ":::done"}
+    sym = {"DONE": ":::done", "CITED": ":::cited", "TODO": ":::todo", "OPEN": ":::open", "BASE": ":::done", "PARTIAL": ":::cited"}
     lines = ["```mermaid", "graph TD"]
     for c in claims:
         n = c["id"].replace(".", "_")

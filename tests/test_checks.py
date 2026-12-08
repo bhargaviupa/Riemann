@@ -46,3 +46,8 @@ def test_spectral_stats_and_orbits():
     pts = osum.S_actual(g)[::2]; act = [v for _, v in pts]
     L = osum.lambda_table(300); est = [osum.S_orbits(t, L, True) for t, _ in pts]
     assert osum.corr(act, est) > 0.99
+
+def test_truncated_and_riemann_pi():
+    for x, T, err, bound in rc.check_truncated((50.5,), (100,)): assert err < bound
+    a, b = rc.C0_check(1000); assert abs(a - b) < 2e-3
+    assert abs(rc.pi_riemann(1000.5, 1000) - 168) < 0.3

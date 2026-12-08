@@ -30,7 +30,7 @@ graph TD
   H_lit["H.lit<br/>Littlewood: pi(x)-Li(x) changes sign infinitely "]:::todo
   E_rh["E.rh<br/>Riemann Hypothesis: all nontrivial zeros on Re s"]:::open
   E_mert["E.mert<br/>RH <=> M(x)=O(x^{1/2+eps})"]:::todo
-  E_psi["E.psi<br/>RH <=> psi(x)-x=O(x^{1/2} log^2 x)"]:::todo
+  E_psi["E.psi<br/>von Koch: RH <=> Psi(x)-x=O(x^{1/2} log^2 x) <=>"]:::done
   E_robin["E.robin<br/>Robin: RH <=> sigma(n)<e^gamma n loglog n (n>504"]:::todo
   E_li["E.li<br/>Li criterion: RH <=> lambda_n>=0 (both direction"]:::done
   E_dbn["E.dbn<br/>de Bruijn-Newman constant Lambda>=0 (Rodgers-Tao"]:::todo
@@ -42,12 +42,13 @@ graph TD
   Q_bk["Q.bk<br/>Berry-Keating (1999): H=xp semiclassics reproduc"]:::todo
   Q_moments["Q.moments<br/>Keating-Snaith (2000): moments of zeta vs charac"]:::todo
   Q_bbm["Q.bbm<br/>Bender-Brody-Muller (2017) PT-symmetric Hamilton"]:::open
-  R_05b["R.05b<br/>Riemann's J(x) and pi(x) formulas via Li(x^rho)"]:::todo
-  R_06b["R.06b<br/>PNT with error term x*exp(-c sqrt(log x)) from z"]:::todo
+  R_05b["R.05b<br/>Riemann's J(x), pi(x) formulas: proved up to ide"]:::cited
+  R_06b["R.06b<br/>PNT with error term x*exp(-c sqrt(log x)) from z"]:::done
   E_psi_conv["E.psi_conv<br/>Psi(x)-x=O(x^theta) => no zeros with Re>theta (s"]:::done
   E_mert_conv["E.mert_conv<br/>M(x)=O(x^theta) => no zeros with Re>theta (Merte"]:::done
   Q_num_gue["Q.num_gue<br/>Experiment: spacing/pair-correlation/number-vari"]:::done
   Q_orbit["Q.orbit<br/>Experiment: S(T) and the zeros themselves reprod"]:::done
+  R_05t["R.05t<br/>Truncated explicit formula with explicit remaind"]:::done
   L0_base --> L0_abel
   L0_abel --> L0_gamma
   L0_base --> L0_gamma
@@ -111,8 +112,9 @@ graph TD
   R_04 --> E_rh
   R_05 --> E_mert
   L0_mellin --> E_mert
-  R_05 --> E_psi
-  E_rh --> E_psi
+  R_05t --> E_psi
+  R_04 --> E_psi
+  E_psi_conv --> E_psi
   E_psi --> E_robin
   R_02 --> E_li
   R_04 --> E_li
@@ -135,8 +137,10 @@ graph TD
   H_afe --> Q_moments
   Q_hp --> Q_bbm
   R_05 --> R_05b
-  R_05 --> R_06b
+  R_05t --> R_05b
+  R_05t --> R_06b
   H_zfree --> R_06b
+  R_06 --> R_06b
   L0_euler --> E_psi_conv
   L0_abel --> E_psi_conv
   L0_euler --> E_mert_conv
@@ -144,6 +148,9 @@ graph TD
   R_04 --> Q_num_gue
   R_05 --> Q_orbit
   R_04 --> Q_orbit
+  R_05 --> R_05t
+  R_04 --> R_05t
+  L0_mellin --> R_05t
   classDef done fill:#cfe8cf;
   classDef cited fill:#fff2b3;
   classDef todo fill:#eee;

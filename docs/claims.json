@@ -317,14 +317,15 @@
   },
   {
    "id": "E.psi",
-   "title": "RH <=> psi(x)-x=O(x^{1/2} log^2 x)",
+   "title": "von Koch: RH <=> Psi(x)-x=O(x^{1/2} log^2 x) <=> O(x^{1/2+eps}) (both directions proved)",
    "level": 3,
-   "status": "TODO",
+   "status": "DONE",
    "deps": [
-    "R.05",
-    "E.rh"
+    "R.05t",
+    "R.04",
+    "E.psi_conv"
    ],
-   "file": null
+   "file": "docs/05b-truncated-explicit-formula-and-J.md"
   },
   {
    "id": "E.robin",
@@ -448,24 +449,26 @@
   },
   {
    "id": "R.05b",
-   "title": "Riemann's J(x) and pi(x) formulas via Li(x^rho)",
+   "title": "Riemann's J(x), pi(x) formulas: proved up to identification of the constant (-log 2), which is verified numerically only",
    "level": 1,
-   "status": "TODO",
+   "status": "PARTIAL",
    "deps": [
-    "R.05"
+    "R.05",
+    "R.05t"
    ],
-   "file": null
+   "file": "docs/05b-truncated-explicit-formula-and-J.md"
   },
   {
    "id": "R.06b",
    "title": "PNT with error term x*exp(-c sqrt(log x)) from zero-free region + explicit formula",
    "level": 1,
-   "status": "TODO",
+   "status": "DONE",
    "deps": [
-    "R.05",
-    "H.zfree"
+    "R.05t",
+    "H.zfree",
+    "R.06"
    ],
-   "file": null
+   "file": "docs/05b-truncated-explicit-formula-and-J.md"
   },
   {
    "id": "E.psi_conv",
@@ -509,6 +512,18 @@
     "R.04"
    ],
    "file": "docs/Q1-spectral-and-quantum-side.md"
+  },
+  {
+   "id": "R.05t",
+   "title": "Truncated explicit formula with explicit remainder (Theorem 8')",
+   "level": 1,
+   "status": "DONE",
+   "deps": [
+    "R.05",
+    "R.04",
+    "L0.mellin"
+   ],
+   "file": "docs/05b-truncated-explicit-formula-and-J.md"
   }
  ]
 }

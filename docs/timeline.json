@@ -40,7 +40,9 @@
    "who": "von Mangoldt",
    "what": "Proves Riemann's explicit formula (Chebyshev psi form)",
    "nodes": [
-    "R.05"
+    "R.05",
+    "R.05t",
+    "R.05b"
    ],
    "conf": "H",
    "breakthrough": false
@@ -61,7 +63,8 @@
    "who": "de la Vallee Poussin",
    "what": "Zero-free region and error term in PNT",
    "nodes": [
-    "H.zfree"
+    "H.zfree",
+    "R.06b"
    ],
    "conf": "H",
    "breakthrough": false

@@ -329,3 +329,79 @@ def check_Li(nmax=5):
 if __name__ == "__main__":
     print("\n-- file E1 --")
     print("(n, lambda_n from 200 zeros, lambda_n from derivative formula), height T:", check_Li())
+
+
+# ---------------- file 05b checks ----------------
+from mpmath import li as _li, ei as _ei, quad as _quad
+
+def mobius(n):
+    r, m, p = 1, n, 2
+    while p * p <= m:
+        if m % p == 0:
+            m //= p
+            if m % p == 0: return 0
+            r = -r
+        p += 1
+    return -r if m > 1 else r
+
+def J_exact(x):
+    s = mpf(0)
+    for n in range(2, int(x) + 1):
+        for p in range(2, n + 1):
+            if n % p == 0:
+                m = n
+                while m % p == 0: m //= p
+                if m == 1:
+                    k = 0; q = 1
+                    while q < n: q *= p; k += 1
+                    s += mpf(1) / k
+                break
+    return s
+
+_zlist = None
+def zeros_list(N):
+    global _zlist
+    if _zlist is None or len(_zlist) < N:
+        import zeros_data
+        g = zeros_data.load(1000)
+        _zlist = [mpc(0.5, v) for v in g]
+    return _zlist[:N]
+
+def J_riemann(x, N):
+    x = mpf(x)
+    zs = zeros_list(N)
+    tail = _quad(lambda t: 1 / (t * (t * t - 1) * log(t)), [x, 2 * x, mp.inf]) if x > 1 else 0
+    return _li(x) - 2 * sum(_ei(r * log(x)).real for r in zs) - log(2) + tail
+
+def C0_check(N=1000):
+    zs = zeros_list(N)
+    S = 2 * sum((_ei(r * log(2)) - 2 ** r / (r * log(2))).real for r in zs)
+    C0 = -_li(2) + (2 - log(2 * pi) - log(mpf(3) / 4) / 2) / log(2) + S
+    I = _quad(lambda t: 1 / (t * (t * t - 1) * log(t)), [2, 4, mp.inf])
+    return C0 - I, -log(2)
+
+def pi_riemann(x, N):
+    return sum(mpf(mobius(n)) / n * J_riemann(mpf(x) ** (mpf(1) / n), N) for n in range(1, int(mp.log(x, 2)) + 1))
+
+def pi_exact(x):
+    return sum(1 for n in range(2, int(x) + 1) if all(n % d for d in range(2, int(n ** .5) + 1)))
+
+def check_truncated(xs=(50.5, 200.3), Ts=(30, 100, 400)):
+    out = []
+    for x in xs:
+        ex = Psi_direct(x)
+        for T in Ts:
+            zs = [r for r in zeros_list(1000) if r.imag < T]
+            val = x - 2 * sum(((mpf(x) ** r) / r).real for r in zs) - log(2 * pi) - log(1 - mpf(x) ** -2) / 2
+            out.append((x, T, float(abs(val - ex)), float(x * log(x * T) ** 2 / T)))
+    return out
+
+if __name__ == "__main__":
+    print("\n-- file 05b --")
+    print("Truncated formula (x, T, |error|, x log^2(xT)/T):")
+    for r in check_truncated(): print("  ", r)
+    print("C0 - int_2^inf vs -log 2 (1000 zeros):", C0_check())
+    for x in (100.5, 1000.5):
+        print("x=", x, " J exact", float(J_exact(x)), " J Riemann (N=0,100,1000):", [float(J_riemann(x, N)) for N in (0, 100, 1000)])
+    for x in (100.5, 1000.5, 10000.5):
+        print("x=", x, " pi exact", pi_exact(x), " pi_Riemann (N=0,50,300,1000):", [float(pi_riemann(x, N)) for N in (0, 50, 300, 1000)], " li:", float(_li(x)))

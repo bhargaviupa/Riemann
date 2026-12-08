@@ -217,6 +217,7 @@ The idea attributed to Hilbert and Pólya: the heights γ of the zeros might be 
 - **Nearest-neighbour spacings, first 1000 zeros.** Kolmogorov–Smirnov distance 0.043 from the GUE surmise, 0.32 from Poisson. Spacing variance 0.144 against 0.178 for GUE.
 - **S(T) as a sum over prime powers.** Using prime powers up to 50 with a smooth cutoff, correlation with the true S(T) at 500 points is 0.998.
 - **Zeros predicted from primes alone.** All 202 zeros below height 400 located with no zeros used as input. Root-mean-square error 0.038, 0.019, 0.012 mean spacings for prime powers up to 50, 300, 2000.
+- **A close pair of zeros (gap 0.042 mean spacings near t = 7005.08).** The prime sum does not separate the pair: predicted gap 0.52 with prime powers up to T/2π and still 0.27 with prime powers up to 10⁶.
 - **How many primes are needed at height T.** With prime powers up to T/2π the error is 0.04 to 0.06 mean spacings at T ≈ 300, 1350 and 9940. Accuracy at a fixed multiple of T/2π is roughly independent of height, and it improves only slowly beyond that.
 
 Caveats:
@@ -228,7 +229,7 @@ Full text: [Q1-spectral-and-quantum-side.md](Q1-spectral-and-quantum-side.md)
 
 ## Ideas and gaps worth exploring (exploratory, not claims)
 
-1. **Resolving close pairs of zeros from primes** (new, small experiment). Our blind predictions never missed or duplicated a zero, but they must fail near unusually close pairs (Lehmer pairs, the first near t ≈ 7005). Measure the smallest prime cutoff that separates a known close pair and test whether it scales with the inverse gap.
+1. **Primes are exponentially blind to near-collisions of zeros** (observed here, one pair; consistent with known heuristics). Result of a first experiment. At the closest early pair of zeros (t ≈ 7005.08, gap 0.042 mean spacings) the prime sum shows one smeared double step, even with 78,734 prime powers. Its sharpness follows 2·log X / log(T/2π) to within a few percent, so separating a gap of δ mean spacings needs prime powers up to about (T/2π)^(1/δ): roughly 10^72 for this pair. A failure of RH would begin as exactly such a collision, so explicit-formula methods with short prime sums cannot see it. Open question: is there a weighting of the prime sum, or extra arithmetic input, that beats this Fourier-uncertainty limit?
 2. **The variance deficit** (check of a published prediction). Spacing variance at height up to 1419 is 0.144, below the GUE value 0.178. Bogomolny and Keating give an arithmetic correction to the GUE pair correlation. Test whether it predicts 0.144 quantitatively at this height.
 3. **Lehmer pairs and Λ** (reproduction, connects two chapters). Under the heat flow, close zeros move apart at a rate set by their gap. Each close pair therefore gives a lower bound for Λ (the Csordas–Smith–Varga method). Reproduce the bound from our own zeros using the dynamics we derived.
 4. **Weil positivity as a matrix** (numerical exploration). Weil's criterion says a quadratic form built from the explicit formula is non-negative exactly when RH holds. Truncate to test functions supported on primes up to X and track the smallest eigenvalue as X grows.

@@ -100,8 +100,26 @@ regularized by the smooth cutoff; with a sharp cutoff the convergence is only co
    rule; (b) accuracy improves only slowly with X — roughly halving per decade — as expected from a
    conditionally convergent sum; (c) the one-to-one matching is **not** guaranteed in general: it
    must fail near close pairs of zeros (Lehmer phenomena), none of which lie in these windows.
-   Open follow-up: find the smallest X that separates a known close pair (e.g. near t≈7005) and
-   test whether it scales like the inverse gap. Small samples; exploratory, not a theorem.
+   **Close pair, done** (`src/lehmer_pair.py`, zeros #6690–6730 in `data/zeros_6690_6730.txt`). The
+   pair at 7005.0629, 7005.1006 has gap 0.042 mean spacings. Predicted positions of the two crossings,
+   in mean spacings relative to the first zero (true values 0 and 0.042):
+
+   | X | orbits | predicted positions | predicted gap | steepest rise of the count (levels per spacing) | 2·log X / log(T/2π) |
+   |---|---|---|---|---|---|
+   | 10² | 35 | −0.295, 0.437 | 0.73 | 1.5 | 1.31 |
+   | 1115 = T/2π | 212 | −0.216, 0.300 | 0.52 | 2.1 | 2.00 |
+   | 10⁴ | 1280 | −0.163, 0.231 | 0.39 | 2.7 | 2.63 |
+   | 10⁵ | 9700 | −0.134, 0.192 | 0.33 | 3.3 | 3.28 |
+   | 10⁶ | 78734 | −0.109, 0.163 | 0.27 | 4.0 | 3.94 |
+
+   The prime sum sees the pair as one smeared double step. Its steepest slope follows
+   2·log X/log(T/2π) closely: orbits of period up to log X resolve height differences of about
+   2π/log X and no finer (Fourier uncertainty). Consequence: a gap of δ mean spacings needs
+   log X ≈ log(T/2π)/δ, i.e. **X ≈ (T/2π)^{1/δ}**. Typical zeros (δ≈1) need X≈T/2π, the Heisenberg
+   length; this pair would need X≈1115^{24}≈10^{72}. So the prime side locates typical zeros cheaply
+   but is exponentially blind to near-collisions, which is exactly where a violation of RH would
+   have to show up (two zeros meeting and leaving the line). One pair, one height: an observation
+   consistent with the standard resolution heuristic, not a theorem.
 2. **Corrections to GUE.** Fit the variance deficit 0.180−0.144 against the Bogomolny–Keating
    formula to see whether the arithmetic correction predicts it quantitatively at T~1400.
 3. **Where does Σ² saturate** as a function of T? Berry predicts a height-dependent plateau from the

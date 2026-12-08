@@ -1,0 +1,39 @@
+{
+ "_note": "status: DONE (written here, from earlier nodes), CITED (standard theorem, not yet re-derived: must be re-derived to meet the from-scratch goal), TODO, OPEN. 'cite' strings come from memory and MUST be checked against the sources when each file is written.",
+ "claims": [
+  {"id":"L0.abel",   "title":"Abel summation, Euler-Maclaurin",          "level":0,"status":"TODO","deps":[],"file":null},
+  {"id":"L0.gamma",  "title":"Gamma function: continuation, reflection, Stirling, digamma(1/2)","level":0,"status":"TODO","deps":[],"file":null},
+  {"id":"L0.poisson","title":"Poisson summation and Gaussian self-duality","level":0,"status":"TODO","deps":[],"file":null},
+  {"id":"L0.mellin", "title":"Mellin transform and inversion; Perron formula","level":0,"status":"TODO","deps":["L0.abel"],"file":null},
+  {"id":"L0.jensen", "title":"Jensen formula, Borel-Caratheodory, zero counting for entire functions","level":0,"status":"TODO","deps":[],"file":null},
+  {"id":"L0.hadamard","title":"Hadamard factorization theorem",         "level":0,"status":"CITED","deps":["L0.jensen"],"file":"docs/02-order-one-and-hadamard-product.md"},
+  {"id":"L0.phragmen","title":"Phragmen-Lindelof principle",            "level":0,"status":"TODO","deps":[],"file":null},
+  {"id":"L0.euler",  "title":"Euler product and unique factorisation",   "level":0,"status":"TODO","deps":[],"file":null},
+
+  {"id":"R.01",  "title":"Continuation, functional equation, xi entire (R1-R3)","level":1,"status":"DONE","deps":["L0.poisson","L0.gamma","L0.euler"],"file":"docs/01-continuation-and-functional-equation.md"},
+  {"id":"R.02",  "title":"xi of order 1; Hadamard product; sum Re(1/rho) (R5)","level":1,"status":"DONE","deps":["R.01","L0.hadamard","L0.gamma"],"file":"docs/02-order-one-and-hadamard-product.md"},
+  {"id":"R.03",  "title":"No zeros on Re s=1; Mertens 3-4-1 inequality (R4)","level":1,"status":"TODO","deps":["R.01","L0.euler"],"file":null},
+  {"id":"R.04",  "title":"Riemann-von Mangoldt N(T) formula (R6)",       "level":1,"status":"TODO","deps":["R.02","L0.gamma","L0.jensen"],"file":null},
+  {"id":"R.05",  "title":"Explicit formula for psi(x), J(x), pi(x) (R7,R8,R10)","level":1,"status":"TODO","deps":["R.02","R.04","L0.mellin"],"file":null},
+  {"id":"R.06",  "title":"Prime number theorem (R9)",                   "level":1,"status":"TODO","deps":["R.03","R.05"],"file":null},
+  {"id":"R.07",  "title":"Riemann-Siegel formula (R12)",                "level":1,"status":"TODO","deps":["R.01","L0.abel"],"file":null},
+
+  {"id":"H.zfree","title":"Zero-free regions (de la Vallee Poussin; Vinogradov-Korobov)","level":2,"status":"TODO","deps":["R.03","R.04"],"file":null},
+  {"id":"H.Z",    "title":"Hardy Z-function: real on the line, |Z|=|zeta|","level":2,"status":"TODO","deps":["R.01","L0.gamma"],"file":null},
+  {"id":"H.hardy","title":"Hardy 1914: infinitely many zeros on Re s=1/2","level":2,"status":"TODO","deps":["H.Z","R.02","L0.poisson"],"file":null},
+  {"id":"H.afe",  "title":"Approximate functional equation; mean value of |zeta|^2 (Hardy-Littlewood 1918/21)","level":2,"status":"TODO","deps":["H.Z","R.07","L0.mellin"],"file":null},
+  {"id":"H.hl",   "title":"Hardy-Littlewood 1921: N0(T) >> T (positive-density-type lower bound)","level":2,"status":"TODO","deps":["H.hardy","H.afe"],"file":null},
+  {"id":"H.sel",  "title":"Selberg 1942: N0(T) >> T log T (positive proportion)","level":2,"status":"TODO","deps":["H.hl","R.04"],"file":null},
+  {"id":"H.lev",  "title":"Levinson 1974: at least 1/3 of zeros on the line","level":2,"status":"TODO","deps":["H.sel","L0.phragmen"],"file":null},
+  {"id":"H.con",  "title":"Conrey 1989: at least 2/5 of zeros on the line","level":2,"status":"TODO","deps":["H.lev"],"file":null},
+  {"id":"H.lind", "title":"Convexity bound and Lindelof hypothesis equivalents","level":2,"status":"TODO","deps":["L0.phragmen","H.afe"],"file":null},
+  {"id":"H.lit",  "title":"Littlewood: pi(x)-Li(x) changes sign infinitely often","level":2,"status":"TODO","deps":["R.05","R.06"],"file":null},
+
+  {"id":"E.rh",   "title":"Riemann Hypothesis: all nontrivial zeros on Re s=1/2","level":3,"status":"OPEN","deps":["R.02","R.04"],"file":null},
+  {"id":"E.mert", "title":"RH <=> M(x)=O(x^{1/2+eps})",                "level":3,"status":"TODO","deps":["R.05","L0.mellin"],"file":null},
+  {"id":"E.psi",  "title":"RH <=> psi(x)-x=O(x^{1/2} log^2 x)",        "level":3,"status":"TODO","deps":["R.05","E.rh"],"file":null},
+  {"id":"E.robin","title":"Robin: RH <=> sigma(n)<e^gamma n loglog n (n>5040)","level":3,"status":"TODO","deps":["E.psi"],"file":null},
+  {"id":"E.li",   "title":"Li criterion: RH <=> lambda_n>=0 for all n","level":3,"status":"TODO","deps":["R.02"],"file":null},
+  {"id":"E.dbn",  "title":"de Bruijn-Newman constant Lambda>=0 (Rodgers-Tao) and RH <=> Lambda<=0","level":3,"status":"TODO","deps":["R.02","L0.poisson"],"file":null}
+ ]
+}

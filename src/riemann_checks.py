@@ -53,3 +53,54 @@ if __name__ == "__main__":
     print("Im xi on critical line  :", check_xi_real_on_line())
     print("N(100) actual, RvM approx:", check_zero_counting())
     print("max |Re rho - 1/2|, first 20 zeros:", check_zeros_on_line())
+
+
+# ---------------- file 02 checks ----------------
+from mpmath import euler, diff, mpf, mpc, log, exp, pi
+from functools import lru_cache
+import mpmath
+
+zetazero = lru_cache(maxsize=None)(mpmath.zetazero)
+
+def check_growth(points=((5, 3), (20, 10), (60, -40), (-30, 25), (0.5, 100))):
+    """max over points of log|xi(s)| / (4|s|log|s|); Theorem 2 says <= ~1."""
+    out = []
+    for a, b in points:
+        s = mpc(a, b)
+        out.append(log(abs(xi(s))) / (4 * abs(s) * log(abs(s))))
+    return max(out)
+
+def B_closed():
+    return -(1 + euler / 2 - log(4 * pi) / 2)          # = -sum Re(1/rho)
+
+def B_numeric():
+    return diff(lambda s: log(xi(s)), 0)                # xi'/xi(0)
+
+def sum_re_inv_rho(nzeros=150):
+    """sum over first nzeros pairs (rho, conj rho) of Re(1/rho) + tail estimate."""
+    tot = mpf(0)
+    for k in range(1, nzeros + 1):
+        r = zetazero(k)
+        tot += 2 * (1 / r).real
+    T = r.imag
+    tail = (log(T / (2 * pi)) + 1) / (2 * pi * T)       # int_T^inf N'(t)/t^2 dt, N'(t)=log(t/2pi)/2pi
+    return tot, tot + tail
+
+def hadamard_ratio(t, nzeros=150):
+    """xi(1/2+it)/xi(1/2) vs prod(1 - t^2/alpha^2) (alpha=gamma real here)."""
+    prod = mpf(1)
+    for k in range(1, nzeros + 1):
+        g = zetazero(k).imag
+        prod *= 1 - mpf(t) ** 2 / g ** 2
+    T = g
+    tail = exp(-mpf(t) ** 2 * (log(T / (2 * pi)) + 1) / (2 * pi * T))
+    return xi(mpc(0.5, t)) / xi(mpf(1) / 2), prod, prod * tail
+
+if __name__ == "__main__":
+    print("\n-- file 02 --")
+    print("max log|xi|/(4|s|log|s|)  :", check_growth())
+    print("B closed form, xi'/xi(0)  :", B_closed(), B_numeric())
+    raw, corr = sum_re_inv_rho()
+    print("sum Re(1/rho) vs 0.0230957:", raw, corr)
+    for t in (1, 3, 7):
+        print("Hadamard ratio t=%d       :" % t, hadamard_ratio(t))

@@ -16,3 +16,11 @@ Every statement carries a status tag (see `docs/00-registry.md`):
 
 Layout: `docs/` proofs and registry, `src/riemann_checks.py` numerical checks,
 `tests/` pytest wrappers. Run `python3 src/riemann_checks.py`.
+
+## From-scratch rule and dependency graph
+`docs/claims.json` is the single source of truth: every theorem lists the earlier
+results it uses. `python3 src/claims_graph.py` rejects cycles/dangling deps, prints a
+build order and regenerates `docs/GRAPH.md`. A node may be `CITED` (standard theorem
+used but not yet re-derived) only until its Level-0 foundation is written; the script
+prints this "debt list". Levels: 0 foundations, 1 Riemann's memoir, 2 Hardy-Littlewood
+and successors (critical-line results, zero-free regions), 3 RH equivalences/extensions.

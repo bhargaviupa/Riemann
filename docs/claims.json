@@ -338,13 +338,14 @@
   },
   {
    "id": "E.li",
-   "title": "Li criterion: RH <=> lambda_n>=0 for all n",
+   "title": "Li criterion: RH <=> lambda_n>=0 (both directions proved)",
    "level": 3,
-   "status": "TODO",
+   "status": "DONE",
    "deps": [
-    "R.02"
+    "R.02",
+    "R.04"
    ],
-   "file": null
+   "file": "docs/E1-rh-equivalences.md"
   },
   {
    "id": "E.dbn",
@@ -465,6 +466,28 @@
     "H.zfree"
    ],
    "file": null
+  },
+  {
+   "id": "E.psi_conv",
+   "title": "Psi(x)-x=O(x^theta) => no zeros with Re>theta (so error x^{1/2+eps} => RH)",
+   "level": 3,
+   "status": "DONE",
+   "deps": [
+    "L0.euler",
+    "L0.abel"
+   ],
+   "file": "docs/E1-rh-equivalences.md"
+  },
+  {
+   "id": "E.mert_conv",
+   "title": "M(x)=O(x^theta) => no zeros with Re>theta (Mertens => RH direction)",
+   "level": 3,
+   "status": "DONE",
+   "deps": [
+    "L0.euler",
+    "L0.abel"
+   ],
+   "file": "docs/E1-rh-equivalences.md"
   }
  ]
 }

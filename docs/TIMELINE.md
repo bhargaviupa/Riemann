@@ -10,7 +10,7 @@
 | 1895 | von Mangoldt | Proves Riemann's explicit formula (Chebyshev psi form) | R.05 (DONE) | H |
 | 1896 | Hadamard; de la Vallee Poussin | ★ Independently prove zeta(1+it)!=0 and hence the prime number theorem | R.03 (DONE), R.06 (DONE) | H |
 | 1899 | de la Vallee Poussin | Zero-free region and error term in PNT | H.zfree (DONE) | H |
-| 1901 | von Koch | RH <=> pi(x)=Li(x)+O(sqrt(x) log x) | E.psi (TODO) | H |
+| 1901 | von Koch | RH <=> pi(x)=Li(x)+O(sqrt(x) log x) | E.psi (TODO), E.psi_conv (DONE) | H |
 | 1905 | von Mangoldt | Proves N(T)=(T/2pi)log(T/2pi)-T/2pi+O(log T) | R.04 (DONE) | H |
 | 1914 | Hardy | ★ Infinitely many zeros on Re s=1/2 | H.Z (DONE), H.hardy (DONE) | H |
 | 1914 | Littlewood | ★ pi(x)-Li(x) changes sign infinitely often | H.lit (TODO) | H |
@@ -32,9 +32,10 @@
 | 1984 | Robin | RH <=> sigma(n)<e^gamma n loglog n for n>5040 | E.robin (TODO) | H |
 | 1985 | Odlyzko; te Riele | Disprove the Mertens conjecture |M(x)|<sqrt(x) | E.mert (TODO) | H |
 | 1989 | Conrey | At least 2/5 of the zeros are on the line | H.con (TODO) | H |
-| 1997 | Li | RH <=> lambda_n>=0 for all n | E.li (TODO) | H |
+| 1997 | Li | RH <=> lambda_n>=0 for all n | E.li (DONE) | H |
 | 1999 | Berry; Keating | ★ H=xp semiclassical model: smooth zero counting reproduced; quantum chaos without time-reversal symmetry | Q.bk (TODO) | H |
 | 1999 | Connes | Trace formula in noncommutative geometry; spectral realization of zeros as absorption spectrum | Q.bk (TODO) | M |
+| 1999 | Bombieri; Lagarias | Clarify Li's criterion (positivity, asymptotics of lambda_n under/without RH) | E.li (DONE) | M |
 | 2000 | Keating; Snaith | ★ Moments of |zeta| and CUE characteristic polynomials | Q.moments (TODO) | H |
 | 2011 | Bui; Conrey; Young | At least 41% of zeros on the line (Feng 2012: 41.28%) | H.con (TODO) | M |
 | 2017 | Bender; Brody; Muller | PT-symmetric Hamiltonian claimed to relate to zeros; self-adjointness disputed | Q.bbm (OPEN) | M |

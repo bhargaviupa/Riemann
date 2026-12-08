@@ -71,7 +71,8 @@
    "who": "von Koch",
    "what": "RH <=> pi(x)=Li(x)+O(sqrt(x) log x)",
    "nodes": [
-    "E.psi"
+    "E.psi",
+    "E.psi_conv"
    ],
    "conf": "H",
    "breakthrough": false
@@ -312,6 +313,16 @@
    "what": "Trace formula in noncommutative geometry; spectral realization of zeros as absorption spectrum",
    "nodes": [
     "Q.bk"
+   ],
+   "conf": "M",
+   "breakthrough": false
+  },
+  {
+   "year": 1999,
+   "who": "Bombieri; Lagarias",
+   "what": "Clarify Li's criterion (positivity, asymptotics of lambda_n under/without RH)",
+   "nodes": [
+    "E.li"
    ],
    "conf": "M",
    "breakthrough": false

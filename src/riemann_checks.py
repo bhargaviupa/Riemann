@@ -297,3 +297,35 @@ if __name__ == "__main__":
     print("Phi(i alpha) vs (1/pi) int Xi cosh:", check_Phi_ialpha())
     print("|Phi(i alpha)| near pi/4 (should -> 0):", [(a, float(Phi_boundary(a))) for a in (0.5, 0.65, 0.72, 0.76, 0.775)])
     print("Im Z(t) (should be 0):", check_Z_real())
+
+
+# ---------------- file E1 checks (Li coefficients) ----------------
+def li_from_zeros(nmax=5, nz=200):
+    lam1 = 1 + euler / 2 - log(4 * pi) / 2
+    zs = [zetazero(k) for k in range(1, nz + 1)]
+    out = []
+    for n in range(1, nmax + 1):
+        tot = mpf(0)
+        for r in zs:
+            for rho in (r, r.conjugate()):
+                w = 1 - 1 / rho
+                tot += (1 - w ** n - n * (1 - w)).real
+        out.append(n * lam1 + tot)
+    T = zs[-1].imag
+    tail = 2 * (log(T / (2 * pi)) + 1) / (2 * pi * T)          # sum over gamma>T of 2/gamma^2
+    out = [v + mp.binomial(n + 1, 2) * tail for n, v in enumerate(out)]   # tail of -C(n,2) Re(1/rho^2)
+    return out, T
+
+def li_from_derivative(n):
+    xi_safe = lambda s: mpf(1) / 2 if s == 1 else xi(s)       # removable singularity: xi(1)=1/2
+    f = lambda s: s ** (n - 1) * log(xi_safe(s))
+    return mp.diff(f, 1, n) / mp.factorial(n - 1)
+
+def check_Li(nmax=5):
+    a, T = li_from_zeros(nmax)
+    b = [li_from_derivative(n) for n in range(1, nmax + 1)]
+    return [(n + 1, float(a[n]), float(b[n].real)) for n in range(nmax)], float(T)
+
+if __name__ == "__main__":
+    print("\n-- file E1 --")
+    print("(n, lambda_n from 200 zeros, lambda_n from derivative formula), height T:", check_Li())

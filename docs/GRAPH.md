@@ -32,7 +32,7 @@ graph TD
   E_mert["E.mert<br/>RH <=> M(x)=O(x^{1/2+eps})"]:::todo
   E_psi["E.psi<br/>RH <=> psi(x)-x=O(x^{1/2} log^2 x)"]:::todo
   E_robin["E.robin<br/>Robin: RH <=> sigma(n)<e^gamma n loglog n (n>504"]:::todo
-  E_li["E.li<br/>Li criterion: RH <=> lambda_n>=0 for all n"]:::todo
+  E_li["E.li<br/>Li criterion: RH <=> lambda_n>=0 (both direction"]:::done
   E_dbn["E.dbn<br/>de Bruijn-Newman constant Lambda>=0 (Rodgers-Tao"]:::todo
   S_sel["S.sel<br/>Selberg trace formula (1956): spectral side = ge"]:::todo
   S_gutz["S.gutz<br/>Gutzwiller trace formula (1971): quantum density"]:::todo
@@ -44,6 +44,8 @@ graph TD
   Q_bbm["Q.bbm<br/>Bender-Brody-Muller (2017) PT-symmetric Hamilton"]:::open
   R_05b["R.05b<br/>Riemann's J(x) and pi(x) formulas via Li(x^rho)"]:::todo
   R_06b["R.06b<br/>PNT with error term x*exp(-c sqrt(log x)) from z"]:::todo
+  E_psi_conv["E.psi_conv<br/>Psi(x)-x=O(x^theta) => no zeros with Re>theta (s"]:::done
+  E_mert_conv["E.mert_conv<br/>M(x)=O(x^theta) => no zeros with Re>theta (Merte"]:::done
   L0_base --> L0_abel
   L0_abel --> L0_gamma
   L0_base --> L0_gamma
@@ -111,6 +113,7 @@ graph TD
   E_rh --> E_psi
   E_psi --> E_robin
   R_02 --> E_li
+  R_04 --> E_li
   R_02 --> E_dbn
   L0_poisson --> E_dbn
   R_05 --> S_sel
@@ -132,6 +135,10 @@ graph TD
   R_05 --> R_05b
   R_05 --> R_06b
   H_zfree --> R_06b
+  L0_euler --> E_psi_conv
+  L0_abel --> E_psi_conv
+  L0_euler --> E_mert_conv
+  L0_abel --> E_mert_conv
   classDef done fill:#cfe8cf;
   classDef cited fill:#fff2b3;
   classDef todo fill:#eee;

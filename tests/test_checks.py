@@ -32,3 +32,7 @@ def test_Xi_integral():
 def test_Z_real(): assert rc.check_Z_real() < 1e-20
 def test_theta_null_at_i():
     assert rc.Phi_boundary(0.775) < 1e-6
+
+def test_li_coefficients():
+    res, T = rc.check_Li(3)
+    for n, a, b in res: assert abs(a - b) < 5e-4 and b > 0

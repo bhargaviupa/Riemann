@@ -20,3 +20,15 @@ def test_RvM_path():
 def test_asym_fe_and_logderiv0():
     assert rc.check_asym_FE() < 1e-20
     a, b = rc.check_zeta_logderiv_at_0(); assert a < 1e-15 and b < 1e-20
+
+def test_pnt_data():
+    d = rc.check_PNT(300000)
+    assert abs(d["theta/x"] - 1) < 0.01 and abs(d["int (theta-x)/x^2 to N"] - d["predicted -1-gamma-E"]) < 0.02
+def test_chebyshev():
+    w, b = rc.check_chebyshev(50000); assert w < b
+def test_341_logderiv(): assert rc.check_3_4_1_logderiv() >= 0
+def test_Xi_integral():
+    for t, e in rc.check_Xi_integral((0, 5)): assert e < 1e-20
+def test_Z_real(): assert rc.check_Z_real() < 1e-20
+def test_theta_null_at_i():
+    assert rc.Phi_boundary(0.775) < 1e-6

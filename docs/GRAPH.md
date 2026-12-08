@@ -16,11 +16,11 @@ graph TD
   R_03["R.03<br/>No zeros on Re s=1; Mertens 3-4-1 inequality (R4"]:::done
   R_04["R.04<br/>Riemann-von Mangoldt N(T) formula (R6)"]:::done
   R_05["R.05<br/>Explicit formula for Psi(x) (von Mangoldt); symm"]:::done
-  R_06["R.06<br/>Prime number theorem (R9)"]:::todo
+  R_06["R.06<br/>Prime number theorem (Newman route, from zeta(1+"]:::done
   R_07["R.07<br/>Riemann-Siegel formula (R12)"]:::todo
-  H_zfree["H.zfree<br/>Zero-free regions (de la Vallee Poussin; Vinogra"]:::todo
-  H_Z["H.Z<br/>Hardy Z-function: real on the line, |Z|=|zeta|"]:::todo
-  H_hardy["H.hardy<br/>Hardy 1914: infinitely many zeros on Re s=1/2"]:::todo
+  H_zfree["H.zfree<br/>de la Vallee Poussin zero-free region (Vinogrado"]:::done
+  H_Z["H.Z<br/>Hardy Z-function: real on the line, |Z|=|zeta|"]:::done
+  H_hardy["H.hardy<br/>Hardy 1914: infinitely many zeros on Re s=1/2"]:::done
   H_afe["H.afe<br/>Approximate functional equation; mean value of |"]:::todo
   H_hl["H.hl<br/>Hardy-Littlewood 1921: N0(T) >> T (positive-dens"]:::todo
   H_sel["H.sel<br/>Selberg 1942: N0(T) >> T log T (positive proport"]:::todo
@@ -43,6 +43,7 @@ graph TD
   Q_moments["Q.moments<br/>Keating-Snaith (2000): moments of zeta vs charac"]:::todo
   Q_bbm["Q.bbm<br/>Bender-Brody-Muller (2017) PT-symmetric Hamilton"]:::open
   R_05b["R.05b<br/>Riemann's J(x) and pi(x) formulas via Li(x^rho)"]:::todo
+  R_06b["R.06b<br/>PNT with error term x*exp(-c sqrt(log x)) from z"]:::todo
   L0_base --> L0_abel
   L0_abel --> L0_gamma
   L0_base --> L0_gamma
@@ -75,15 +76,18 @@ graph TD
   L0_gamma --> R_05
   R_03 --> R_05
   R_03 --> R_06
-  R_05 --> R_06
+  L0_euler --> R_06
+  L0_abel --> R_06
   R_01 --> R_07
   L0_abel --> R_07
   R_03 --> H_zfree
   R_04 --> H_zfree
+  R_02 --> H_zfree
+  L0_gamma --> H_zfree
   R_01 --> H_Z
   L0_gamma --> H_Z
   H_Z --> H_hardy
-  R_02 --> H_hardy
+  R_01 --> H_hardy
   L0_poisson --> H_hardy
   H_Z --> H_afe
   R_07 --> H_afe
@@ -126,6 +130,8 @@ graph TD
   H_afe --> Q_moments
   Q_hp --> Q_bbm
   R_05 --> R_05b
+  R_05 --> R_06b
+  H_zfree --> R_06b
   classDef done fill:#cfe8cf;
   classDef cited fill:#fff2b3;
   classDef todo fill:#eee;

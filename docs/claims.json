@@ -159,14 +159,15 @@
   },
   {
    "id": "R.06",
-   "title": "Prime number theorem (R9)",
+   "title": "Prime number theorem (Newman route, from zeta(1+it)!=0)",
    "level": 1,
-   "status": "TODO",
+   "status": "DONE",
    "deps": [
     "R.03",
-    "R.05"
+    "L0.euler",
+    "L0.abel"
    ],
-   "file": null
+   "file": "docs/06-prime-number-theorem.md"
   },
   {
    "id": "R.07",
@@ -181,37 +182,39 @@
   },
   {
    "id": "H.zfree",
-   "title": "Zero-free regions (de la Vallee Poussin; Vinogradov-Korobov)",
+   "title": "de la Vallee Poussin zero-free region (Vinogradov-Korobov: TODO)",
    "level": 2,
-   "status": "TODO",
+   "status": "DONE",
    "deps": [
     "R.03",
-    "R.04"
+    "R.04",
+    "R.02",
+    "L0.gamma"
    ],
-   "file": null
+   "file": "docs/H1-zero-free-region.md"
   },
   {
    "id": "H.Z",
    "title": "Hardy Z-function: real on the line, |Z|=|zeta|",
    "level": 2,
-   "status": "TODO",
+   "status": "DONE",
    "deps": [
     "R.01",
     "L0.gamma"
    ],
-   "file": null
+   "file": "docs/H2-hardy-1914.md"
   },
   {
    "id": "H.hardy",
    "title": "Hardy 1914: infinitely many zeros on Re s=1/2",
    "level": 2,
-   "status": "TODO",
+   "status": "DONE",
    "deps": [
     "H.Z",
-    "R.02",
+    "R.01",
     "L0.poisson"
    ],
-   "file": null
+   "file": "docs/H2-hardy-1914.md"
   },
   {
    "id": "H.afe",
@@ -449,6 +452,17 @@
    "status": "TODO",
    "deps": [
     "R.05"
+   ],
+   "file": null
+  },
+  {
+   "id": "R.06b",
+   "title": "PNT with error term x*exp(-c sqrt(log x)) from zero-free region + explicit formula",
+   "level": 1,
+   "status": "TODO",
+   "deps": [
+    "R.05",
+    "H.zfree"
    ],
    "file": null
   }

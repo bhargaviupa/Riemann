@@ -247,6 +247,16 @@
    "breakthrough": true
   },
   {
+   "year": 1980,
+   "who": "Newman",
+   "what": "Short analytic proof of the PNT (Zagier's exposition 1997)",
+   "nodes": [
+    "R.06"
+   ],
+   "conf": "H",
+   "breakthrough": false
+  },
+  {
    "year": 1984,
    "who": "Robin",
    "what": "RH <=> sigma(n)<e^gamma n loglog n for n>5040",

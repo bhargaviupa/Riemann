@@ -107,7 +107,7 @@ if __name__ == "__main__":
 
 
 # ---------------- files 03, 04 checks ----------------
-from mpmath import cos as _cos, arg as _arg
+from mpmath import cos as _cos, arg as _arg, cos, cosh
 
 def check_mertens(sigmas=(1.05, 1.2, 2.0), ts=(0.7, 3.0, 14.13, 21.02)):
     """min over tested points of |z(s)|^3 |z(s+it)|^4 |z(s+2it)|  (>=1 by (*))"""
@@ -216,3 +216,84 @@ if __name__ == "__main__":
     print("partial fractions |diff|, log t:", check_partial_fractions())
     print("explicit formula (x, Psi0(x), |err| with 25/100/200 zeros):")
     for r in check_explicit(): print("  ", r)
+
+
+# ---------------- files 06, H1, H2 checks ----------------
+def sieve_theta(N):
+    sv = bytearray([1]) * (N + 1); sv[0:2] = b"\x00\x00"
+    for i in range(2, int(N ** .5) + 1):
+        if sv[i]: sv[i * i::i] = bytearray(len(sv[i * i::i]))
+    return [i for i in range(2, N + 1) if sv[i]]
+
+def check_PNT(N=2_000_000):
+    import math
+    pr = sieve_theta(N)
+    th = 0.0; integ = 0.0; prev = 1.0; ratios = {}
+    marks = {10**4, 10**5, 10**6}
+    cnt = 0
+    for p in pr:
+        integ += th * (1 / prev - 1 / p) - math.log(p / prev)
+        th += math.log(p); prev = float(p); cnt += 1
+    E = sum(math.log(p) / (p * (p - 1)) for p in pr)
+    pred = -1 - float(euler) - E
+    x = pr[-1]
+    return {"theta/x": th / x, "pi*log/x": cnt * math.log(x) / x, "int (theta-x)/x^2 to N": integ, "predicted -1-gamma-E": pred}
+
+def check_chebyshev(N=200000):
+    import math
+    pr = sieve_theta(N); th = 0.0; worst = 0.0
+    for p in pr:
+        th += math.log(p); worst = max(worst, th / p)
+    return worst, 2 * math.log(4)
+
+def check_ReXiPrimeOverXi(s=mpc("1.5", "5"), nz=200):
+    lhs = mp.diff(lambda z: log(xi(z)), s).real
+    rhs = mpf(0)
+    for k in range(1, nz + 1):
+        r = zetazero(k)
+        rhs += (1 / (s - r)).real + (1 / (s - r.conjugate())).real
+    T = r.imag
+    tail = 2 * (s.real - mpf(1) / 2) * (log(T / (2 * pi)) + 1) / (2 * pi * T)   # sum_{gamma>T} 2(sigma-1/2)/gamma^2
+    return lhs, rhs, rhs + tail
+
+def check_3_4_1_logderiv():
+    d = lambda s: -mp.diff(zeta, s) / zeta(s)
+    vals = []
+    for sg in (1.05, 1.3):
+        for t in (0.5, 5.0, 14.13, 33.3):
+            vals.append(3 * d(mpf(sg)).real + 4 * d(mpc(sg, t)).real + d(mpc(sg, 2 * t)).real)
+    return min(vals)
+
+def Phi_real(u, N=12):
+    u = mpmathify(u)
+    return mp.fsum((4 * pi ** 2 * n ** 4 * exp(9 * u / 2) - 6 * pi * n ** 2 * exp(5 * u / 2)) * exp(-pi * n ** 2 * exp(2 * u)) for n in range(1, N))
+
+mpmathify = mp.mpmathify
+
+def check_Xi_integral(ts=(0, 5, 14.134725141734693)):
+    return [(t, float(abs(2 * quad(lambda u: Phi_real(u) * cos(t * u), [0, 1, 3]) - xi(mpc(0.5, t)).real))) for t in ts]
+
+def check_Phi_ialpha(alphas=(0.3, 0.6)):
+    out = []
+    for a in alphas:
+        lhs = Phi_real(mpc(0, a))
+        rhs = quad(lambda t: xi(mpc(0.5, t)).real * mp.cosh(a * t), [0, 10, 25, 60]) / pi
+        out.append((a, complex(lhs), float(rhs)))
+    return out
+
+def Phi_boundary(a, N=400):
+    return abs(Phi_real(mpc(0, a), N=N))
+
+def check_Z_real(ts=(10.0, 50.0, 123.4)):
+    return max(abs((exp(1j * (mp.im(mp.loggamma(mpc(0.25, t / 2))) - t / 2 * log(pi))) * zeta(mpc(0.5, t))).imag) for t in ts)
+
+if __name__ == "__main__":
+    print("\n-- files 06 / H1 / H2 --")
+    print("PNT data:", check_PNT())
+    print("Chebyshev max theta(p)/p vs 2log4:", check_chebyshev())
+    print("Re xi'/xi vs sum Re 1/(s-rho):", check_ReXiPrimeOverXi())
+    print("min of 3-4-1 log-derivative combo (>=0):", check_3_4_1_logderiv())
+    print("Xi integral errors:", check_Xi_integral())
+    print("Phi(i alpha) vs (1/pi) int Xi cosh:", check_Phi_ialpha())
+    print("|Phi(i alpha)| near pi/4 (should -> 0):", [(a, float(Phi_boundary(a))) for a in (0.5, 0.65, 0.72, 0.76, 0.775)])
+    print("Im Z(t) (should be 0):", check_Z_real())

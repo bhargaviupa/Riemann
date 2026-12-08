@@ -39,11 +39,11 @@ log ξ(σ) ~ (σ/2)logσ. If ξ had finitely many zeros, Hadamard (below) would 
 ξ=P(s)e^{A+Bs}, with log|ξ(σ)|=O(σ), a contradiction. Order exactly 1 follows
 from log log ξ(σ)/logσ → 1. ∎
 
-## Theorem H (Hadamard's factorization; cited, not reproved)
+## Theorem H (Hadamard's factorization; proved in L0.8)
 An entire function f of order ≤1 with f(0)≠0 has
  f(s)=e^{A+Bs}∏_ρ(1−s/ρ)e^{s/ρ}, and Σ|ρ|^{-1-ε}<∞ for every ε>0,
 the product converging absolutely and locally uniformly. [Ahlfors, *Complex
-Analysis* §5.3; Titchmarsh, *Theory of Functions* §8.24; Davenport ch. 12.]
+Analysis* §5.3; Titchmarsh §8.24; Davenport ch. 12.] Here "order ≤1" means log M(r)≤C_ε r^{1+ε} for every ε>0, which Theorem 2 gives.
 
 Apply to ξ (ξ(0)=½≠0): ξ(s)=½e^{Bs}∏_ρ(1−s/ρ)e^{s/ρ}. (3)
 Because zeros lie in 0≤β≤1: 1/|ρ|² ≤ C|ρ|^{-1-ε} (no zero at 0), so Σ|ρ|^{-2}<∞.
@@ -61,7 +61,7 @@ and the multiplicities). On F_T, Σ1/(1−ρ)=Σ1/ρ=ΣRe(1/ρ) (imaginary parts
 in conjugate pairs), so Σ_{F_T}1/(ρ(1−ρ))=2Σ_{F_T}Re(1/ρ). Let T→∞ (absolute
 convergence lets us use this exhaustion): −2B=2ΣRe(1/ρ). Re(1/ρ)=β/|ρ|²≥0 .
 Value: near s=1, ξ(s)=½s·π^{-s/2}Γ(s/2)·[(s−1)ζ(s)] with (s−1)ζ(s)=1+γ_E(s−1)+…, so
- ξ'/ξ(1)=1−½logπ+½ψ(½)+γ_E, ψ(½)=−γ_E−2log2,
+ ξ'/ξ(1)=1−½logπ+½dig(½)+γ_E, dig(½)=−γ_E−2log2 (L0.4 G4),
 giving 1+γ_E/2−½logπ−log2=1+γ_E/2−½log4π. And ξ'/ξ(1)=−B=ΣRe(1/ρ). ∎
 
 ## Theorem 3 (Riemann's product formula, R5)

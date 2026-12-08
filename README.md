@@ -24,3 +24,10 @@ build order and regenerates `docs/GRAPH.md`. A node may be `CITED` (standard the
 used but not yet re-derived) only until its Level-0 foundation is written; the script
 prints this "debt list". Levels: 0 foundations, 1 Riemann's memoir, 2 Hardy-Littlewood
 and successors (critical-line results, zero-free regions), 3 RH equivalences/extensions.
+
+## History
+`docs/timeline.json` (rendered to `docs/TIMELINE.md`) lists the papers and breakthroughs
+chronologically and links each to the claim nodes it feeds. Each proof file will open with a
+"Historical context" note from this timeline. Dates are from memory until checked (conf flag).
+Level 0 (done): baseline, Abel/E–M, Euler, Poisson, Γ, Mellin/Perron, Phragmén–Lindelöf,
+Jensen/Borel–Carathéodory, Hadamard — `src/level0_checks.py` checks them numerically.

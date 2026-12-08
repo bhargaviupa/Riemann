@@ -2,14 +2,15 @@
 
 ```mermaid
 graph TD
-  L0_abel["L0.abel<br/>Abel summation, Euler-Maclaurin"]:::todo
-  L0_gamma["L0.gamma<br/>Gamma function: continuation, reflection, Stirli"]:::todo
-  L0_poisson["L0.poisson<br/>Poisson summation and Gaussian self-duality"]:::todo
-  L0_mellin["L0.mellin<br/>Mellin transform and inversion; Perron formula"]:::todo
-  L0_jensen["L0.jensen<br/>Jensen formula, Borel-Caratheodory, zero countin"]:::todo
-  L0_hadamard["L0.hadamard<br/>Hadamard factorization theorem"]:::cited
-  L0_phragmen["L0.phragmen<br/>Phragmen-Lindelof principle"]:::todo
-  L0_euler["L0.euler<br/>Euler product and unique factorisation"]:::todo
+  L0_base["L0.base<br/>Baseline: assumed undergraduate analysis + notat"]:::done
+  L0_abel["L0.abel<br/>Abel summation, Euler-Maclaurin"]:::done
+  L0_gamma["L0.gamma<br/>Gamma function: continuation, reflection, Stirli"]:::done
+  L0_poisson["L0.poisson<br/>Poisson summation and Gaussian self-duality"]:::done
+  L0_mellin["L0.mellin<br/>Mellin transform and inversion; Perron formula"]:::done
+  L0_jensen["L0.jensen<br/>Jensen formula, Borel-Caratheodory, zero countin"]:::done
+  L0_hadamard["L0.hadamard<br/>Hadamard factorization theorem"]:::done
+  L0_phragmen["L0.phragmen<br/>Phragmen-Lindelof strip theorem and three lines "]:::done
+  L0_euler["L0.euler<br/>Euler product and unique factorisation"]:::done
   R_01["R.01<br/>Continuation, functional equation, xi entire (R1"]:::done
   R_02["R.02<br/>xi of order 1; Hadamard product; sum Re(1/rho) ("]:::done
   R_03["R.03<br/>No zeros on Re s=1; Mertens 3-4-1 inequality (R4"]:::todo
@@ -33,14 +34,24 @@ graph TD
   E_robin["E.robin<br/>Robin: RH <=> sigma(n)<e^gamma n loglog n (n>504"]:::todo
   E_li["E.li<br/>Li criterion: RH <=> lambda_n>=0 for all n"]:::todo
   E_dbn["E.dbn<br/>de Bruijn-Newman constant Lambda>=0 (Rodgers-Tao"]:::todo
+  L0_base --> L0_abel
+  L0_abel --> L0_gamma
+  L0_base --> L0_gamma
+  L0_base --> L0_poisson
   L0_abel --> L0_mellin
+  L0_gamma --> L0_mellin
+  L0_base --> L0_jensen
   L0_jensen --> L0_hadamard
+  L0_base --> L0_phragmen
+  L0_base --> L0_euler
+  L0_abel --> L0_euler
   L0_poisson --> R_01
   L0_gamma --> R_01
   L0_euler --> R_01
   R_01 --> R_02
   L0_hadamard --> R_02
   L0_gamma --> R_02
+  L0_abel --> R_02
   R_01 --> R_03
   L0_euler --> R_03
   R_02 --> R_04

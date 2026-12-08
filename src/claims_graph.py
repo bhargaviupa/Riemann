@@ -2,7 +2,7 @@
 Writes docs/GRAPH.md (mermaid) and prints a build order. Usage: python3 src/claims_graph.py"""
 import json, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-STATUS = {"DONE", "CITED", "TODO", "OPEN"}
+STATUS = {"DONE", "CITED", "TODO", "OPEN", "BASE"}
 
 def load():
     return json.loads((ROOT / "docs/claims.json").read_text())["claims"]
@@ -20,8 +20,8 @@ def validate(claims):
             errs.append(f"{c['id']}: DONE but file missing")
         if c["status"] == "DONE":   # from-scratch rule: DONE may not rest on TODO
             for d in c["deps"]:
-                if d in byid and byid[d]["status"] == "TODO":
-                    pass  # allowed but reported by report()
+                if d in byid and byid[d]["status"] in ("TODO", "CITED"):
+                    errs.append(f"{c['id']}: DONE but depends on unfinished {d}")
     return errs
 
 def topo(claims):
@@ -52,7 +52,7 @@ def report(claims):
     return sorted(debt)
 
 def mermaid(claims):
-    sym = {"DONE": ":::done", "CITED": ":::cited", "TODO": ":::todo", "OPEN": ":::open"}
+    sym = {"DONE": ":::done", "CITED": ":::cited", "TODO": ":::todo", "OPEN": ":::open", "BASE": ":::done"}
     lines = ["```mermaid", "graph TD"]
     for c in claims:
         n = c["id"].replace(".", "_")

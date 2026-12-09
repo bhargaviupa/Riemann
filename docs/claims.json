@@ -243,26 +243,27 @@
   },
   {
    "id": "H.sel",
-   "title": "Selberg 1942: N0(T) >> T log T (positive proportion) [outline only]",
+   "title": "Selberg 1942: N0(T) >> T log T. The statement follows from H.lev; Selberg's own method is only outlined (H3)",
    "level": 2,
-   "status": "PARTIAL",
+   "status": "DONE",
    "deps": [
-    "H.hl",
-    "R.04",
-    "H.moll"
+    "H.lev"
    ],
-   "file": "docs/H3-zeros-on-the-line-outline.md"
+   "file": "docs/H8-levinson.md"
   },
   {
    "id": "H.lev",
-   "title": "Levinson 1974: at least 1/3 of zeros on the line [outline only]",
+   "title": "Levinson 1974 (in M. Young's form, P=x, Q=1-x): more than 34% of the zeros are simple and on the line (full proof, not independently reviewed)",
    "level": 2,
-   "status": "PARTIAL",
+   "status": "DONE",
    "deps": [
-    "H.sel",
-    "L0.phragmen"
+    "H.levineq",
+    "H.moll",
+    "H.tw",
+    "H.afe",
+    "H.mob"
    ],
-   "file": "docs/H3-zeros-on-the-line-outline.md"
+   "file": "docs/H8-levinson.md"
   },
   {
    "id": "H.con",
@@ -585,14 +586,42 @@
   },
   {
    "id": "H.moll",
-   "title": "Mollified mean square tends to 1+1/theta: reduced to an arithmetic sum (proved), asymptotic of the sum verified numerically only",
+   "title": "Mollified mean square tends to 1+1/theta for mollifier length T^theta, theta<1/2 (smooth weight); arithmetic sum S(alpha,beta) evaluated with complex shifts",
    "level": 2,
-   "status": "PARTIAL",
+   "status": "DONE",
    "deps": [
     "H.tw",
-    "H.zfree"
+    "H.mob"
    ],
-   "file": "docs/H7-twisted-moment-and-mollifier.md"
+   "file": "docs/H8-levinson.md"
+  },
+  {
+   "id": "H.mob",
+   "title": "Moebius sums from the PNT with error: M(x) << x/log^a x, sum mu(n)/n << 1/log^a, integral of m(y)dy/y = 1 (elementary, no zero-free region for 1/zeta)",
+   "level": 2,
+   "status": "DONE",
+   "deps": [
+    "R.06b",
+    "R.06",
+    "L0.euler",
+    "L0.abel"
+   ],
+   "file": "docs/H8-levinson.md"
+  },
+  {
+   "id": "H.levineq",
+   "title": "Levinson's inequality, direct form: simple zeros on the line >= all zeros - 2*(zeros of G=zeta-zeta'/(chi'/chi) in sigma>=1/2), and those <= a mollified mean value (argument principle, Littlewood's lemma, Jensen)",
+   "level": 2,
+   "status": "DONE",
+   "deps": [
+    "H.Z",
+    "R.04",
+    "L0.jensen",
+    "L0.gamma",
+    "H.lind",
+    "R.01"
+   ],
+   "file": "docs/H8-levinson.md"
   }
  ]
 }

@@ -21,7 +21,7 @@
 | 1924 | Artin | Zeta functions of curves over finite fields and their RH | F.weil (PARTIAL) | M |
 | 1932 | Siegel | Publishes the Riemann-Siegel formula from Riemann's unpublished notes | R.07 (PARTIAL) | H |
 | 1933 | Hasse | RH for elliptic curves over finite fields (first function-field case) | F.weil (PARTIAL) | H |
-| 1942 | Selberg | ★ A positive proportion of zeros lies on the line (N0(T)>>T log T) | H.sel (PARTIAL) | H |
+| 1942 | Selberg | ★ A positive proportion of zeros lies on the line (N0(T)>>T log T) | H.sel (DONE) | H |
 | 1948 | Weil | ★ RH for curves over finite fields; blueprint for the Weil conjectures | F.weil (PARTIAL) | H |
 | 1949 | Selberg; Erdos | Elementary proofs of the prime number theorem | R.06 (DONE) | H |
 | 1950 | de Bruijn | Heat-flow deformation H_t of Xi: zeros real for t>=1/2, and real zeros stay real forward in time | E.dbn (PARTIAL) | H |
@@ -30,7 +30,7 @@
 | 1971 | Gutzwiller | Trace formula connecting quantum spectra and periodic orbits | S.gutz (TODO) | H |
 | 1973 | Montgomery | ★ Pair correlation of zeros; link to random matrix statistics | no node yet | H |
 | 1973.5 | Dyson (via Montgomery) | Recognises pair correlation of zeros = GUE; Odlyzko's numerics (1980s) confirm | Q.pair (DONE) | M |
-| 1974 | Levinson | ★ At least 1/3 of the zeros are on the line | H.lev (PARTIAL) | H |
+| 1974 | Levinson | ★ At least 1/3 of the zeros are on the line | H.lev (DONE) | H |
 | 1974 | Deligne | ★ Proves the Weil conjectures, hence RH for varieties over finite fields | F.weil (PARTIAL) | H |
 | 1976 | Newman | Defines the constant Lambda; conjectures Lambda>=0 | E.dbn (PARTIAL) | H |
 | 1980 | Newman | Short analytic proof of the PNT (Zagier's exposition 1997) | R.06 (DONE) | H |

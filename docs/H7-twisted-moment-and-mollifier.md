@@ -1,7 +1,8 @@
 # H7. Twisted second moment and the mollified mean square (first stage toward Selberg and Levinson)
 
 Status: Lemma TM and Theorem H7 are proved in full from H5. The arithmetic evaluation (Claim H7.C) is
-**stated and tested numerically, not yet proved here**. Selberg's theorem itself is still not built.
+proved in file H8 (Proposition 4.4 and its Corollary), where Levinson's theorem is completed; the
+statement of Selberg's theorem follows from it. Selberg's own method is not built.
 Not independently reviewed. Numerics: `python3 src/mollifier.py`.
 
 Why. Hardy–Littlewood (H5) lose a factor log T because |ζ(½+it)| is occasionally large: its mean square
@@ -45,7 +46,7 @@ evaluating the off-diagonal terms instead of bounding them; Conrey reaches 4/7 w
 Let S(y,𝓛):=Σ_{h,k≤y}μ(h)μ(k)P[h]P[k](g/(hk))[𝓛−log(hk/g²)], P[h]=1−log h/log y. By Theorem H7,
 (1/T)∫_T^{2T}|ζM|²dt=S(y,𝓛_T)+o(1) for y=T^θ, θ<1/6.
 
-**Claim H7.C (classical; not yet proved in this repository).** S(y,𝓛)=𝓛/log y+1+O((1+𝓛/log y)/log y).
+**Claim H7.C (classical; proved in H8.4, with error O(log L/L), L=log T).** S(y,𝓛)=𝓛/log y+1+O((1+𝓛/log y)/log y).
 Consequently, with y=T^θ: (1/T)∫_T^{2T}|ζM(½+it)|²dt→1+1/θ — **bounded**, against log T without M.
 Heuristic for the claim: g=Σ_{d|g}φ(d) diagonalises the quadratic form, Σμ(h)μ(k)P[h]P[k]g/(hk)=
 Σ_dφ(d)u_d² with u_d=Σ_{d|h}μ(h)P[h]/h≈μ(d)/(φ(d)log y), and Σ_{d≤y}μ²(d)/φ(d)≈log y. Making "≈"
@@ -73,7 +74,7 @@ The deficit shrinks like 1/log y, as the error term predicts. And Theorem H7 its
 
 Even a mollifier of length 7 removes more than half of the mean square at T=2·10⁵.
 
-## What remains for Selberg's theorem (N₀(T)≥cT log T)
+## What would remain for Selberg's own method (superseded: see H8 for the route actually completed)
 1. Prove Claim H7.C (needs M(x)=Σ_{n≤x}μ(n)≪x·exp(−c√log x) from the zero-free region H1).
 2. Shifted version: replace |ζ(½+it)|² by ζ(½+i(t+a))ζ(½−i(t+b)) with |a|,|b|≤C/log T in Lemma TM — the
 proof above goes through with the 𝓜 of H5.3, giving twisted main terms ζ(1+iα)(h′k′)-dependent.
@@ -145,9 +146,7 @@ O(T^{-B}). Sum over h,k≤y with (hk)^{-½}: T^{½+ε}·y≤T^{1−2ε}. ∎
 So the reduction of the mollified mean square to the arithmetic sum S(y,𝓛) holds for **θ<½** (in
 smoothed form), not only θ<1/6. Numerical evidence is the same table as above.
 
-## What is now needed for Levinson's theorem (κ≥0.34, which supersedes Selberg's theorem) by this route
-(a) Levinson's inequality above: argument principle + Littlewood's lemma (file L0-7) + Speiser /
-Levinson–Montgomery. Not in Young's paper; to be written from Levinson/Conrey.
-(b) H5.2–H5.3 and Theorem H7′ with complex shifts α,β≪1/L (same proofs; g-bounds for complex shifts).
-(c) The bound 1/ζ(s)≪log^C t in the zero-free region (extends H1), then Young's Mellin evaluation.
-Each is short; (a) is the conceptual step.
+## Update: the three pieces are built in file H8
+(a) Levinson's inequality — H8.1–H8.2, in a direct form that does not need Speiser / Levinson–Montgomery.
+(b) Complex shifts — H8.3. (c) The arithmetic sum — H8.4, by elementary Möbius sums (no bound for 1/ζ in
+the zero-free region is needed). Claim H7.C above is proved there (Corollary to Proposition 4.4).

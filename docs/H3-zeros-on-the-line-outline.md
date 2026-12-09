@@ -49,3 +49,7 @@ there. Independently, the argument principle (file 04: arg ζ followed numerical
 gives S(1419.72)=0.3255 and N(1419.72)=999.6745+0.3255=1000.0000. The two counts agree, so the first
 1000 zeros are all on the line and simple (floating-point numerics, not interval arithmetic) (known far beyond: ~10¹³ zeros, Gourdon; Platt–Trudgian
 to height 3·10¹²).
+
+
+**Update (H8).** Levinson's theorem (κ>0.34, simple zeros) is now proved in full in `H8-levinson.md`; Selberg's
+statement N₀(T)≥cT log T follows from it. The outlines above of Selberg's own method and of Conrey's 2/5 remain outlines.

@@ -91,3 +91,16 @@ def test_mollified_mean_square():
     T, y = 2000, 3
     Lc = math.log(T / (2 * math.pi)) + 2 * math.log(2) - 1 + 2 * mo.EG
     assert abs(mo.mollified_direct(T, y, step=0.1) - mo.S(y, Lc)) < 0.1
+
+
+def test_levinson():
+    import levinson as lv
+    rw, z2, iw, zp = lv.line_identity(100.3)
+    assert abs(rw - z2) < 1e-9 and abs(iw - zp) < 1e-7
+    assert abs(lv.c_young(1.3, 0.5) - 2.35007) < 1e-4
+    assert abs(lv.c_operators(1.3, 0.5) - lv.c_young(1.3, 0.5)) < 1e-6
+    assert 0.342 < lv.kappa(1.3, 0.5) < 0.343
+    assert abs(lv.mollified_direct(200, 3, 1.3, step=0.1) - lv.mollified_main(200, 3, 1.3)) < 0.15
+    import math
+    l = math.log(1000)
+    assert abs(l * lv.S_sum(1000, 0.0, 0.0) - 1) < 1 / l

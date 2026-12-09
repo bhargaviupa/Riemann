@@ -23,8 +23,8 @@ graph TD
   H_hardy["H.hardy<br/>Hardy 1914: infinitely many zeros on Re s=1/2"]:::done
   H_afe["H.afe<br/>Mean square of zeta on the line with shifts and "]:::done
   H_hl["H.hl<br/>Hardy-Littlewood 1921: N0(T) >= cT (full proof)"]:::done
-  H_sel["H.sel<br/>Selberg 1942: N0(T) >> T log T (positive proport"]:::cited
-  H_lev["H.lev<br/>Levinson 1974: at least 1/3 of zeros on the line"]:::cited
+  H_sel["H.sel<br/>Selberg 1942: N0(T) >> T log T. The statement fo"]:::done
+  H_lev["H.lev<br/>Levinson 1974 (in M. Young's form, P=x, Q=1-x): "]:::done
   H_con["H.con<br/>Conrey 1989: at least 2/5 of zeros on the line ["]:::cited
   H_lind["H.lind<br/>Convexity bound zeta(1/2+it) << t^{1/4+eps}; Lin"]:::done
   H_lit["H.lit<br/>Schmidt 1903 and Littlewood 1914: Psi(x)-x = Ome"]:::done
@@ -53,7 +53,9 @@ graph TD
   R_07a["R.07a<br/>Exact smoothed approximate functional equation ("]:::done
   H_num_line["H.num_line<br/>Numerical: first 1000 zeros on the line and simp"]:::done
   H_tw["H.tw<br/>Twisted second moment of zeta; mean square of ze"]:::done
-  H_moll["H.moll<br/>Mollified mean square tends to 1+1/theta: reduce"]:::cited
+  H_moll["H.moll<br/>Mollified mean square tends to 1+1/theta for mol"]:::done
+  H_mob["H.mob<br/>Moebius sums from the PNT with error: M(x) << x/"]:::done
+  H_levineq["H.levineq<br/>Levinson's inequality, direct form: simple zeros"]:::done
   L0_base --> L0_abel
   L0_abel --> L0_gamma
   L0_base --> L0_gamma
@@ -106,11 +108,12 @@ graph TD
   H_Z --> H_afe
   H_afe --> H_hl
   H_Z --> H_hl
-  H_hl --> H_sel
-  R_04 --> H_sel
-  H_moll --> H_sel
-  H_sel --> H_lev
-  L0_phragmen --> H_lev
+  H_lev --> H_sel
+  H_levineq --> H_lev
+  H_moll --> H_lev
+  H_tw --> H_lev
+  H_afe --> H_lev
+  H_mob --> H_lev
   H_lev --> H_con
   L0_phragmen --> H_lind
   L0_gamma --> H_lind
@@ -179,7 +182,17 @@ graph TD
   R_04 --> H_num_line
   H_afe --> H_tw
   H_tw --> H_moll
-  H_zfree --> H_moll
+  H_mob --> H_moll
+  R_06b --> H_mob
+  R_06 --> H_mob
+  L0_euler --> H_mob
+  L0_abel --> H_mob
+  H_Z --> H_levineq
+  R_04 --> H_levineq
+  L0_jensen --> H_levineq
+  L0_gamma --> H_levineq
+  H_lind --> H_levineq
+  R_01 --> H_levineq
   classDef done fill:#cfe8cf;
   classDef cited fill:#fff2b3;
   classDef todo fill:#eee;

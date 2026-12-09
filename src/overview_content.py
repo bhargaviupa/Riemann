@@ -114,55 +114,20 @@ CHAPTERS = [
   gap="The argument needs H to be a large constant, while zeros are 2π/log T apart, so it gives cT instead of cT log T. Closing that factor of log T is exactly what Selberg's mollifier does."),
 
  dict(id="proportion", years="1932 – 2020", title="A positive proportion of zeros on the line",
-  nodes=["R.07a", "R.07", "H.tw", "H.moll", "H.sel", "H.lev", "H.con", "H.num_line"],
-  files=["docs/H7-twisted-moment-and-mollifier.md", "docs/07-approximate-functional-equation-and-riemann-siegel.md", "docs/H3-zeros-on-the-line-outline.md"],
-  lead="From a positive density to a positive proportion to more than 5/12. These proofs are long; here they are still outlines with the mechanism identified, not complete proofs.",
+  nodes=["R.07a", "R.07", "H.tw", "H.mob", "H.moll", "H.levineq", "H.lev", "H.sel", "H.con", "H.num_line"],
+  files=["docs/H8-levinson.md", "docs/H7-twisted-moment-and-mollifier.md", "docs/07-approximate-functional-equation-and-riemann-siegel.md", "docs/H3-zeros-on-the-line-outline.md"],
+  lead="From a positive density to a positive proportion. Levinson's theorem, more than a third of the zeros on the line and simple, is now written out in full here (not independently reviewed). Conrey's 2/5 and the later records are still outlines.",
   steps=[
-   "Tool: the approximate functional equation, ζ(½+it) ≈ Σ_{n≤N} n^(−½−it) + χ(½+it) Σ_{n≤N} n^(−½+it) with N = √(t/2π). A smoothed exact version is proved here (Theorem 12). The sharp Riemann–Siegel form with its first correction is verified numerically, not proved.",
-   "Proved here, first stage: the second moment of ζ twisted by (h/k)^(−it) has main term (h′k′)^(−½) (log(t/2πh′k′) + 2γ), with h′, k′ the coprime parts. Hence the mean square of ζ times any Dirichlet polynomial of length T^θ, θ < 1/6, equals an explicit arithmetic sum.",
-   "For the mollifier M(s) = Σ μ(h)(1 − log h/log y) h^(−s) that sum should tend to 1 + 1/θ, bounded instead of log T. Reduction proved; the asymptotic of the sum is verified numerically only (2.73 against 3 and 6.42 against 7 at y = 3000, converging like 1/log y).",
-   "Selberg 1942: multiply Z by a mollifier, a short Dirichlet polynomial approximating ζ^(−½), which flattens the large values. The Hardy–Littlewood comparison then works on intervals of length about 1/log T and gives N₀(T) ≥ c T log T, a positive proportion.",
-   "Levinson 1974: relate zeros on the line to zeros of ζ′ to the left of it, and count those with a mollified mean square on a line just left of ½. Result: more than 1/3.",
-   "Conrey 1989: longer mollifiers (length T^θ with θ up to 4/7, using Kloosterman-sum estimates) give more than 2/5. Later refinements reach 41% and then just over 5/12."],
-  checked="Smoothed AFE identity verified by contour integration to 10^−23. Riemann–Siegel with the C₀ term: error 1.3·10^−4 at t = 1000. The first 1000 zeros are on the line and simple. Mollified mean square at T = 200000 with a mollifier of length 7: 5.340 measured, 5.340 from the arithmetic sum, 11.9 without mollifier.",
-  gap="Not yet proved here. The plan is now Levinson's method in M. Young's short form (2010) instead of Selberg's original: it needs only a second moment with a smooth weight, which we have for mollifier length below T^(1/2), and gives 34%, more than Selberg. Three pieces remain: Levinson's inequality, the same moment with small complex shifts, and a bound for 1/ζ near the line Re s = 1. A 2025 preprint (Conrey, Farmer, Kwan, Lin, Turnage-Butterbaugh) shows the method works for every mollifier length."),
+   "The function. Let f = χ′/χ, about −log(t/2π), and G = ζ − ζ′/f. On the critical line e^(iθ(t)) G(½+it) = Z(t)/2 − i Z′(t)/(2θ′(t)). So Z vanishes exactly when this number is zero or has argument π/2 mod π.",
+   "Counting by argument. As t runs from T to 2T the argument of e^(iθ)G grows by θ(2T) − θ(T), about π times the number of all zeros, minus 2π for each zero of G to the right of the line. Each time the argument passes π/2 mod π, Z has a simple zero. Result: simple zeros on the line ≥ all zeros − 2·(zeros of G with σ ≥ ½) − O(log T). This direct form avoids the theorem on zeros of ζ′ that the literature quotes at this point.",
+   "Zeros of G are bounded by a mean value: Littlewood's lemma (proved here) on a rectangle whose left side is at ½ − R/log T, then Jensen's inequality, give N_G ≤ (T log T/4πR)·log(mean of |Gψ|²) for any mollifier ψ.",
+   "The mean value. With ψ(s) = Σ_{h≤T^θ} μ(h)(log(T^θ/h)/log T^θ) h^(−s−R/L) and θ < ½, the twisted second moment with a smooth weight and small complex shifts (same method as the mean-square chapter; two extra residues cancel exactly) reduces the mean to an arithmetic sum.",
+   "The arithmetic sum is evaluated from Möbius sums: M(x) ≪ x/log^a x follows from the prime number theorem with error by an elementary induction, and no bound for 1/ζ inside the critical strip is needed. The mean of |Gψ|² tends to c(R,θ) = 1 + (1/θ)∫∫ e^(2Rv) [(1−v)(1+Rθu) − θu]² du dv.",
+   "Conclusion: proportion ≥ 1 − (1/R) log c(R,θ). At R = 1.3 and θ near ½, c = 2.3501 and the bound is 0.3427. Selberg's 1942 statement, a positive proportion, follows; his own method (a mollifier for ζ^(−½) and short intervals) is only outlined.",
+   "Conrey 1989: longer mollifiers (length T^θ with θ up to 4/7, using Kloosterman-sum estimates) give more than 2/5. Later refinements reach 41% and then just over 5/12. Outline only."],
+  checked="Line identity to 8 digits at t = 1000.7. The constant 2.35007 computed two independent ways. Mollified mean of |Vψ|² at T = 500 with a mollifier of length 3: 3.732 measured against 3.756 from the main term. Arithmetic sum against its limit at M = 3000: 0.924 against 1, converging like 1/log M as the proof predicts. Mollified mean square of ζ at T = 200000, length 7: 5.340 against 5.340.",
+  gap="The proof is long and has not been read by anyone else. Error terms are not explicit, so there is no numerical threshold for 'large T'. Only the simplest choice P = x, Q = 1 − x is treated. A 2025 preprint (Conrey, Farmer, Kwan, Lin, Turnage-Butterbaugh) shows the method gives a positive proportion for every mollifier length; that is not built here."),
 
- dict(id="functionfields", years="1924 – 1974", title="Where the Riemann hypothesis is a theorem",
-  nodes=["F.weil"], files=["docs/F1-function-fields.md"],
-  lead="For curves over finite fields the analogue of RH was proved by Hasse (genus 1), Weil (all curves) and Deligne (all varieties). The proof mechanism is positivity.",
-  steps=[
-   "For a curve C over F_q: Z(C,u) = P(u) / ((1−u)(1−qu)) with P of degree 2g. RH says every inverse root of P has absolute value √q.",
-   "Genus 1: #E(F_p) = 1 − a_p + p where a_p is the trace of the Frobenius endomorphism φ.",
-   "The degree of an endomorphism is a positive-definite quadratic form: deg(m + nφ) = m² + m n a_p + n² p ≥ 0 for all integers m, n.",
-   "A non-negative quadratic form has non-positive discriminant: a_p² ≤ 4p. That is RH for the curve.",
-   "Weil's general proof replaces this with the Hodge index theorem (a positivity statement) on the surface C × C."],
-  checked="Point counts on elliptic curves over F_p: the largest observed |a_p| / (2√p) is 0.9917.",
-  gap="For ζ itself there is no known Frobenius, no surface on which to do intersection theory, and no proof of the corresponding positivity (Weil's criterion). This is the precise thing that does not transfer."),
-
- dict(id="montgomery", years="1973", title="Montgomery: pair correlation of zeros (assuming RH)",
-  nodes=["Q.pair"], files=["docs/Q2-montgomery-pair-correlation.md"],
-  lead="The theorem behind the statement that zeros behave like eigenvalues of random Hermitian matrices. Proved here in full, assuming RH, in the range where it is a theorem.",
-  steps=[
-   "Explicit formula with a Lorentzian kernel: 2 Σ_γ x^(iγ)/(1 + (t−γ)²) equals a smoothly weighted sum of Λ(n) n^(−it) over n near x, plus x^(−1+it) log t, plus small terms. It comes from one contour integral of ζ′/ζ against x^w · 2/(1−w²).",
-   "Integrate the squared modulus over 0 ≤ t ≤ T with x = T^α. The zero side becomes Σ over pairs of zeros of T^(iα(γ−γ′)) w(γ−γ′), which is F(α) · T log T.",
-   "On the prime side the diagonal terms give T log x by the prime number theorem. The off-diagonal terms are O(x log² x), negligible exactly when x < T, that is α < 1.",
-   "The term log t contributes T^(1−2α) log² T. The cross term vanishes by one integration by parts.",
-   "Result: F(α) = α + T^(−2α) log T + o(1) for 0 ≤ α < 1. Against test functions with Fourier transform supported in (−1, 1), the pair correlation of zeros is 1 − (sin πu/πu)², the GUE form.",
-   "Corollary: at least 2/3 of the zeros are simple."],
-  checked="The explicit formula with 1000 zeros matches the prime side to 4 digits. F(α) from the first 1000 zeros against the main terms of the proof: 2.854 vs 2.856 at α = 0, 0.326 vs 0.326 at α = 0.2, 0.454 vs 0.466 at α = 0.5.",
-  gap="For α ≥ 1 nothing is proved by anyone. There the prime sum is longer than T and correlations between primes (twin-prime type conjectures) take over. That is the precise arithmetic content behind GUE statistics. Our data at α = 1 to 2 give F ≈ 0.6, still well below the conjectured 1 at this height."),
-
- dict(id="dbn", years="1950 – 2018", title="de Bruijn–Newman: RH is at best barely true",
-  nodes=["E.dbn"], files=["docs/E3-de-bruijn-newman.md"],
-  lead="Deform Ξ by a heat flow with time t. There is a constant Λ such that all zeros are real exactly when t ≥ Λ. RH is the statement Λ ≤ 0.",
-  steps=[
-   "Ξ is a cosine transform: Ξ(z) = ∫ Φ(u) cos(zu) du with Φ an explicit rapidly decaying sum from the theta function. Define H_t(z) = ∫ e^(tu²) Φ(u) cos(zu) du.",
-   "H_t solves a backward heat equation, and its zeros move by dz_k/dt = 2 Σ_{j≠k} 1/(z_k − z_j): real zeros repel each other (derived here).",
-   "de Bruijn 1950: once all zeros are real they stay real; real for t ≥ ½. Newman 1976: there is a threshold Λ, and he conjectured Λ ≥ 0.",
-   "Rodgers and Tao 2018: Λ ≥ 0 (cited). Upper bounds: Λ ≤ 0.22 (Polymath 15, 2019) and Λ ≤ 0.2 (Platt and Trudgian, 2021); both cited.",
-   "So RH ⇔ Λ = 0. There is no room: any deformation backward in time creates non-real zeros."],
-  checked="Zero velocities under the flow, computed by finite differences on H_t, match the formula to 5 digits.",
-  gap="The lower and upper bounds for Λ are cited, not proved here."),
 ]
 
 QUANTUM = dict(
@@ -229,7 +194,7 @@ HONEST = [
 
 STILL_OPEN_INTERNAL = [
  ("R.07", "Prove the Riemann–Siegel formula with its first correction term (saddle-point analysis)."),
- ("H.sel, H.lev, H.con", "Selberg, Levinson and Conrey: full proofs. Next step is the mollified mean square, built on Theorem MS."),
+ ("H.con", "Conrey's 2/5 (mollifier length up to T^(4/7)); Selberg's own 1942 method. Levinson's theorem is done and needs an independent reading."),
  ("E.robin", "Robin's criterion."),
  ("S.sel, S.gutz", "Selberg trace formula on a compact hyperbolic surface; Gutzwiller's formula as a stationary-phase statement."),
  ("H.zfree", "Vinogradov–Korobov zero-free region."),

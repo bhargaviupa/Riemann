@@ -128,6 +128,19 @@ CHAPTERS = [
   checked="Line identity to 8 digits at t = 1000.7. The constant 2.35007 computed two independent ways. Mollified mean of |Vψ|² at T = 500 with a mollifier of length 3: 3.732 measured against 3.756 from the main term. Arithmetic sum against its limit at M = 3000: 0.924 against 1, converging like 1/log M as the proof predicts. Mollified mean square of ζ at T = 200000, length 7: 5.340 against 5.340.",
   gap="The proof is long and has not been read by anyone else. Error terms are not explicit, so there is no numerical threshold for 'large T'. Only the simplest choice P = x, Q = 1 − x is treated. A 2025 preprint (Conrey, Farmer, Kwan, Lin, Turnage-Butterbaugh) shows the method gives a positive proportion for every mollifier length; that is not built here."),
 
+ dict(id="selberg", years="1956", title="The Selberg trace formula: a zeta function whose Riemann hypothesis is a theorem",
+  nodes=["S.sel", "S.gutz"],
+  files=["docs/S1-selberg-trace-formula.md"],
+  lead="On a compact surface of constant negative curvature, closed geodesics play the role of primes and Laplace eigenvalues play the role of zeros. The explicit formula becomes an exact identity, and the zeros of the associated zeta function are on the line because the Laplacian is self-adjoint. Written out in full here (not independently reviewed).",
+  steps=[
+   "Setting: the upper half-plane with its hyperbolic metric, a discrete group Γ acting freely with compact quotient. Every element of Γ is a hyperbolic motion with a length ℓ; conjugacy classes are the closed geodesics.",
+   "Selberg's lemma: every eigenfunction of the Laplacian with eigenvalue ¼ + r² is an eigenfunction of every invariant integral operator, with eigenvalue h(r) given by an explicit transform of the kernel. Proof by averaging over rotations and uniqueness of the radial eigenfunction.",
+   "Spectrum: the Laplacian on the quotient has an orthonormal basis of eigenfunctions with eigenvalues 0 = λ₀ < λ₁ ≤ … → ∞, obtained from compact integral operators.",
+   "Trace formula: computing the trace of an invariant operator in two ways gives Σ h(r_j) = (Area/4π) ∫ h(r) r tanh(πr) dr + Σ over closed geodesics of ℓ₀ g(ℓ)/(2 sinh(ℓ/2)), with g the Fourier transform of h.",
+   "Selberg zeta function Z(s) = Π over primitive geodesics and k ≥ 0 of (1 − e^(−(s+k)ℓ)). The trace formula with a resolvent test function gives Z′/Z as a sum over eigenvalues: Z is entire and its zeros in the strip are exactly ½ ± i r_j. They are on the line whenever λ_j ≥ ¼, because λ_j is real. Finitely many small eigenvalues give real zeros.",
+   "Dictionary: primes ↔ primitive closed geodesics, log p ↔ length, explicit formula ↔ trace formula, Γ-factor ↔ area term, zeros ↔ eigenvalues. For ζ the right-hand column has no known operator. That is the Hilbert–Pólya question."],
+  checked="On the Bolza surface (genus 2) the closed geodesics were enumerated directly from the group. For each length the count of geodesics comes out an integer to 6 decimals (24, 24, 48, 96, 48, 48 for the first six primitive lengths). The heat trace computed from geodesics alone gives 1.084002 at t = 1, against 1.084000 from the constant function plus the first two published eigenvalue groups (3.8389 with multiplicity 3, 5.3536 with multiplicity 4).",
+  gap="Three standard results are used without proof (spectral theorem for compact self-adjoint operators, Green's identity on a compact surface, proper discontinuity). Surfaces with cusps, such as the modular surface, where the continuous spectrum and ζ itself enter the formula, are not treated. Weyl's law and the prime geodesic theorem are not proved. The published eigenvalues used in the check are quoted from memory."),
 ]
 
 QUANTUM = dict(
@@ -196,6 +209,6 @@ STILL_OPEN_INTERNAL = [
  ("R.07", "Prove the Riemann–Siegel formula with its first correction term (saddle-point analysis)."),
  ("H.con", "Conrey's 2/5 (mollifier length up to T^(4/7)); Selberg's own 1942 method. Levinson's theorem is done and needs an independent reading."),
  ("E.robin", "Robin's criterion."),
- ("S.sel, S.gutz", "Selberg trace formula on a compact hyperbolic surface; Gutzwiller's formula as a stationary-phase statement."),
+ ("S.gutz", "Gutzwiller's formula as a stationary-phase statement. The Selberg trace formula is done for compact surfaces; cusps (the modular surface) are not treated."),
  ("H.zfree", "Vinogradov–Korobov zero-free region."),
 ]

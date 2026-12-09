@@ -25,7 +25,7 @@
 | 1948 | Weil | ★ RH for curves over finite fields; blueprint for the Weil conjectures | F.weil (PARTIAL) | H |
 | 1949 | Selberg; Erdos | Elementary proofs of the prime number theorem | R.06 (DONE) | H |
 | 1950 | de Bruijn | Heat-flow deformation H_t of Xi: zeros real for t>=1/2, and real zeros stay real forward in time | E.dbn (PARTIAL) | H |
-| 1956 | Selberg | ★ Trace formula; zeta function of a hyperbolic surface with RH-type statement (eigenvalue interpretation) | S.sel (TODO) | H |
+| 1956 | Selberg | ★ Trace formula; zeta function of a hyperbolic surface with RH-type statement (eigenvalue interpretation) | S.sel (DONE) | H |
 | 1958 | Vinogradov; Korobov | Improved zero-free region (exponent-pair / exponential sums) | H.zfree (DONE) | H |
 | 1971 | Gutzwiller | Trace formula connecting quantum spectra and periodic orbits | S.gutz (TODO) | H |
 | 1973 | Montgomery | ★ Pair correlation of zeros; link to random matrix statistics | no node yet | H |

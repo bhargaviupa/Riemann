@@ -34,7 +34,7 @@ graph TD
   E_robin["E.robin<br/>Robin: RH <=> sigma(n)<e^gamma n loglog n (n>504"]:::todo
   E_li["E.li<br/>Li criterion: RH <=> lambda_n>=0 (both direction"]:::done
   E_dbn["E.dbn<br/>de Bruijn-Newman: heat flow and zero dynamics de"]:::cited
-  S_sel["S.sel<br/>Selberg trace formula (1956): spectral side = ge"]:::todo
+  S_sel["S.sel<br/>Selberg trace formula (1956) for compact hyperbo"]:::done
   S_gutz["S.gutz<br/>Gutzwiller trace formula (1971): quantum density"]:::todo
   F_weil["F.weil<br/>Function-field RH (Hasse/Weil/Deligne): statemen"]:::cited
   Q_hp["Q.hp<br/>Hilbert-Polya program: find self-adjoint H with "]:::open

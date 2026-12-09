@@ -374,13 +374,13 @@
   },
   {
    "id": "S.sel",
-   "title": "Selberg trace formula (1956): spectral side = geometric side on hyperbolic surfaces; zeta analogue with Laplace eigenvalues",
+   "title": "Selberg trace formula (1956) for compact hyperbolic surfaces, full proof; Selberg zeta function: entire, zeros at 1/2 +- i r_j, so its RH holds because the Laplacian is self-adjoint (standard functional-analysis inputs cited)",
    "level": 4,
-   "status": "TODO",
+   "status": "DONE",
    "deps": [
     "R.05"
    ],
-   "file": null
+   "file": "docs/S1-selberg-trace-formula.md"
   },
   {
    "id": "S.gutz",

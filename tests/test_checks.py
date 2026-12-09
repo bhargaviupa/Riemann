@@ -104,3 +104,17 @@ def test_levinson():
     import math
     l = math.log(1000)
     assert abs(l * lv.S_sum(1000, 0.0, 0.0) - 1) < 1 / l
+
+
+def test_selberg_trace_formula():
+    import selberg_trace as st, math
+    lhs, h, k0 = st.transforms_check()
+    assert abs(lhs.real - h) < 1e-6 and abs(k0 - 1) < 1e-6
+    a, b = st.identity_integral_check()
+    assert abs(a - b) < 1e-6
+    ell, chord = st.geodesics_through_F(8.0)
+    spec = st.length_spectrum(ell, chord)
+    assert all(abs(n - round(n)) < 1e-6 for _, n in spec)
+    assert abs(spec[0][0] - 2 * math.acosh(1 + math.sqrt(2))) < 1e-9 and round(spec[0][1]) == 24
+    ident, geo = st.heat_trace_geometric(1.0, ell, chord)
+    assert abs(ident + geo - 1 - 0.084000) < 2e-5

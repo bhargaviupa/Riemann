@@ -29,12 +29,12 @@
 | 1958 | Vinogradov; Korobov | Improved zero-free region (exponent-pair / exponential sums) | H.zfree (DONE) | H |
 | 1971 | Gutzwiller | Trace formula connecting quantum spectra and periodic orbits | S.gutz (TODO) | H |
 | 1973 | Montgomery | ★ Pair correlation of zeros; link to random matrix statistics | no node yet | H |
-| 1973.5 | Dyson (via Montgomery) | Recognises pair correlation of zeros = GUE; Odlyzko's numerics (1980s) confirm | Q.pair (TODO) | M |
+| 1973.5 | Dyson (via Montgomery) | Recognises pair correlation of zeros = GUE; Odlyzko's numerics (1980s) confirm | Q.pair (DONE) | M |
 | 1974 | Levinson | ★ At least 1/3 of the zeros are on the line | H.lev (PARTIAL) | H |
 | 1974 | Deligne | ★ Proves the Weil conjectures, hence RH for varieties over finite fields | F.weil (PARTIAL) | H |
 | 1976 | Newman | Defines the constant Lambda; conjectures Lambda>=0 | E.dbn (PARTIAL) | M |
 | 1980 | Newman | Short analytic proof of the PNT (Zagier's exposition 1997) | R.06 (DONE) | H |
-| 1980 | Odlyzko | Large-scale numerical computation of zeros; GUE agreement (first papers 1980s) | Q.pair (TODO), Q.num_gue (DONE) | M |
+| 1980 | Odlyzko | Large-scale numerical computation of zeros; GUE agreement (first papers 1980s) | Q.pair (DONE), Q.num_gue (DONE) | M |
 | 1984 | Robin | RH <=> sigma(n)<e^gamma n loglog n for n>5040 | E.robin (TODO) | H |
 | 1985 | Odlyzko; te Riele | Disprove the Mertens conjecture |M(x)|<sqrt(x) | E.mert (DONE) | H |
 | 1985 | Berry | Semiclassical theory of spectral rigidity: number-variance saturation from short orbits | Q.num_gue (DONE) | M |

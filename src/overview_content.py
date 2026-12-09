@@ -137,6 +137,19 @@ CHAPTERS = [
   checked="Point counts on elliptic curves over F_p: the largest observed |a_p| / (2√p) is 0.9917.",
   gap="For ζ itself there is no known Frobenius, no surface on which to do intersection theory, and no proof of the corresponding positivity (Weil's criterion). This is the precise thing that does not transfer."),
 
+ dict(id="montgomery", years="1973", title="Montgomery: pair correlation of zeros (assuming RH)",
+  nodes=["Q.pair"], files=["docs/Q2-montgomery-pair-correlation.md"],
+  lead="The theorem behind the statement that zeros behave like eigenvalues of random Hermitian matrices. Proved here in full, assuming RH, in the range where it is a theorem.",
+  steps=[
+   "Explicit formula with a Lorentzian kernel: 2 Σ_γ x^(iγ)/(1 + (t−γ)²) equals a smoothly weighted sum of Λ(n) n^(−it) over n near x, plus x^(−1+it) log t, plus small terms. It comes from one contour integral of ζ′/ζ against x^w · 2/(1−w²).",
+   "Integrate the squared modulus over 0 ≤ t ≤ T with x = T^α. The zero side becomes Σ over pairs of zeros of T^(iα(γ−γ′)) w(γ−γ′), which is F(α) · T log T.",
+   "On the prime side the diagonal terms give T log x by the prime number theorem. The off-diagonal terms are O(x log² x), negligible exactly when x < T, that is α < 1.",
+   "The term log t contributes T^(1−2α) log² T. The cross term vanishes by one integration by parts.",
+   "Result: F(α) = α + T^(−2α) log T + o(1) for 0 ≤ α < 1. Against test functions with Fourier transform supported in (−1, 1), the pair correlation of zeros is 1 − (sin πu/πu)², the GUE form.",
+   "Corollary: at least 2/3 of the zeros are simple."],
+  checked="The explicit formula with 1000 zeros matches the prime side to 4 digits. F(α) from the first 1000 zeros against the main terms of the proof: 2.854 vs 2.856 at α = 0, 0.326 vs 0.326 at α = 0.2, 0.454 vs 0.466 at α = 0.5.",
+  gap="For α ≥ 1 nothing is proved by anyone. There the prime sum is longer than T and correlations between primes (twin-prime type conjectures) take over. That is the precise arithmetic content behind GUE statistics. Our data at α = 1 to 2 give F ≈ 0.6, still well below the conjectured 1 at this height."),
+
  dict(id="dbn", years="1950 – 2018", title="de Bruijn–Newman: RH is at best barely true",
   nodes=["E.dbn"], files=["docs/E3-de-bruijn-newman.md"],
   lead="Deform Ξ by a heat flow with time t. There is a constant Λ such that all zeros are real exactly when t ≥ Λ. RH is the statement Λ ≤ 0.",
@@ -216,7 +229,6 @@ STILL_OPEN_INTERNAL = [
  ("R.07", "Prove the Riemann–Siegel formula with its first correction term (saddle-point analysis)."),
  ("H.sel, H.lev, H.con", "Selberg, Levinson and Conrey: full proofs. Next step is the mollified mean square, built on Theorem MS."),
  ("E.robin", "Robin's criterion."),
- ("Q.pair", "Montgomery's pair-correlation theorem under RH."),
  ("S.sel, S.gutz", "Selberg trace formula on a compact hyperbolic surface; Gutzwiller's formula as a stationary-phase statement."),
  ("H.zfree", "Vinogradov–Korobov zero-free region."),
 ]

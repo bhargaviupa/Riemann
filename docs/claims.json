@@ -415,15 +415,16 @@
   },
   {
    "id": "Q.pair",
-   "title": "Montgomery pair correlation (1973) and GUE statistics; Odlyzko numerics",
+   "title": "Montgomery 1973 (under RH): F(alpha)=alpha+T^(-2alpha)logT+o(1) for 0<=alpha<1; pair correlation 1-sinc^2 for band-limited tests; >=2/3 simple zeros. Full proof (conditional on RH)",
    "level": 4,
-   "status": "TODO",
+   "status": "DONE",
    "deps": [
-    "R.05",
     "R.04",
-    "H.zfree"
+    "R.05",
+    "R.06b",
+    "L0.gamma"
    ],
-   "file": null
+   "file": "docs/Q2-montgomery-pair-correlation.md"
   },
   {
    "id": "Q.bk",

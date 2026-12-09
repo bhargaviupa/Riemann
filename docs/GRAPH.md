@@ -38,7 +38,7 @@ graph TD
   S_gutz["S.gutz<br/>Gutzwiller trace formula (1971): quantum density"]:::todo
   F_weil["F.weil<br/>Function-field RH (Hasse/Weil/Deligne): statemen"]:::cited
   Q_hp["Q.hp<br/>Hilbert-Polya program: find self-adjoint H with "]:::open
-  Q_pair["Q.pair<br/>Montgomery pair correlation (1973) and GUE stati"]:::todo
+  Q_pair["Q.pair<br/>Montgomery 1973 (under RH): F(alpha)=alpha+T^(-2"]:::done
   Q_bk["Q.bk<br/>Berry-Keating (1999): H=xp semiclassics reproduc"]:::todo
   Q_moments["Q.moments<br/>Keating-Snaith (2000): moments of zeta vs charac"]:::todo
   Q_bbm["Q.bbm<br/>Bender-Brody-Muller (2017) PT-symmetric Hamilton"]:::open
@@ -141,9 +141,10 @@ graph TD
   R_04 --> Q_hp
   F_weil --> Q_hp
   S_gutz --> Q_hp
-  R_05 --> Q_pair
   R_04 --> Q_pair
-  H_zfree --> Q_pair
+  R_05 --> Q_pair
+  R_06b --> Q_pair
+  L0_gamma --> Q_pair
   R_04 --> Q_bk
   Q_hp --> Q_bk
   S_gutz --> Q_bk

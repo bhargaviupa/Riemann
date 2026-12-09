@@ -78,3 +78,10 @@ def test_littlewood_window_mean():
     import littlewood as lw, zeros_data
     g = zeros_data.load(1000)
     assert abs(lw.window_mean_direct(10 ** 5, 0.05) - lw.window_mean_zeros(10 ** 5, 0.05, g)) < 0.5
+
+def test_montgomery_explicit_formula_and_F():
+    import pair_correlation as pc, zeros_data
+    g = zeros_data.load(1000)
+    l, r = pc.explicit_sides(7.5, 30.0, g, nmax=20000)
+    assert abs(l - r) < 5e-3
+    assert abs(pc.F(0.2, g) - pc.F_predicted(0.2, g[-1])) < 0.02

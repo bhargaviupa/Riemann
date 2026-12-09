@@ -63,8 +63,8 @@ CHAPTERS = [
   gap="Vinogradov–Korobov (1958), the best zero-free region known, needs exponential-sum estimates and is not yet built here. No region of the form σ > 1 − δ is known for any fixed δ > 0."),
 
  dict(id="equivalences", years="1901 – 1997", title="What the Riemann hypothesis is equivalent to",
-  nodes=["E.rh", "E.psi", "E.psi_conv", "E.mert", "E.mert_conv", "E.lh", "H.lind", "E.li", "E.mertens3", "E.nicolas", "E.robin", "E.robin5040"],
-  files=["docs/E1-rh-equivalences.md", "docs/E2-mertens-and-lindelof-under-RH.md", "docs/H4-convexity-and-lindelof.md", "docs/E4-robin-nicolas.md", "docs/E5-robin-eventual.md"],
+  nodes=["E.rh", "E.psi", "E.psi_conv", "E.mert", "E.mert_conv", "E.lh", "H.lind", "E.li", "E.mertens3", "E.nicolas", "E.robin", "E.robin5040", "E.weilpos"],
+  files=["docs/E1-rh-equivalences.md", "docs/E2-mertens-and-lindelof-under-RH.md", "docs/H4-convexity-and-lindelof.md", "docs/E4-robin-nicolas.md", "docs/E5-robin-eventual.md", "docs/O1-weil-form-experiment.md"],
   lead="RH is a statement about the size of error terms. Each equivalence below is proved in both directions unless marked otherwise.",
   steps=[
    "Von Koch: RH ⇔ Ψ(x) − x = O(√x log² x). Forward: put T = √x in the truncated explicit formula. Converse: s ∫ (Ψ(x) − x) x^(−s−1) dx is analytic wherever the bound makes it converge, so −ζ′/ζ has no poles there.",
@@ -77,6 +77,7 @@ CHAPTERS = [
    "Robin (proved here in eventual form): RH ⇔ σ(n) < e^γ n log log n for all sufficiently large n. If RH fails, Landau's theorem gives log f(x) < −x^(−b) for arbitrarily large x with some b < ½, and then n = lcm(1, …, x) violates the inequality. No assumption on how far the zeros are from Re s = 1 is needed.",
    "Under RH: the maximisers of σ(n)/n^(1+ε) (colossally abundant numbers) have all primes up to x and squares of primes up to about √(2x). For them log(σ(n)/(n log log n)) − γ ≤ (2 + 0.24 − 2√2 + o(1))/(√x log x) < 0, and a convexity argument passes the inequality to every n between two consecutive maximisers.",
    "Robin's explicit threshold (cited): under RH the inequality holds for every n > 5040.",
+   "Weil's positivity criterion. For a test function f supported on an interval of length L in the logarithmic variable, Q(f) = Σ over zeros of f̂(γ)·conj f̂(γ̄) is given exactly by a pole term, a Gamma term and the prime powers up to e^L (explicit formula, proved here for these f). If RH holds then Q(f) ≥ 0. The converse is cited.",
    "The stronger Mertens conjecture |M(x)| < √x is false (Odlyzko and te Riele, 1985; cited, not reproved)."],
   checked="Li coefficients λ_n from the zeros match those from derivatives of log ξ at s = 1. sup |ζ(½+it)| t^(−¼) over the ranges tested: 1.40, 1.65, 1.81, 1.87 (still slowly increasing at these heights). Robin's inequality: no exception for 5040 < n ≤ 2·10⁶, largest ratio 1.7558 at n = 10080 against e^γ = 1.7811; along colossally abundant numbers up to log n = 2·10⁶ the ratio rises to 1.781002 and stays below; the scaled gap (log ratio − γ)·√x·log x is −0.85, −0.82, −0.79, −0.78 at x = 10⁴, 10⁵, 10⁶, 10⁷ (limit 2 − 2√2 = −0.83 up to slowly decaying corrections). Nicolas: √x · log x · log f(x) lies in [−2.017, −1.981] for x between 10⁷ and 2·10⁷.",
   gap="Robin's threshold 5040 is cited: the proof here has no explicit constants, so it gives no value of n₀. In Nicolas' converse the case where zeros approach the line Re s = 1 is not covered, and the statement for all primorials (not only large ones) is cited."),
@@ -198,7 +199,9 @@ QUANTUM = dict(
   "1985, Berry: the number variance must saturate at long range, at a level set by the shortest orbits, the smallest primes.",
   "1999, Berry and Keating: the classical Hamiltonian H = xp, cut off at one Planck cell, gives the count (E/2π)(log(E/2π) − 1) + 1. This matches the smooth zero count except for the constant, 1 instead of 7/8. Quantum xp is the generator of dilations and has continuous spectrum, with no eigenvalues. ζ enters as a multiplier: sums Σ f(nx) have Mellin transform ζ(s) times that of f, so the critical zeros are missing spectral lines (proved here). Connes: a trace formula in this setting whose validity is equivalent to RH (cited).",
   "2000, Keating and Snaith: moments of |ζ(½+it)| modelled by characteristic polynomials of random unitary matrices. The matrix moment is Π Γ(j)Γ(j+2k)/Γ(j+k)², about f(k) N^(k²) with f(k)·(k²)! = 1, 2, 42, 24024. The conjecture for ζ replaces N by log T and multiplies by an Euler product. It agrees with the proved second moment and with Ingham's fourth moment, and is open beyond.",
-  "2017, Bender, Brody and Müller: a PT-symmetric operator whose formal eigenvalues are the zeros. Its self-adjointness is not established and has been disputed.",
+  "Moments, what is proved: for every integer k the 2k-th moment of ζ on the line is at least c·T·(log T)^(k²), the order the conjecture predicts (Ramachandra, Heath-Brown; proved here by the Rudnick–Soundararajan method from the convexity bound). The matching upper bound for k ≥ 3 is open: it needs divisor sums longer than T.",
+  "2017, Bender, Brody and Müller: a PT-symmetric operator whose formal eigenvalues are the zeros. Its self-adjointness is not established and has been disputed. Written out here: the formal eigenfunctions are −ζ(z, x+1); none of them is square-integrable at a zero; the boundary condition also selects the trivial zeros, with non-real eigenvalues; the inverse difference operator in the definition is not unique. What is missing is an inner product.",
+  "2025, Connes, Consani and Moscovici (preprint): the Weil quadratic form restricted to a finite-dimensional space, using only primes up to 13, has a smallest eigenvector whose associated spectrum reproduces the first zeros to dozens of digits. A proof that these spectra converge to the zeros would imply RH. Reproduced here in a simpler basis (see experiments).",
  ],
  experiments=[
   ("Nearest-neighbour spacings, first 1000 zeros", "Kolmogorov–Smirnov distance 0.043 from the GUE surmise, 0.32 from Poisson. Spacing variance 0.144 against 0.178 for GUE."),
@@ -208,6 +211,9 @@ QUANTUM = dict(
   ("The missing constant in the xp count", "Over the first 1000 zeros the mean of N(T) minus the Berry–Keating count is −0.12517; the predicted value is −1/8."),
   ("Gutzwiller on a real surface", "Bolza surface: the smoothed density of states computed from closed geodesics of length up to 8 agrees with the one from the published low eigenvalues to 5 digits at r = 0 and to 3 digits at r = 1."),
   ("Random-matrix moments", "Toeplitz determinants reproduce the Keating–Snaith product exactly for N ≤ 8 and k ≤ 4. For ζ at T = 20000 the fourth moment is 884 against a leading term of 487: lower-order terms dominate at accessible heights."),
+  ("Truncated Weil form from primes up to 13", "In a 61-dimensional space of functions on an interval of length log 14, the form computed from the explicit formula alone has smallest eigenvalue 5.9·10⁻⁵⁰, positive. The Fourier transform of its eigenvector vanishes within 5.9·10⁻⁴⁶ of the first zero and within 2.7·10⁻²⁵ of the tenth. Observed, not proved."),
+  ("An operator from that eigenvector", "The zeros of the eigenvector's transform are the eigenvalues of an explicit 40 × 40 matrix. It is self-adjoint only for an indefinite form, yet all 40 eigenvalues are real; the first 11 positive ones are zeros of ζ, the rest drift away."),
+  ("How a violation would show in the Weil form", "Dimension 21: moving the first zero off the line by 10⁻¹⁰ makes the smallest eigenvalue negative. Moving the 30th zero off by 10⁻² changes nothing visible. The form only tests the heights it resolves."),
   ("How many primes are needed at height T", "With prime powers up to T/2π the error is 0.04 to 0.06 mean spacings at T ≈ 300, 1350 and 9940. Accuracy at a fixed multiple of T/2π is roughly independent of height, and it improves only slowly beyond that."),
  ],
  caveats=[
@@ -227,14 +233,14 @@ IDEAS = [
   "Under the heat flow, close zeros move apart at a rate set by their gap. Each close pair therefore gives a lower bound for Λ (the Csordas–Smith–Varga method). Reproduce the bound from our own zeros using the dynamics we derived.",
   "reproduction, connects two chapters"),
  ("Weil positivity as a matrix",
-  "Weil's criterion says a quadratic form built from the explicit formula is non-negative exactly when RH holds. Truncate to test functions supported on primes up to X and track the smallest eigenvalue as X grows.",
-  "numerical exploration"),
+  "Done (file O1). With primes up to 13 the smallest eigenvalue is positive and falls from 4·10⁻²⁷ to 6·10⁻⁵⁰ as the dimension goes from 21 to 61; its eigenvector locates the zeros to as many digits. Open questions it raises: the decay rate of the smallest eigenvalue; why the associated operator has real spectrum although it is self-adjoint only for an indefinite form; the smallest detectable displacement of a zero as a function of height and dimension.",
+  "experiment done; reproduces a 2025 preprint in a simpler basis; nothing proved"),
  ("How blind is Li's criterion",
   "A hypothetical zero off the line by ε at height γ₀ would make λ_n negative only for n of order γ₀²/ε. Quantify this with an artificial off-line zero, to state exactly how little a finite check of λ_n can say.",
   "calibration of a criterion"),
  ("A scoreboard for proposed operators",
-  "For any proposed operator (regularized xp, the Bender–Brody–Müller construction), compute a finite truncation and score its spectrum against our zeros with the same three tests: spacings, number variance, and the prime-sum form of S(T).",
-  "infrastructure for the quantum thread"),
+  "First version done (file O2): each candidate is asked three questions — defined without the zeros, self-adjointness proved, spectrum equal to the zeros. Every candidate fails exactly one, and the failing one always amounts to a positivity statement equivalent to RH.",
+  "table of what each proposal lacks"),
 ]
 
 HONEST = [
@@ -250,7 +256,8 @@ STILL_OPEN_INTERNAL = [
  ("E.robin5040, E.nicolas", "Robin's explicit threshold 5040 (the eventual form is proved); the remaining case of Nicolas' converse (zeros approaching Re s = 1)."),
  ("F.weil", "Weil for curves of genus above 1, and Deligne: they need Riemann–Roch and intersection theory, or étale cohomology. Proved here: diagonal curves and Hasse's bound for elliptic curves."),
  ("E.rt", "Rodgers–Tao (Λ ≥ 0): needs control of zero gaps under the backward heat flow at the level of pair correlation. Cited."),
- ("Q.cue, Q.moments", "Selberg's integral for non-integer k; Ingham's fourth moment."),
+ ("Q.cue, Q.moments", "Selberg's integral for non-integer k; Ingham's fourth moment. Upper bounds for the moments with k ≥ 3: the lower bound of the right order is proved (file O3), the upper bound is known only under RH."),
+ ("E.rh, Q.hp, Q.bbm", "Open problems. Files O1 and O2 record what is proved around them and what was only observed."),
  ("S.sel", "Trace formula with cusps (the modular surface); Weyl's law; prime geodesic theorem."),
  ("H.zfree", "Vinogradov–Korobov zero-free region."),
 ]

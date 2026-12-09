@@ -34,6 +34,7 @@ graph TD
   E_robin["E.robin<br/>Robin's criterion, eventual form: RH <=> sigma(n"]:::done
   E_robin5040["E.robin5040<br/>Robin 1984, explicit threshold: under RH the ine"]:::cited
   E_li["E.li<br/>Li criterion: RH <=> lambda_n>=0 (both direction"]:::done
+  E_weilpos["E.weilpos<br/>Weil explicit formula for band-limited test func"]:::done
   E_dbn["E.dbn<br/>de Bruijn's theorem (zero strip shrinks under th"]:::done
   S_sel["S.sel<br/>Selberg trace formula (1956) for compact hyperbo"]:::done
   S_gutz["S.gutz<br/>Gutzwiller trace formula: exact cases proved (ci"]:::done
@@ -42,7 +43,9 @@ graph TD
   Q_pair["Q.pair<br/>Montgomery 1973 (under RH): F(alpha)=alpha+T^(-2"]:::done
   Q_bk["Q.bk<br/>Berry-Keating (1999), H=xp: phase-space count re"]:::done
   Q_moments["Q.moments<br/>Keating-Snaith conjecture for the moments of zet"]:::open
-  Q_bbm["Q.bbm<br/>Bender-Brody-Muller (2017) PT-symmetric Hamilton"]:::open
+  Q_momlow["Q.momlow<br/>Lower bound for moments: int_T^2T |zeta(1/2+it)|"]:::done
+  Q_bbm["Q.bbm<br/>Bender-Brody-Muller (2017) operator: open. No in"]:::open
+  Q_bbm_formal["Q.bbm_formal<br/>BBM operator: formal eigenfunctions -zeta(z,x+1)"]:::done
   R_05b["R.05b<br/>Riemann's J(x), pi(x) formulas including the con"]:::done
   R_06b["R.06b<br/>PNT with error term x*exp(-c sqrt(log x)) from z"]:::done
   E_psi_conv["E.psi_conv<br/>Psi(x)-x=O(x^theta) => no zeros with Re>theta (s"]:::done
@@ -150,6 +153,9 @@ graph TD
   E_robin --> E_robin5040
   R_02 --> E_li
   R_04 --> E_li
+  R_02 --> E_weilpos
+  R_05 --> E_weilpos
+  L0_gamma --> E_weilpos
   R_02 --> E_dbn
   L0_poisson --> E_dbn
   L0_hadamard --> E_dbn
@@ -171,7 +177,11 @@ graph TD
   R_01 --> Q_bk
   Q_cue --> Q_moments
   H_afe --> Q_moments
+  H_lind --> Q_momlow
+  L0_base --> Q_momlow
   Q_hp --> Q_bbm
+  R_01 --> Q_bbm_formal
+  L0_abel --> Q_bbm_formal
   R_05 --> R_05b
   R_05t --> R_05b
   R_02 --> R_05b

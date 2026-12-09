@@ -66,14 +66,14 @@ def page():
               f'<dl class="facts"><div><dt>Checked numerically</dt><dd>{E(ch["checked"])}</dd></div><div class="gap"><dt>Gap</dt><dd>{E(ch["gap"])}</dd></div></dl>',
               '<p class="files">Full text: ' + ", ".join(flink(f) for f in ch["files"]) + '</p></section>']
     Q = C.QUANTUM
-    qn = ["Q.hp", "S.sel", "S.gutz", "Q.pair", "Q.bk", "Q.moments", "Q.bbm", "Q.num_gue", "Q.orbit"]
+    qn = ["Q.hp", "S.sel", "S.gutz", "Q.pair", "Q.bk", "Q.cue", "Q.moments", "Q.momlow", "Q.bbm", "Q.bbm_formal", "Q.num_gue", "Q.orbit"]
     h += [f'<section id="quantum"><p class="years">1914 – now</p><h2>The quantum side</h2><p class="lead">{E(Q["lead"])}</p>',
           '<p class="nodes">' + " ".join(node(n) for n in qn) + '</p>',
           '<h3>The dictionary</h3><div class="scroll"><table><thead><tr><th>Number theory</th><th>Quantum mechanics</th></tr></thead><tbody>' + "".join(f"<tr><td>{E(a)}</td><td>{E(b)}</td></tr>" for a, b in Q["dictionary"]) + '</tbody></table></div>',
           '<h3>How the idea developed</h3><ul class="plain">' + "".join(f"<li>{E(x)}</li>" for x in Q["history"]) + '</ul>',
           '<h3>Experiments on our own zeros</h3><dl class="exp">' + "".join(f"<div><dt>{E(a)}</dt><dd>{E(b)}</dd></div>" for a, b in Q["experiments"]) + '</dl>',
           '<dl class="facts"><div class="gap"><dt>Caveats</dt><dd><ul>' + "".join(f"<li>{E(x)}</li>" for x in Q["caveats"]) + '</ul></dd></div></dl>',
-          '<p class="files">Full text: ' + flink("docs/Q1-spectral-and-quantum-side.md") + '</p></section>']
+          '<p class="files">Full text: ' + ", ".join(flink(f) for f in ("docs/Q1-spectral-and-quantum-side.md", "docs/O1-weil-form-experiment.md", "docs/O2-hilbert-polya-and-bbm.md", "docs/O3-moments-lower-bound.md")) + '</p></section>']
     h += ['<section id="ideas"><h2>Ideas and gaps worth exploring</h2><p class="lead">Exploratory directions that came out of the build. None is a claim, and some may already be in the literature.</p><ol class="ideas">' +
           "".join(f'<li><h3>{E(t)}</h3><p>{E(d)}</p><p class="kind">{E(k)}</p></li>' for t, d, k in C.IDEAS) + '</ol>',
           '<h3>Not built yet inside the repository</h3><div class="scroll"><table><tbody>' + "".join(f"<tr><td><code>{E(n)}</code></td><td>{E(d)}</td></tr>" for n, d in C.STILL_OPEN_INTERNAL) + '</tbody></table></div></section>']

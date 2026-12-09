@@ -162,3 +162,22 @@ def test_robin_eventual_and_hasse_manin():
     for p, a, b in mh.CURVES:
         d, N, ident = mh.manin_degrees(p, a, b)
         assert ident and all(d[n] == n * n + (p + 1 - N) * n + p for n in d) and (p + 1 - N) ** 2 <= 4 * p
+
+
+def test_open_items_exploration():
+    import weil_form as wf, open_items as oi, mpmath as mp
+    L = mp.log(14); n = 8
+    Q = wf.weil_matrix(L, n, 40); lam, c, spec = wf.minimal_vector(Q)
+    assert 0 < lam < mp.mpf(10) ** -15 and spec[-1] < 5                      # positive, tiny, from primes <= 13 only
+    zs = wf.fhat_zeros(L, n, c, 20)
+    assert abs(min(zs, key=lambda z: abs(z - mp.zetazero(1).imag)) - mp.zetazero(1).imag) < mp.mpf(10) ** -10
+    neg, E = wf.zero_operator(L, n, c)
+    assert neg > 0 and all(abs(z.imag) < mp.mpf(10) ** -20 for z in E)     # indefinite metric, yet real spectrum
+    P = wf.offline_perturbation(L, n, mp.zetazero(1).imag, mp.mpf("1e-4"))
+    assert wf.minimal_vector(Q + P)[0] < 0                                   # an off-line first zero breaks positivity
+    b = oi.bbm_checks()
+    assert b["difference"] < 1e-25 and b["boundary_at_zero_of_zeta"] < 1e-25 and b["boundary_at_trivial_zero"] == 0
+    assert b["growth"] < 1e-6 and b["xp_eigen"] < 1e-25
+    assert oi.binomial_injection()
+    I, S1, S2, m1, m2 = oi.moment_chain(200, 2, 3, step=0.1)
+    assert I >= abs(S1) ** 4 / S2 ** 3 and abs(abs(S1) / m1 - 1) < 0.05 and abs(S2 / m2 - 1) < 0.05

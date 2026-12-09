@@ -12,3 +12,8 @@ Entries below were moved from conf M to H after checking. Entries still marked M
 ## Papers read in source form (arXiv e-print), 2026-12-09
 - M. P. Young, "A short proof of Levinson's theorem", arXiv:1002.4403. Used for: the Levinson/Conrey inequality as stated in its eq. (1.1), Theorem 1 (formula for c(P,Q,R,θ)), Lemma 4 (smooth twisted moment, hk≤T^{2θ}, θ<1/2), and the Mellin evaluation of the main term. https://arxiv.org/abs/1002.4403
 - J. B. Conrey, D. W. Farmer, C.-H. Kwan, Y. Lin, C. L. Turnage-Butterbaugh, "Short mollifiers of the Riemann zeta-function", arXiv:2508.11108 (preprint, 2025). Used for: Theorem 1 (κ>2θ/3 for small θ with a suitable Q). https://arxiv.org/abs/2508.11108
+
+## Located by web search on 2026-12-10, abstract-level only (not read in full)
+- A. Connes, C. Consani, H. Moscovici, "Zeta Spectral Triples", arXiv:2511.22755 (preprint, 2025). Used for: the statement that the smallest eigenvector of the Weil form restricted to a finite-dimensional space, with primes ≤13, reproduces the first 50 zeros (error 2.5·10⁻⁵⁵ for the first), and that a proof of convergence would establish RH. File O1 reproduces the phenomenon in a different basis; normalisations not matched.
+- J. Bellissard, "Comment on 'Hamiltonian for the zeros of the Riemann zeta function'", arXiv:1704.02644; C. Bender, D. Brody, M. Müller, reply, arXiv:1705.06767. Used for: the summary of the dispute in file O2.
+- From memory, not checked: Rudnick–Soundararajan (2005) lower bounds for moments; Ramachandra, Heath-Brown (lower bounds); Soundararajan (2009), Harper (2013) upper bounds under RH; Yoshida (Weil positivity for short support).

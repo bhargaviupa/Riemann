@@ -312,7 +312,7 @@
     "R.02",
     "R.04"
    ],
-   "file": null
+   "file": "docs/O1-weil-form-experiment.md"
   },
   {
    "id": "E.mert",
@@ -375,6 +375,18 @@
    "file": "docs/E1-rh-equivalences.md"
   },
   {
+   "id": "E.weilpos",
+   "title": "Weil explicit formula for band-limited test functions; RH => Weil form >= 0 (proved). Experiment: the form on [-L/2,L/2] from primes <= 13 has smallest eigenvalue 6e-50 > 0 in dimension 61 and its eigenvector reproduces the first zeros to 1e-46 (observed, not proved)",
+   "level": 3,
+   "status": "DONE",
+   "deps": [
+    "R.02",
+    "R.05",
+    "L0.gamma"
+   ],
+   "file": "docs/O1-weil-form-experiment.md"
+  },
+  {
    "id": "E.dbn",
    "title": "de Bruijn's theorem (zero strip shrinks under the heat flow), Lambda <= 1/2, RH <=> Lambda <= 0: proved; zero dynamics derived and tested",
    "level": 3,
@@ -429,7 +441,7 @@
     "F.weil",
     "S.gutz"
    ],
-   "file": null
+   "file": "docs/O2-hilbert-polya-and-bbm.md"
   },
   {
    "id": "Q.pair",
@@ -458,7 +470,7 @@
   },
   {
    "id": "Q.moments",
-   "title": "Keating-Snaith conjecture for the moments of zeta: open for k >= 3 (k=1 proved in H5; k=2 Ingham, cited)",
+   "title": "Keating-Snaith conjecture for the moments of zeta: open for k >= 3 (k=1 proved in H5; k=2 Ingham, cited; lower bound of the right order proved in O3)",
    "level": 4,
    "status": "OPEN",
    "deps": [
@@ -468,14 +480,36 @@
    "file": "docs/Q4-keating-snaith.md"
   },
   {
+   "id": "Q.momlow",
+   "title": "Lower bound for moments: int_T^2T |zeta(1/2+it)|^{2k} dt >= c_k T (log T)^{k^2} for every integer k >= 1 (Ramachandra, Heath-Brown; proof after Rudnick-Soundararajan, from the convexity bound)",
+   "level": 4,
+   "status": "DONE",
+   "deps": [
+    "H.lind",
+    "L0.base"
+   ],
+   "file": "docs/O3-moments-lower-bound.md"
+  },
+  {
    "id": "Q.bbm",
-   "title": "Bender-Brody-Muller (2017) PT-symmetric Hamiltonian proposal and its critique (self-adjointness unresolved)",
+   "title": "Bender-Brody-Muller (2017) operator: open. No inner product is known for which it is self-adjoint; formal identities and the three obstructions are proved in O2",
    "level": 4,
    "status": "OPEN",
    "deps": [
     "Q.hp"
    ],
-   "file": null
+   "file": "docs/O2-hilbert-polya-and-bbm.md"
+  },
+  {
+   "id": "Q.bbm_formal",
+   "title": "BBM operator: formal eigenfunctions -zeta(z,x+1), eigenvalue i(2z-1); not square-integrable at any zero; boundary condition also selects trivial zeros; inverse of the difference operator not unique (proved)",
+   "level": 4,
+   "status": "DONE",
+   "deps": [
+    "R.01",
+    "L0.abel"
+   ],
+   "file": "docs/O2-hilbert-polya-and-bbm.md"
   },
   {
    "id": "R.05b",

@@ -73,3 +73,8 @@ def test_hardy_littlewood_bounds():
     import mean_square as ms
     A, B, nos = ms.hl_fast(2000, 2, step=0.05)
     assert A < 16 and B < 8.44 and nos < 0.05
+
+def test_littlewood_window_mean():
+    import littlewood as lw, zeros_data
+    g = zeros_data.load(1000)
+    assert abs(lw.window_mean_direct(10 ** 5, 0.05) - lw.window_mean_zeros(10 ** 5, 0.05, g)) < 0.5

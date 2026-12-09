@@ -15,7 +15,7 @@
 | 1908 | Lindelof | Convexity of mu(sigma); Lindelof hypothesis | H.lind (DONE) | M |
 | 1912 | Littlewood | Under RH: log zeta is small right of the line; M(x)=O(x^{1/2+eps}) equivalence | E.mert (DONE), E.mert_conv (DONE), E.lh (DONE) | M |
 | 1914 | Hardy | ★ Infinitely many zeros on Re s=1/2 | H.Z (DONE), H.hardy (DONE) | H |
-| 1914 | Littlewood | ★ pi(x)-Li(x) changes sign infinitely often | H.lit (TODO) | H |
+| 1914 | Littlewood | ★ pi(x)-Li(x) changes sign infinitely often | H.lit (DONE) | H |
 | 1914 | Polya (attribution to Hilbert uncertain) | ★ Hilbert-Polya idea: zeros as eigenvalues of a self-adjoint operator (origin story to be verified) | Q.hp (OPEN) | M |
 | 1921 | Hardy; Littlewood | ★ Approximate functional equation / mean values; N0(T)>>T (check exact statement) | H.afe (DONE), H.hl (DONE) | M |
 | 1924 | Artin | Zeta functions of curves over finite fields and their RH | F.weil (PARTIAL) | M |

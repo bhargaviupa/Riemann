@@ -77,7 +77,7 @@ CHAPTERS = [
   gap="Robin's criterion (σ(n) < e^γ n log log n for n > 5040) is stated but not yet proved here."),
 
  dict(id="hardy", years="1914", title="Hardy: infinitely many zeros on the line",
-  nodes=["H.Z", "H.hardy", "H.lit"], files=["docs/H2-hardy-1914.md"],
+  nodes=["H.Z", "H.hardy"], files=["docs/H2-hardy-1914.md"],
   lead="The first theorem that puts infinitely many zeros where Riemann said they are.",
   steps=[
    "Z(t) = e^(iθ(t)) ζ(½+it) is real for real t and |Z(t)| = |ζ(½+it)|. Zeros on the line are exactly the real zeros of Z; equivalently of Ξ(t) = ξ(½+it).",
@@ -85,7 +85,20 @@ CHAPTERS = [
    "With x = e^(2iα), Φ(iα) = 4 x^(9/4) ψ″(x) + 6 x^(5/4) ψ′(x). As α → π/4, x → i, and the theta relation forces this combination and every α-derivative of it to tend to 0.",
    "Suppose Ξ changed sign only finitely often. Choose an even polynomial Q with Ξ(t) Q(t) ≥ 0 for all t ≥ 0. Then ∫₀^∞ Ξ(t) Q(t) cosh(αt) dt is a combination of those derivatives, so it tends to 0. But the integrand is non-negative and increases with α, so Ξ Q ≡ 0, contradicting Ξ(0) = ξ(½) ≠ 0."],
   checked="The identity holds to working precision; the boundary quantity is 3·10^−9 at α = 0.775 (π/4 = 0.7854). The first 1000 zeros are found as 1000 sign changes of Z, all simple.",
-  gap="Littlewood's 1914 theorem that π(x) − Li(x) changes sign infinitely often is not yet built here."),
+  gap="Hardy's method gives no count. The count is the next chapter but one."),
+
+ dict(id="littlewood", years="1903 – 1914", title="Littlewood: π(x) − li(x) changes sign infinitely often",
+  nodes=["H.lit"], files=["docs/H6-littlewood-oscillation.md"],
+  lead="Every table shows π(x) < li(x). Littlewood proved the inequality reverses infinitely often. Proved here in full, with no hypothesis.",
+  steps=[
+   "Landau's theorem: a Mellin integral of an eventually non-negative function has a singularity at the real point of its abscissa of convergence.",
+   "If RH fails, let Θ > ½ be the supremum of the real parts of zeros. Assuming Ψ(x) − x ≤ x^(Θ−ε) for large x, Landau's theorem makes ζ′/ζ analytic in Re s > Θ − ε, which is false. So the error oscillates with amplitude x^(Θ−ε) in both directions (Schmidt), and the same for π(x) − li(x).",
+   "If RH holds, average the explicit formula over a short window: the mean of Ψ(y) − y near x = e^u is −2√x · [S(u) + O(1)], where S(u) = Σ_γ (sin γδ / γδ) · sin(γu)/γ.",
+   "Near u = 0 the sum is large: S(±δ) is about ±¼ log(1/δ), because all terms have the same sign there.",
+   "Dirichlet's box principle gives a huge u₀ at which every γu₀, for γ up to K/δ, is nearly a multiple of 2π. Then S(u₀ ± δ) is close to S(±δ). This gives Ψ(x) − x = Ω±(√x · log log log x).",
+   "π(x) − li(x) = (Ψ(x) − x)/log x − (1 + o(1)) √x/log x + smaller. The triple logarithm beats the constant bias −1, so the sign changes infinitely often."],
+  checked="The averaged formula against direct computation from primes: at x = 10^6 and δ = 0.05, −112.70 from 1000 zeros and −112.77 from the primes.",
+  gap="The x produced is astronomically large. The first actual sign change is believed to be near 1.4·10^316 (cited, not verified here)."),
 
  dict(id="meansquare", years="1918 – 1921", title="Hardy and Littlewood: the mean square and a positive density of zeros",
   nodes=["H.afe", "H.hl"], files=["docs/H5-mean-square-and-hardy-littlewood.md"],
@@ -202,7 +215,6 @@ HONEST = [
 STILL_OPEN_INTERNAL = [
  ("R.07", "Prove the Riemann–Siegel formula with its first correction term (saddle-point analysis)."),
  ("H.sel, H.lev, H.con", "Selberg, Levinson and Conrey: full proofs. Next step is the mollified mean square, built on Theorem MS."),
- ("H.lit", "Littlewood's sign-change theorem for π(x) − Li(x)."),
  ("E.robin", "Robin's criterion."),
  ("Q.pair", "Montgomery's pair-correlation theorem under RH."),
  ("S.sel, S.gutz", "Selberg trace formula on a compact hyperbolic surface; Gutzwiller's formula as a stationary-phase statement."),

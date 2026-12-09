@@ -27,7 +27,7 @@ graph TD
   H_lev["H.lev<br/>Levinson 1974: at least 1/3 of zeros on the line"]:::cited
   H_con["H.con<br/>Conrey 1989: at least 2/5 of zeros on the line ["]:::cited
   H_lind["H.lind<br/>Convexity bound zeta(1/2+it) << t^{1/4+eps}; Lin"]:::done
-  H_lit["H.lit<br/>Littlewood: pi(x)-Li(x) changes sign infinitely "]:::todo
+  H_lit["H.lit<br/>Schmidt 1903 and Littlewood 1914: Psi(x)-x = Ome"]:::done
   E_rh["E.rh<br/>Riemann Hypothesis: all nontrivial zeros on Re s"]:::open
   E_mert["E.mert<br/>RH <=> M(x)=O(x^{1/2+eps}) (both directions prov"]:::done
   E_psi["E.psi<br/>von Koch: RH <=> Psi(x)-x=O(x^{1/2} log^2 x) <=>"]:::done
@@ -113,8 +113,12 @@ graph TD
   L0_gamma --> H_lind
   R_01 --> H_lind
   L0_abel --> H_lind
+  R_04 --> H_lit
   R_05 --> H_lit
+  R_05t --> H_lit
+  R_05b --> H_lit
   R_06 --> H_lit
+  L0_abel --> H_lit
   R_02 --> E_rh
   R_04 --> E_rh
   L0_jensen --> E_mert

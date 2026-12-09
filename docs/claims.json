@@ -288,14 +288,18 @@
   },
   {
    "id": "H.lit",
-   "title": "Littlewood: pi(x)-Li(x) changes sign infinitely often",
+   "title": "Schmidt 1903 and Littlewood 1914: Psi(x)-x = Omega_pm(sqrt x logloglog x) under RH; pi(x)-li(x) changes sign infinitely often (unconditional, full proof)",
    "level": 2,
-   "status": "TODO",
+   "status": "DONE",
    "deps": [
+    "R.04",
     "R.05",
-    "R.06"
+    "R.05t",
+    "R.05b",
+    "R.06",
+    "L0.abel"
    ],
-   "file": null
+   "file": "docs/H6-littlewood-oscillation.md"
   },
   {
    "id": "E.rh",

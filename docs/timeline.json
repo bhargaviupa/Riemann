@@ -136,11 +136,11 @@
   {
    "year": 1914,
    "who": "Polya (attribution to Hilbert uncertain)",
-   "what": "Hilbert-Polya idea: zeros as eigenvalues of a self-adjoint operator (origin story to be verified)",
+   "what": "Hilbert-Polya idea: zeros as eigenvalues of a self-adjoint operator. Only documented origin: Polya's 1982 letter to Odlyzko recalling Landau's question in Goettingen around 1912-14; Hilbert's part is anecdotal; first published statement is in Montgomery 1973",
    "nodes": [
     "Q.hp"
    ],
-   "conf": "M",
+   "conf": "H",
    "breakthrough": true
   },
   {
@@ -217,11 +217,11 @@
   {
    "year": 1950,
    "who": "de Bruijn",
-   "what": "Heat-flow deformation of Xi preserves real zeros forward in time",
+   "what": "Heat-flow deformation H_t of Xi: zeros real for t>=1/2, and real zeros stay real forward in time",
    "nodes": [
     "E.dbn"
    ],
-   "conf": "M",
+   "conf": "H",
    "breakthrough": false
   },
   {
@@ -299,7 +299,7 @@
    "nodes": [
     "E.dbn"
    ],
-   "conf": "M",
+   "conf": "H",
    "breakthrough": false
   },
   {
@@ -416,7 +416,7 @@
   {
    "year": 2011,
    "who": "Bui; Conrey; Young",
-   "what": "At least 41% of zeros on the line (Feng 2012: 41.28%)",
+   "what": "More than 41% of zeros on the line (Acta Arith. 150; the paper proves >=41.05%). Feng's later figure is quoted as 41.28% in some sources and 41.73% in others: unresolved here",
    "nodes": [
     "H.con"
    ],
@@ -426,17 +426,17 @@
   {
    "year": 2017,
    "who": "Bender; Brody; Muller",
-   "what": "PT-symmetric Hamiltonian claimed to relate to zeros; self-adjointness disputed",
+   "what": "PT-symmetric operator whose formal eigenvalues are the zeros (Phys. Rev. Lett. 118, 130201). The authors state they cannot prove the eigenvalues real; Bellissard's comment disputes the analysis",
    "nodes": [
     "Q.bbm"
    ],
-   "conf": "M",
+   "conf": "H",
    "breakthrough": false
   },
   {
    "year": 2018,
    "who": "Rodgers; Tao",
-   "what": "de Bruijn-Newman constant Lambda>=0 (Newman's conjecture)",
+   "what": "de Bruijn-Newman constant Lambda>=0 (Newman's conjecture); arXiv 2018, Forum Math. Pi 8 (2020)",
    "nodes": [
     "E.dbn"
    ],
@@ -446,21 +446,21 @@
   {
    "year": 2020,
    "who": "Pratt; Robles; Zaharescu; Zeindler",
-   "what": "More than 5/12 of zeros on the critical line",
+   "what": "More than 5/12 of zeros on the critical line (Res. Math. Sci. 7, 2020)",
    "nodes": [
     "H.con"
    ],
-   "conf": "M",
+   "conf": "H",
    "breakthrough": false
   },
   {
    "year": 2021,
    "who": "Platt; Trudgian",
-   "what": "RH verified for |Im rho|<=3*10^12 (earlier: Gourdon 2004, ~10^13 zeros)",
+   "what": "RH verified for 0<Im rho<=3,000,175,332,800, the first 12,363,153,437,138 zeros (Bull. London Math. Soc. 53, 2021); also gives Lambda<=0.2",
    "nodes": [
     "H.num_line"
    ],
-   "conf": "M",
+   "conf": "H",
    "breakthrough": false
   }
  ]

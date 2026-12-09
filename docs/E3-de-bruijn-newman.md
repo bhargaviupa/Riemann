@@ -14,7 +14,7 @@ H_t(z)=Ξ_{t/4}(z/2)/8.
   are −1.15926, −1.50999, −1.17167; the repulsion law with our 1000 zeros (+tail) gives
   −1.15928, −1.51001, −1.17169.
 
-## Cited theorems (conf M: check constants before quoting)
+## Cited theorems (constants checked against sources, see SOURCES.md)
 * de Bruijn (1950): if Ξ_τ has only real zeros then so does Ξ_τ' for τ'>τ; real-rooted for t_PM≥½.
 * Newman (1976): there is Λ with real-rootedness ⇔ t≥Λ; conjectured Λ≥0 ("RH, if true, is barely true").
 * **RH ⇔ Λ≤0.** Rodgers–Tao (2018): Λ≥0. Polymath 15 (2019): Λ≤0.22; Platt–Trudgian (2021): Λ≤0.2.

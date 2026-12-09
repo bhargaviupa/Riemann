@@ -1,0 +1,10 @@
+# Sources checked for timeline entries (web search, 2026-12-09)
+
+Entries below were moved from conf M to H after checking. Entries still marked M in TIMELINE.md have not been checked.
+
+- Platt, Trudgian, "The Riemann hypothesis is true up to 3·10^12", Bull. London Math. Soc. 53 (2021); arXiv:2004.09765. Height 3,000,175,332,800; 12,363,153,437,138 zeros. https://arxiv.org/pdf/2004.09765
+- Pratt, Robles, Zaharescu, Zeindler, "More than five-twelfths of the zeros of ζ are on the critical line", Res. Math. Sci. 7 (2020); arXiv:1802.10521. https://arxiv.org/pdf/1802.10521
+- Bui, Conrey, Young, "More than 41% of the zeros of the zeta function are on the critical line", Acta Arith. 150 (2011) 35–64; arXiv:1002.4127 (≥41.05%). Feng's figure: sources disagree (41.28% vs 41.73%), left at conf M. https://arxiv.org/pdf/1002.4127
+- Rodgers, Tao, "The de Bruijn–Newman constant is non-negative", Forum Math. Pi 8 (2020) e6; arXiv:1801.05914. de Bruijn (1950): zeros real for t≥1/2; Newman (1976): Λ exists, conjecture Λ≥0. Upper bounds: Polymath15 Λ≤0.22 (2019), Platt–Trudgian Λ≤0.2 (2021). Smaller bounds claimed in 2026 preprints are not peer reviewed. https://arxiv.org/abs/1801.05914 , https://en.wikipedia.org/wiki/De_Bruijn%E2%80%93Newman_constant
+- Hilbert–Pólya: Pólya's letter to Odlyzko of 3 January 1982 (Landau's question, Göttingen c. 1912–14) is the only documented evidence; Hilbert's role is anecdotal; earliest published statement in Montgomery 1973. https://www-users.cse.umn.edu/~odlyzko/polya/index.html , https://en.wikipedia.org/wiki/Hilbert%E2%80%93P%C3%B3lya_conjecture
+- Bender, Brody, Müller, "Hamiltonian for the zeros of the Riemann zeta function", Phys. Rev. Lett. 118, 130201 (2017); arXiv:1608.03679 ("We are not able to prove that the eigenvalues are real"). Bellissard's comment arXiv:1704.02644; reply arXiv:1705.06767.

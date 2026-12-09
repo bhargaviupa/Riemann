@@ -6,7 +6,7 @@
 
 - The Riemann hypothesis is open. Nothing here claims progress toward a proof.
 - Proofs in this repository were written and checked by the same author and have not been independently reviewed. Numerical agreement is a sanity check, not a proof.
-- Timeline entries marked M are from memory and should be checked against the original papers before being cited.
+- Timeline entries marked M are from memory and not yet checked. Entries checked against sources are listed in docs/SOURCES.md.
 - Chapters marked outline give statements and mechanisms. They are not proofs.
 
 ## 1859: Riemann's memoir: continuation and the functional equation
@@ -238,7 +238,7 @@ Claims: `E.dbn` (PARTIAL)
 1. Ξ is a cosine transform: Ξ(z) = ∫ Φ(u) cos(zu) du with Φ an explicit rapidly decaying sum from the theta function. Define H_t(z) = ∫ e^(tu²) Φ(u) cos(zu) du.
 2. H_t solves a backward heat equation, and its zeros move by dz_k/dt = 2 Σ_{j≠k} 1/(z_k − z_j): real zeros repel each other (derived here).
 3. de Bruijn 1950: once all zeros are real they stay real; real for t ≥ ½. Newman 1976: there is a threshold Λ, and he conjectured Λ ≥ 0.
-4. Rodgers and Tao 2018: Λ ≥ 0 (cited). Published upper bounds are near 0.2 (cited; check the constant before quoting).
+4. Rodgers and Tao 2018: Λ ≥ 0 (cited). Upper bounds: Λ ≤ 0.22 (Polymath 15, 2019) and Λ ≤ 0.2 (Platt and Trudgian, 2021); both cited.
 5. So RH ⇔ Λ = 0. There is no room: any deformation backward in time creates non-real zeros.
 
 **Checked numerically:** Zero velocities under the flow, computed by finite differences on H_t, match the formula to 5 digits.

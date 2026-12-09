@@ -85,3 +85,9 @@ def test_montgomery_explicit_formula_and_F():
     l, r = pc.explicit_sides(7.5, 30.0, g, nmax=20000)
     assert abs(l - r) < 5e-3
     assert abs(pc.F(0.2, g) - pc.F_predicted(0.2, g[-1])) < 0.02
+
+def test_mollified_mean_square():
+    import mollifier as mo, math
+    T, y = 2000, 3
+    Lc = math.log(T / (2 * math.pi)) + 2 * math.log(2) - 1 + 2 * mo.EG
+    assert abs(mo.mollified_direct(T, y, step=0.1) - mo.S(y, Lc)) < 0.1

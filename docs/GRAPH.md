@@ -52,6 +52,8 @@ graph TD
   E_lh["E.lh<br/>RH => log zeta = o(log t) right of the line => L"]:::done
   R_07a["R.07a<br/>Exact smoothed approximate functional equation ("]:::done
   H_num_line["H.num_line<br/>Numerical: first 1000 zeros on the line and simp"]:::done
+  H_tw["H.tw<br/>Twisted second moment of zeta and mean square of"]:::done
+  H_moll["H.moll<br/>Mollified mean square tends to 1+1/theta: reduce"]:::cited
   L0_base --> L0_abel
   L0_abel --> L0_gamma
   L0_base --> L0_gamma
@@ -106,6 +108,7 @@ graph TD
   H_Z --> H_hl
   H_hl --> H_sel
   R_04 --> H_sel
+  H_moll --> H_sel
   H_sel --> H_lev
   L0_phragmen --> H_lev
   H_lev --> H_con
@@ -174,6 +177,9 @@ graph TD
   L0_gamma --> R_07a
   H_Z --> H_num_line
   R_04 --> H_num_line
+  H_afe --> H_tw
+  H_tw --> H_moll
+  H_zfree --> H_moll
   classDef done fill:#cfe8cf;
   classDef cited fill:#fff2b3;
   classDef todo fill:#eee;

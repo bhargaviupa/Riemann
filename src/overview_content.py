@@ -114,15 +114,17 @@ CHAPTERS = [
   gap="The argument needs H to be a large constant, while zeros are 2π/log T apart, so it gives cT instead of cT log T. Closing that factor of log T is exactly what Selberg's mollifier does."),
 
  dict(id="proportion", years="1932 – 2020", title="A positive proportion of zeros on the line",
-  nodes=["R.07a", "R.07", "H.sel", "H.lev", "H.con", "H.num_line"],
-  files=["docs/07-approximate-functional-equation-and-riemann-siegel.md", "docs/H3-zeros-on-the-line-outline.md"],
+  nodes=["R.07a", "R.07", "H.tw", "H.moll", "H.sel", "H.lev", "H.con", "H.num_line"],
+  files=["docs/H7-twisted-moment-and-mollifier.md", "docs/07-approximate-functional-equation-and-riemann-siegel.md", "docs/H3-zeros-on-the-line-outline.md"],
   lead="From a positive density to a positive proportion to more than 5/12. These proofs are long; here they are still outlines with the mechanism identified, not complete proofs.",
   steps=[
    "Tool: the approximate functional equation, ζ(½+it) ≈ Σ_{n≤N} n^(−½−it) + χ(½+it) Σ_{n≤N} n^(−½+it) with N = √(t/2π). A smoothed exact version is proved here (Theorem 12). The sharp Riemann–Siegel form with its first correction is verified numerically, not proved.",
+   "Proved here, first stage: the second moment of ζ twisted by (h/k)^(−it) has main term (h′k′)^(−½) (log(t/2πh′k′) + 2γ), with h′, k′ the coprime parts. Hence the mean square of ζ times any Dirichlet polynomial of length T^θ, θ < 1/6, equals an explicit arithmetic sum.",
+   "For the mollifier M(s) = Σ μ(h)(1 − log h/log y) h^(−s) that sum should tend to 1 + 1/θ, bounded instead of log T. Reduction proved; the asymptotic of the sum is verified numerically only (2.73 against 3 and 6.42 against 7 at y = 3000, converging like 1/log y).",
    "Selberg 1942: multiply Z by a mollifier, a short Dirichlet polynomial approximating ζ^(−½), which flattens the large values. The Hardy–Littlewood comparison then works on intervals of length about 1/log T and gives N₀(T) ≥ c T log T, a positive proportion.",
    "Levinson 1974: relate zeros on the line to zeros of ζ′ to the left of it, and count those with a mollified mean square on a line just left of ½. Result: more than 1/3.",
    "Conrey 1989: longer mollifiers (length T^θ with θ up to 4/7, using Kloosterman-sum estimates) give more than 2/5. Later refinements reach 41% and then just over 5/12."],
-  checked="Smoothed AFE identity verified by contour integration to 10^−23. Riemann–Siegel with the C₀ term: error 1.3·10^−4 at t = 1000. The first 1000 zeros are on the line and simple.",
+  checked="Smoothed AFE identity verified by contour integration to 10^−23. Riemann–Siegel with the C₀ term: error 1.3·10^−4 at t = 1000. The first 1000 zeros are on the line and simple. Mollified mean square at T = 200000 with a mollifier of length 7: 5.340 measured, 5.340 from the arithmetic sum, 11.9 without mollifier.",
   gap="Full proofs of the Selberg, Levinson and Conrey theorems are the largest unbuilt block. The next step is the mollified version of Theorem MS. The mollifier method has a known ceiling well below 100% without new input."),
 
  dict(id="functionfields", years="1924 – 1974", title="Where the Riemann hypothesis is a theorem",

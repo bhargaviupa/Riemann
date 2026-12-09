@@ -248,7 +248,8 @@
    "status": "PARTIAL",
    "deps": [
     "H.hl",
-    "R.04"
+    "R.04",
+    "H.moll"
    ],
    "file": "docs/H3-zeros-on-the-line-outline.md"
   },
@@ -571,6 +572,27 @@
     "R.04"
    ],
    "file": "docs/H3-zeros-on-the-line-outline.md"
+  },
+  {
+   "id": "H.tw",
+   "title": "Twisted second moment of zeta and mean square of zeta times a Dirichlet polynomial of length T^theta, theta<1/6 (Lemma TM, Theorem H7)",
+   "level": 2,
+   "status": "DONE",
+   "deps": [
+    "H.afe"
+   ],
+   "file": "docs/H7-twisted-moment-and-mollifier.md"
+  },
+  {
+   "id": "H.moll",
+   "title": "Mollified mean square tends to 1+1/theta: reduced to an arithmetic sum (proved), asymptotic of the sum verified numerically only",
+   "level": 2,
+   "status": "PARTIAL",
+   "deps": [
+    "H.tw",
+    "H.zfree"
+   ],
+   "file": "docs/H7-twisted-moment-and-mollifier.md"
   }
  ]
 }

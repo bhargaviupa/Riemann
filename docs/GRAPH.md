@@ -31,12 +31,13 @@ graph TD
   E_rh["E.rh<br/>Riemann Hypothesis: all nontrivial zeros on Re s"]:::open
   E_mert["E.mert<br/>RH <=> M(x)=O(x^{1/2+eps}) (both directions prov"]:::done
   E_psi["E.psi<br/>von Koch: RH <=> Psi(x)-x=O(x^{1/2} log^2 x) <=>"]:::done
-  E_robin["E.robin<br/>Robin 1984: RH <=> sigma(n) < e^gamma n loglog n"]:::cited
+  E_robin["E.robin<br/>Robin's criterion, eventual form: RH <=> sigma(n"]:::done
+  E_robin5040["E.robin5040<br/>Robin 1984, explicit threshold: under RH the ine"]:::cited
   E_li["E.li<br/>Li criterion: RH <=> lambda_n>=0 (both direction"]:::done
   E_dbn["E.dbn<br/>de Bruijn's theorem (zero strip shrinks under th"]:::done
   S_sel["S.sel<br/>Selberg trace formula (1956) for compact hyperbo"]:::done
   S_gutz["S.gutz<br/>Gutzwiller trace formula: exact cases proved (ci"]:::done
-  F_weil["F.weil<br/>Function-field RH in general (Hasse 1933, Weil 1"]:::cited
+  F_weil["F.weil<br/>Function-field RH in general (Weil 1948 for all "]:::cited
   Q_hp["Q.hp<br/>Hilbert-Polya program: find self-adjoint H with "]:::open
   Q_pair["Q.pair<br/>Montgomery 1973 (under RH): F(alpha)=alpha+T^(-2"]:::done
   Q_bk["Q.bk<br/>Berry-Keating (1999), H=xp: phase-space count re"]:::done
@@ -61,6 +62,7 @@ graph TD
   H_lev2["H.lev2<br/>Levinson method with general weights P, Q (theta"]:::done
   E_rt["E.rt<br/>Newman: Lambda > -infinity; Rodgers-Tao 2018: La"]:::cited
   F_diag["F.diag<br/>RH for the curves x^a+y^b=1 over finite fields ("]:::done
+  F_hasse["F.hasse<br/>Hasse's theorem |N-q-1| <= 2 sqrt q for every el"]:::done
   Q_cue["Q.cue<br/>CUE moments: E|det(1-U)|^{2k} = prod Gamma(j)Gam"]:::done
   L0_base --> L0_abel
   L0_abel --> L0_gamma
@@ -141,8 +143,11 @@ graph TD
   R_05t --> E_psi
   R_04 --> E_psi
   E_psi_conv --> E_psi
-  E_psi --> E_robin
   E_nicolas --> E_robin
+  E_mertens3 --> E_robin
+  H_lit --> E_robin
+  R_05t --> E_robin
+  E_robin --> E_robin5040
   R_02 --> E_li
   R_04 --> E_li
   R_02 --> E_dbn
@@ -153,6 +158,7 @@ graph TD
   S_sel --> S_gutz
   L0_poisson --> S_gutz
   F_diag --> F_weil
+  F_hasse --> F_weil
   R_04 --> Q_hp
   F_weil --> Q_hp
   S_gutz --> Q_hp
@@ -217,6 +223,7 @@ graph TD
   H_mob --> H_lev2
   E_dbn --> E_rt
   L0_base --> F_diag
+  L0_base --> F_hasse
   L0_base --> Q_cue
   classDef done fill:#cfe8cf;
   classDef cited fill:#fff2b3;

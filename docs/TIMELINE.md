@@ -35,7 +35,7 @@
 | 1976 | Newman | Defines the constant Lambda; conjectures Lambda>=0 | E.dbn (DONE) | H |
 | 1980 | Newman | Short analytic proof of the PNT (Zagier's exposition 1997) | R.06 (DONE) | H |
 | 1980 | Odlyzko | Large-scale numerical computation of zeros; GUE agreement (first papers 1980s) | Q.pair (DONE), Q.num_gue (DONE) | M |
-| 1984 | Robin | RH <=> sigma(n)<e^gamma n loglog n for n>5040 | E.robin (CITED) | H |
+| 1984 | Robin | RH <=> sigma(n)<e^gamma n loglog n for n>5040 | E.robin (DONE) | H |
 | 1985 | Odlyzko; te Riele | Disprove the Mertens conjecture |M(x)|<sqrt(x) | E.mert (DONE) | H |
 | 1985 | Berry | Semiclassical theory of spectral rigidity: number-variance saturation from short orbits | Q.num_gue (DONE) | M |
 | 1989 | Conrey | At least 2/5 of the zeros are on the line | H.con (CITED) | H |

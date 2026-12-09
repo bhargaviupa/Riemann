@@ -342,14 +342,26 @@
   },
   {
    "id": "E.robin",
-   "title": "Robin 1984: RH <=> sigma(n) < e^gamma n loglog n for n > 5040. Cited; verified for n <= 2e6 and along colossally abundant numbers",
+   "title": "Robin's criterion, eventual form: RH <=> sigma(n) < e^gamma n loglog n for all sufficiently large n. Both directions proved (colossally abundant numbers + Nicolas under RH; Landau oscillation + lcm(1..x) if RH fails). In particular Robin's inequality for n > 5040 implies RH",
+   "level": 3,
+   "status": "DONE",
+   "deps": [
+    "E.nicolas",
+    "E.mertens3",
+    "H.lit",
+    "R.05t"
+   ],
+   "file": "docs/E5-robin-eventual.md"
+  },
+  {
+   "id": "E.robin5040",
+   "title": "Robin 1984, explicit threshold: under RH the inequality holds for every n > 5040. Needs explicit prime estimates and a finite computation. Cited; verified for n <= 2e6",
    "level": 3,
    "status": "CITED",
    "deps": [
-    "E.psi",
-    "E.nicolas"
+    "E.robin"
    ],
-   "file": "docs/E4-robin-nicolas.md"
+   "file": "docs/E5-robin-eventual.md"
   },
   {
    "id": "E.li",
@@ -398,11 +410,12 @@
   },
   {
    "id": "F.weil",
-   "title": "Function-field RH in general (Hasse 1933, Weil 1948, Deligne 1974): cited; positivity mechanism for elliptic curves explained with cited inputs; numerical test",
+   "title": "Function-field RH in general (Weil 1948 for all curves, Deligne 1974; also rationality of the zeta function of an elliptic curve and characteristics 2, 3): cited",
    "level": 4,
    "status": "CITED",
    "deps": [
-    "F.diag"
+    "F.diag",
+    "F.hasse"
    ],
    "file": "docs/F1-function-fields.md"
   },
@@ -685,6 +698,16 @@
     "L0.base"
    ],
    "file": "docs/F2-diagonal-curves.md"
+  },
+  {
+   "id": "F.hasse",
+   "title": "Hasse's theorem |N-q-1| <= 2 sqrt q for every elliptic curve y^2=x^3+ax+b over F_q, char >= 5: full elementary proof by Manin's method (degrees of x(P_0+nQ) on the twist over F_q(t) form a non-negative quadratic)",
+   "level": 4,
+   "status": "DONE",
+   "deps": [
+    "L0.base"
+   ],
+   "file": "docs/F3-hasse-manin.md"
   },
   {
    "id": "Q.cue",

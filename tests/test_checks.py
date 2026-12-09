@@ -150,3 +150,15 @@ def test_partials_built():
         assert abs(fc.count_Fp(p, a, b) - fc.predicted(p, a, b, 1)[0]) < 1e-6
         assert abs(fc.count_Fp2(p, a, b) - fc.predicted(p, a, b, 2)[0]) < 1e-6
         assert fc.predicted(p, a, b, 1)[1] < 1e-9
+
+
+def test_robin_eventual_and_hasse_manin():
+    import robin, manin_hasse as mh, math
+    rows = robin.ca_scaled((10 ** 4, 10 ** 5))
+    assert all(-1.0 < r[3] < -0.6 for r in rows)                  # scaled gap near 2 - 2 sqrt 2, negative
+    assert all(0.9 < r[2] < 1.0 for r in rows)                    # y ~ sqrt(2x)
+    assert all(abs(r[4] - r[5] - r[6] - r[3]) < 0.25 and r[4] - r[5] - r[6] >= r[3] for r in rows)
+    assert mh.product_identity_check()
+    for p, a, b in mh.CURVES:
+        d, N, ident = mh.manin_degrees(p, a, b)
+        assert ident and all(d[n] == n * n + (p + 1 - N) * n + p for n in d) and (p + 1 - N) ** 2 <= 4 * p

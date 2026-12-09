@@ -2,8 +2,8 @@
 
 Status: **full elementary proof below** (not independently reviewed), using only finite-field basics:
 F_q^× is cyclic; F_{q^k}/F_q has norm and trace; an irreducible polynomial of degree d|k over F_q has d
-distinct roots in F_{q^k}. The general theorems (Hasse 1933 for all elliptic curves, Weil 1948 for all
-curves, Deligne 1974) are **cited** (file F1). Numerics: `python3 src/fermat_curves.py`.
+distinct roots in F_{q^k}. Hasse's bound for all elliptic curves is proved in file F3; Weil 1948 for all
+curves and Deligne 1974 are **cited** (file F1). Numerics: `python3 src/fermat_curves.py`.
 
 Setting: F=F_q, a,b≥2 with a|q−1, b|q−1, d=gcd(a,b). For k≥1 let
 N_k=#{(x,y)∈F_{q^k}²: x^a+y^b=1}. Fix a nontrivial additive character e(·)=exp(2πi·tr_{F/F_p}(·)/p).

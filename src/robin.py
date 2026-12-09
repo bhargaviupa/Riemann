@@ -48,6 +48,26 @@ def colossally_abundant(xmax):
         out.append((logn, math.exp(logs) / math.log(logn)))
     return out
 
+def ca_scaled(xs=(10 ** 4, 10 ** 5, 10 ** 6, 10 ** 7)):
+    """For the colossally abundant number N with parameter eps = F(x,1): returns rows
+    (x, y, y/sqrt(2x), scaled gap, scaled terms) where y solves F(y,2) = eps and
+    scaled gap = (log G(N) - gamma) * sqrt(x) log x, G(N) = sigma(N)/(N loglog N).
+    docs/E5: under RH this is <= 2 + 0.24 - 2 sqrt 2 + o(1) < 0; the three terms tend to 2, sqrt 2, sqrt 2."""
+    P = primes_upto(max(xs)).astype(float); LP = np.log(P); out = []
+    for x in xs:
+        q = P[P <= x][-1]; eps = math.log(1 + 1 / q) / math.log(q)
+        pe = np.exp(eps * LP)
+        a = np.floor(np.log((P * pe - 1) / (pe - 1)) / LP + 1e-12) - 1
+        m = a >= 1
+        logn = float((a[m] * LP[m]).sum()); th = float(LP[m].sum())
+        logG = float((np.log1p(-P[m] ** (-(a[m] + 1))) - np.log1p(-1 / P[m])).sum()) - math.log(math.log(logn))
+        y = float(P[a >= 2][-1]); sc = math.sqrt(q) * math.log(q)
+        t1 = (float(-np.log1p(-1 / P[m]).sum()) - EG - math.log(math.log(th))) * sc          # -log f(x) scaled -> 2
+        t2 = (math.log(math.log(logn)) - math.log(math.log(th))) * sc                        # -> sqrt 2
+        t3 = float(-np.log1p(-P[m & (a == 1)] ** -2.0).sum()) * sc                            # -> sqrt 2
+        out.append((q, y, y / math.sqrt(2 * q), (logG - EG) * sc, t1, t2, t3))
+    return out
+
 if __name__ == "__main__":
     for x in (10 ** 3, 10 ** 5, 10 ** 7): print(f"Mertens x={x}: ratio {mertens(x):.6f}")
     exc, nmax, rmax = robin(2 * 10 ** 6)
@@ -60,3 +80,7 @@ if __name__ == "__main__":
         print(f"  x in [{lo},{2*lo}): log f * sqrt(x) log x in [{sc[m].min():.3f}, {sc[m].max():.3f}]")
     ca = colossally_abundant(2 * 10 ** 6)
     print(f"colossally abundant numbers, log n from {ca[0][0]:.0f} to {ca[-1][0]:.0f}: max ratio {max(r for _, r in ca):.6f}, last {ca[-1][1]:.6f}")
+    print("Colossally abundant N (largest prime x, last prime with exponent >= 2 is y):")
+    for q, y, ry, gap, t1, t2, t3 in ca_scaled():
+        print(f"  x={q:.0f} y={y:.0f} y/sqrt(2x)={ry:.3f}: (log G - gamma) sqrt(x) log x = {gap:.3f} "
+              f"= {t1:.3f} - {t2:.3f} - {t3:.3f} - (higher prime powers)")

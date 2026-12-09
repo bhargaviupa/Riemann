@@ -1,6 +1,7 @@
 # F1. Where the Riemann hypothesis is a theorem: curves over finite fields (F.weil)
 
-Status: the general theorems are **cited**; a family of curves is proved from scratch in F2.
+Status: the general theorems are **cited**; a family of curves is proved from scratch in F2, and
+Hasse's bound for every elliptic curve (characteristic ≥5) in F3.
 
 *Historical context.* Artin (1924) defined zeta functions of curves over F_q and conjectured RH for
 them; Hasse (1933) proved it for elliptic curves, Weil (1948) for all curves, Deligne (1974) for all

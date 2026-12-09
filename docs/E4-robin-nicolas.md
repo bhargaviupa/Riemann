@@ -3,8 +3,8 @@
 Status. **Proved here** (not independently reviewed): Mertens' theorems with the constant e^γ; Grönwall's
 theorem; Nicolas' criterion in *eventual* form — (a) RH ⇒ the inequality for all large primorials,
 (b) the converse when ½<Θ<1 (Θ=sup Re ρ). **Not proved here, cited**: the case Θ=1 of (b); Nicolas'
-statement for *all* primorials; Robin's criterion (which needs explicit prime estimates and the theory
-of colossally abundant numbers). Numerics: `python3 src/robin.py`.
+statement for *all* primorials; Robin's explicit threshold n>5040. Robin's criterion in eventual form
+(RH ⇔ the inequality for all large n) is **proved in file E5**. Numerics: `python3 src/robin.py`.
 
 Notation: ϑ(x)=Σ_{p≤x}log p, R(x)=ϑ(x)−x, N_k=p₁⋯p_k (so log N_k=ϑ(p_k)), γ Euler's constant,
 w(t)=(1+log t)/(t²log²t)=−(d/dt)(1/(t log t)), H=Σ_pΣ_{k≥2}1/(kp^k).
@@ -71,13 +71,14 @@ Check (`nicolas`): f(p_k)<1 for all 3≤p_k≤2·10⁷, and √x·log x·log f(x
 [−2.110,−2.072], [−2.055,−2.013], [−2.017,−1.981] for x in [10³,2·10³), [10⁵,2·10⁵), [10⁶,2·10⁶),
 [10⁷,2·10⁷): the predicted −2 with a small oscillation.
 
-## E4.5 Robin's criterion (1984) — stated and tested, not proved here
+## E4.5 Robin's criterion (1984) — statement and tests; eventual form proved in E5
 **Theorem (Robin, cited).** RH ⇔ σ(n)<e^γ·n·log log n for all n>5040.
 What connects it to the above: σ(n)/n<n/φ(n), the extremal n for σ(n)/n are the *colossally abundant*
 numbers (maximisers of σ(n)/n^{1+ε}), which have the shape Πp^{a_p} with slowly decreasing exponents, so
 that σ(n)/(n log log n) is governed by Π_{p≤x}(1−1/p)^{-1}/log ϑ(x), i.e. by 1/f(x); the sign of log f
-decides. Robin's proof under RH needs explicit bounds in place of the o(1) in Theorem N(a), and a
-finite computation up to the point where they apply.
+decides. File E5 makes this precise and proves both directions for all sufficiently large n. The
+threshold 5040 needs explicit bounds in place of the o(1) in Theorem N(a) and a finite computation
+up to the point where they apply; that part is cited.
 Checks (`robin`, `colossally_abundant`):
 * All exceptions n≤2·10⁶ (with n≥3): 3, 4, 5, 6, 8, 9, 10, 12, 16, 18, 20, 24, 30, 36, 48, 60, 72, 84, 120,
   180, 240, 360, 720, 840, 2520, 5040. None above 5040.

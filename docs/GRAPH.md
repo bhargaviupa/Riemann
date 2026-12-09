@@ -17,7 +17,7 @@ graph TD
   R_04["R.04<br/>Riemann-von Mangoldt N(T) formula (R6)"]:::done
   R_05["R.05<br/>Explicit formula for Psi(x) (von Mangoldt); symm"]:::done
   R_06["R.06<br/>Prime number theorem (Newman route, from zeta(1+"]:::done
-  R_07["R.07<br/>Riemann-Siegel formula (sharp cutoff, C0 correct"]:::cited
+  R_07["R.07<br/>Riemann-Siegel formula with the first correction"]:::done
   H_zfree["H.zfree<br/>de la Vallee Poussin zero-free region (Vinogrado"]:::done
   H_Z["H.Z<br/>Hardy Z-function: real on the line, |Z|=|zeta|"]:::done
   H_hardy["H.hardy<br/>Hardy 1914: infinitely many zeros on Re s=1/2"]:::done
@@ -25,7 +25,7 @@ graph TD
   H_hl["H.hl<br/>Hardy-Littlewood 1921: N0(T) >= cT (full proof)"]:::done
   H_sel["H.sel<br/>Selberg 1942: N0(T) >> T log T. The statement fo"]:::done
   H_lev["H.lev<br/>Levinson 1974 (in M. Young's form, P=x, Q=1-x): "]:::done
-  H_con["H.con<br/>Conrey 1989: at least 2/5 of zeros on the line ["]:::cited
+  H_con["H.con<br/>Conrey 1989: more than 2/5 of zeros on the line "]:::cited
   H_lind["H.lind<br/>Convexity bound zeta(1/2+it) << t^{1/4+eps}; Lin"]:::done
   H_lit["H.lit<br/>Schmidt 1903 and Littlewood 1914: Psi(x)-x = Ome"]:::done
   E_rh["E.rh<br/>Riemann Hypothesis: all nontrivial zeros on Re s"]:::open
@@ -33,14 +33,14 @@ graph TD
   E_psi["E.psi<br/>von Koch: RH <=> Psi(x)-x=O(x^{1/2} log^2 x) <=>"]:::done
   E_robin["E.robin<br/>Robin 1984: RH <=> sigma(n) < e^gamma n loglog n"]:::cited
   E_li["E.li<br/>Li criterion: RH <=> lambda_n>=0 (both direction"]:::done
-  E_dbn["E.dbn<br/>de Bruijn-Newman: heat flow and zero dynamics de"]:::cited
+  E_dbn["E.dbn<br/>de Bruijn's theorem (zero strip shrinks under th"]:::done
   S_sel["S.sel<br/>Selberg trace formula (1956) for compact hyperbo"]:::done
-  S_gutz["S.gutz<br/>Gutzwiller trace formula (1971): semiclassical s"]:::cited
-  F_weil["F.weil<br/>Function-field RH (Hasse/Weil/Deligne): statemen"]:::cited
+  S_gutz["S.gutz<br/>Gutzwiller trace formula: exact cases proved (ci"]:::done
+  F_weil["F.weil<br/>Function-field RH in general (Hasse 1933, Weil 1"]:::cited
   Q_hp["Q.hp<br/>Hilbert-Polya program: find self-adjoint H with "]:::open
   Q_pair["Q.pair<br/>Montgomery 1973 (under RH): F(alpha)=alpha+T^(-2"]:::done
   Q_bk["Q.bk<br/>Berry-Keating (1999), H=xp: phase-space count re"]:::done
-  Q_moments["Q.moments<br/>Keating-Snaith (2000): CUE moments (k=1 proved, "]:::cited
+  Q_moments["Q.moments<br/>Keating-Snaith conjecture for the moments of zet"]:::open
   Q_bbm["Q.bbm<br/>Bender-Brody-Muller (2017) PT-symmetric Hamilton"]:::open
   R_05b["R.05b<br/>Riemann's J(x), pi(x) formulas including the con"]:::done
   R_06b["R.06b<br/>PNT with error term x*exp(-c sqrt(log x)) from z"]:::done
@@ -58,6 +58,10 @@ graph TD
   H_levineq["H.levineq<br/>Levinson's inequality, direct form: simple zeros"]:::done
   E_mertens3["E.mertens3<br/>Mertens' theorems with the constant e^gamma; Gro"]:::done
   E_nicolas["E.nicolas<br/>Nicolas' criterion, eventual form: RH => N_k/phi"]:::done
+  H_lev2["H.lev2<br/>Levinson method with general weights P, Q (theta"]:::done
+  E_rt["E.rt<br/>Newman: Lambda > -infinity; Rodgers-Tao 2018: La"]:::cited
+  F_diag["F.diag<br/>RH for the curves x^a+y^b=1 over finite fields ("]:::done
+  Q_cue["Q.cue<br/>CUE moments: E|det(1-U)|^{2k} = prod Gamma(j)Gam"]:::done
   L0_base --> L0_abel
   L0_abel --> L0_gamma
   L0_base --> L0_gamma
@@ -93,8 +97,8 @@ graph TD
   L0_euler --> R_06
   L0_abel --> R_06
   R_01 --> R_07
-  L0_abel --> R_07
-  R_07a --> R_07
+  L0_gamma --> R_07
+  H_Z --> R_07
   R_03 --> H_zfree
   R_04 --> H_zfree
   R_02 --> H_zfree
@@ -116,7 +120,7 @@ graph TD
   H_tw --> H_lev
   H_afe --> H_lev
   H_mob --> H_lev
-  H_lev --> H_con
+  H_lev2 --> H_con
   L0_phragmen --> H_lind
   L0_gamma --> H_lind
   R_01 --> H_lind
@@ -143,11 +147,12 @@ graph TD
   R_04 --> E_li
   R_02 --> E_dbn
   L0_poisson --> E_dbn
+  L0_hadamard --> E_dbn
+  H_hardy --> E_dbn
   R_05 --> S_sel
   S_sel --> S_gutz
   L0_poisson --> S_gutz
-  R_01 --> F_weil
-  R_05 --> F_weil
+  F_diag --> F_weil
   R_04 --> Q_hp
   F_weil --> Q_hp
   S_gutz --> Q_hp
@@ -158,7 +163,7 @@ graph TD
   R_04 --> Q_bk
   L0_poisson --> Q_bk
   R_01 --> Q_bk
-  Q_pair --> Q_moments
+  Q_cue --> Q_moments
   H_afe --> Q_moments
   Q_hp --> Q_bbm
   R_05 --> R_05b
@@ -206,6 +211,13 @@ graph TD
   H_lit --> E_nicolas
   R_05t --> E_nicolas
   R_02 --> E_nicolas
+  H_lev --> H_lev2
+  H_levineq --> H_lev2
+  H_moll --> H_lev2
+  H_mob --> H_lev2
+  E_dbn --> E_rt
+  L0_base --> F_diag
+  L0_base --> Q_cue
   classDef done fill:#cfe8cf;
   classDef cited fill:#fff2b3;
   classDef todo fill:#eee;

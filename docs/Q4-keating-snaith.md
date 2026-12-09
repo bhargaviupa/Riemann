@@ -1,9 +1,9 @@
 # Q4. Keating–Snaith: moments of ζ and of characteristic polynomials of random unitary matrices
 
 Status. The moment **conjecture for ζ is open** for k≥3 (k=1, 2 are theorems). **Proved here** (not
-independently reviewed): the random-matrix moment for k=1 and all N; the leading asymptotics for
+independently reviewed): the random-matrix moment formula for all integer k and all N (given Weyl's integration formula); the leading asymptotics for
 integer k given the product formula; the arithmetic factor for k=1, 2; the match with our own proved
-mean square (k=1). **Cited**: the product formula for general k (Selberg's integral), Weyl's
+mean square (k=1). **Cited**: the product formula for non-integer k (Selberg's integral), Weyl's
 integration formula, Ingham's fourth moment, the conjectured constants 42 and 24024.
 Numerics: `python3 src/quantum_checks.py`.
 
@@ -21,6 +21,16 @@ diagonal, −1 beside it), its determinant D_N satisfies D_N=2D_{N−1}−D_{N�
 **M_N(1)=N+1**, as the product formula says (Π(j+1)/j).
 (ii) For integer k≤4 and N≤8 the Toeplitz determinant with c_j=(−1)^j·binom(2k,k+j) equals the product
 formula exactly (rational arithmetic; e.g. N=5, k=2: 196).
+(ii′) **The product formula for every integer k≥1 and every N** (given Weyl's formula). By Heine,
+M_N(k)=det[c_{i−j}]_{0≤i,j<N} with c_m=(−1)^m·binom(2k,k+m); conjugating by diag((−1)^i) removes the signs.
+Multiply row i by (k+i)!(k+N−1−i)!/(2k)!: the entry becomes P_j(i), where
+ P_j(x)=Π_{m=0}^{j−1}(x+k−m)·Π_{m=j+1}^{N−1}(k+m−x)
+is a polynomial of degree N−1 in x (it vanishes exactly where the binomial coefficient does). For
+polynomials of degree <N, det[P_j(x_i)]=det(coefficients)·Π_{i<i′}(x_{i′}−x_i), and the Vandermonde factor
+is the same for the points x_i=i and y_i=k+i. But P_j(k+l)=0 for l>j, so [P_j(y_l)] is triangular:
+ det[P_j(i)]=det[P_j(k+l)]=Π_jP_j(k+j)=Π_{j=0}^{N−1}((2k+j)!/(2k)!)·(N−1−j)!.
+Dividing by the row factors: M_N(k)=Π_{j=0}^{N−1}j!(j+2k)!/((j+k)!)². ∎
+(Non-integer k needs Selberg's integral; cited.)
 (iii) **Asymptotics for integer k** from the product formula: the product telescopes to
  M_N(k)=Π_{i=0}^{k−1}[i!/(k+i)!]·Π_{i=0}^{k−1}(N+k+i)!/(N+i)!,
 and (N+k+i)!/(N+i)!=N^k(1+O(1/N)). Hence M_N(k)=f(k)·N^{k²}(1+O_k(1/N)), f(k)=Π_{i=0}^{k−1}i!/(i+k)!.

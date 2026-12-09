@@ -171,13 +171,13 @@
   },
   {
    "id": "R.07",
-   "title": "Riemann-Siegel formula (sharp cutoff, C0 correction): stated and verified numerically; saddle-point proof not written",
+   "title": "Riemann-Siegel formula with the first correction term C0 and error O(t^{-3/4}): full saddle-point proof",
    "level": 1,
-   "status": "PARTIAL",
+   "status": "DONE",
    "deps": [
     "R.01",
-    "L0.abel",
-    "R.07a"
+    "L0.gamma",
+    "H.Z"
    ],
    "file": "docs/07-approximate-functional-equation-and-riemann-siegel.md"
   },
@@ -267,11 +267,11 @@
   },
   {
    "id": "H.con",
-   "title": "Conrey 1989: at least 2/5 of zeros on the line [outline only]",
+   "title": "Conrey 1989: more than 2/5 of zeros on the line (mollifier length T^{4/7}, Kloosterman-sum estimates). Cited, not built",
    "level": 2,
-   "status": "PARTIAL",
+   "status": "CITED",
    "deps": [
-    "H.lev"
+    "H.lev2"
    ],
    "file": "docs/H3-zeros-on-the-line-outline.md"
   },
@@ -342,9 +342,9 @@
   },
   {
    "id": "E.robin",
-   "title": "Robin 1984: RH <=> sigma(n) < e^gamma n loglog n for n > 5040. Cited, not proved here; Gronwall and Nicolas (eventual form) proved; verified for n <= 2e6 and along colossally abundant numbers",
+   "title": "Robin 1984: RH <=> sigma(n) < e^gamma n loglog n for n > 5040. Cited; verified for n <= 2e6 and along colossally abundant numbers",
    "level": 3,
-   "status": "PARTIAL",
+   "status": "CITED",
    "deps": [
     "E.psi",
     "E.nicolas"
@@ -364,12 +364,14 @@
   },
   {
    "id": "E.dbn",
-   "title": "de Bruijn-Newman: heat flow and zero dynamics derived and tested; Lambda>=0 (Rodgers-Tao) and RH <=> Lambda<=0 cited",
+   "title": "de Bruijn's theorem (zero strip shrinks under the heat flow), Lambda <= 1/2, RH <=> Lambda <= 0: proved; zero dynamics derived and tested",
    "level": 3,
-   "status": "PARTIAL",
+   "status": "DONE",
    "deps": [
     "R.02",
-    "L0.poisson"
+    "L0.poisson",
+    "L0.hadamard",
+    "H.hardy"
    ],
    "file": "docs/E3-de-bruijn-newman.md"
   },
@@ -385,9 +387,9 @@
   },
   {
    "id": "S.gutz",
-   "title": "Gutzwiller trace formula (1971): semiclassical statement with derivation in outline; exact cases proved (circle via Poisson; hyperbolic surfaces = Selberg, term by term); formal dictionary with the zeros",
+   "title": "Gutzwiller trace formula: exact cases proved (circle via Poisson; compact hyperbolic surfaces = Selberg, term by term). The general formula is a semiclassical approximation, not a theorem: derivation outlined only",
    "level": 4,
-   "status": "PARTIAL",
+   "status": "DONE",
    "deps": [
     "S.sel",
     "L0.poisson"
@@ -396,12 +398,11 @@
   },
   {
    "id": "F.weil",
-   "title": "Function-field RH (Hasse/Weil/Deligne): statement, positivity mechanism for elliptic curves (inputs cited), numerical test",
+   "title": "Function-field RH in general (Hasse 1933, Weil 1948, Deligne 1974): cited; positivity mechanism for elliptic curves explained with cited inputs; numerical test",
    "level": 4,
-   "status": "PARTIAL",
+   "status": "CITED",
    "deps": [
-    "R.01",
-    "R.05"
+    "F.diag"
    ],
    "file": "docs/F1-function-fields.md"
   },
@@ -444,11 +445,11 @@
   },
   {
    "id": "Q.moments",
-   "title": "Keating-Snaith (2000): CUE moments (k=1 proved, product formula cited and checked exactly for N<=8, k<=4), asymptotics f(k)N^{k^2}; conjecture for zeta moments (open for k>=3; k=1 proved in H5, k=2 Ingham cited)",
+   "title": "Keating-Snaith conjecture for the moments of zeta: open for k >= 3 (k=1 proved in H5; k=2 Ingham, cited)",
    "level": 4,
-   "status": "PARTIAL",
+   "status": "OPEN",
    "deps": [
-    "Q.pair",
+    "Q.cue",
     "H.afe"
    ],
    "file": "docs/Q4-keating-snaith.md"
@@ -651,6 +652,49 @@
     "R.02"
    ],
    "file": "docs/E4-robin-nicolas.md"
+  },
+  {
+   "id": "H.lev2",
+   "title": "Levinson method with general weights P, Q (theta<1/2): more than 36.5% of zeros on the line; more than 35.6% simple (reproduces Levinson 0.3474 and Conrey 0.3658)",
+   "level": 2,
+   "status": "DONE",
+   "deps": [
+    "H.lev",
+    "H.levineq",
+    "H.moll",
+    "H.mob"
+   ],
+   "file": "docs/H9-levinson-general-weights.md"
+  },
+  {
+   "id": "E.rt",
+   "title": "Newman: Lambda > -infinity; Rodgers-Tao 2018: Lambda >= 0; Polymath 15 / Platt-Trudgian: Lambda <= 0.2. Cited",
+   "level": 3,
+   "status": "CITED",
+   "deps": [
+    "E.dbn"
+   ],
+   "file": "docs/E3-de-bruijn-newman.md"
+  },
+  {
+   "id": "F.diag",
+   "title": "RH for the curves x^a+y^b=1 over finite fields (includes the elliptic curve y^2=x^3+1): full elementary proof via Gauss and Jacobi sums and Hasse-Davenport",
+   "level": 4,
+   "status": "DONE",
+   "deps": [
+    "L0.base"
+   ],
+   "file": "docs/F2-diagonal-curves.md"
+  },
+  {
+   "id": "Q.cue",
+   "title": "CUE moments: E|det(1-U)|^{2k} = prod Gamma(j)Gamma(j+2k)/Gamma(j+k)^2 for all integer k and N (proved given Weyl's integration formula); asymptotics f(k) N^{k^2}",
+   "level": 4,
+   "status": "DONE",
+   "deps": [
+    "L0.base"
+   ],
+   "file": "docs/Q4-keating-snaith.md"
   }
  ]
 }

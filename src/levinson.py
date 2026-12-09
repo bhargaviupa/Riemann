@@ -114,3 +114,48 @@ if __name__ == "__main__":
             print(f"M={M} a*l={a*l:+.2f} b*l={b*l:+.2f}:  l*S={l*S_sum(M, a, b):.4f}   predicted {l*S_pred(M, a, b):.4f}")
     for T, M in ((500, 3),):
         print(f"T={T} M={M} R=1.3: direct {mollified_direct(T, M, 1.3):.4f}   main term {mollified_main(T, M, 1.3):.4f}")
+
+
+# ---------------------------------------------------------------- general P, Q (docs/H9)
+# P(x) = x + sum_j pc[j] (x^{j+2} - x),  P(0)=0, P(1)=1
+# Q(x) = 1 + sum_j qc[j] ((1/2-x)^{2j+1} - 2^{-(2j+1)}),  Q(0)=1, Q(x)+Q(1-x) constant
+PARAMS = {
+    "levinson_linear": dict(R=1.2462, pc=[], qc=[1.0322]),
+    "simple_zeros": dict(R=1.242, pc=[0.0055, 0.1243, 0.0183], qc=[1.0428]),
+    "conrey_1983": dict(R=1.475, pc=[-0.0001, 0.1282, -0.0010, 0.0063], qc=[1.3284, -1.7412, 2.0791]),
+}
+
+def _PQ(pc, qc):
+    P = lambda x: x + sum(c * (x ** (j + 2) - x) for j, c in enumerate(pc))
+    dP = lambda x: 1 + sum(c * ((j + 2) * x ** (j + 1) - 1) for j, c in enumerate(pc))
+    Q = lambda x: 1 + sum(g * ((0.5 - x) ** (2 * j + 1) - 0.5 ** (2 * j + 1)) for j, g in enumerate(qc))
+    dQ = lambda x: sum(-g * (2 * j + 1) * (0.5 - x) ** (2 * j) for j, g in enumerate(qc))
+    return P, dP, Q, dQ
+
+def c_general(R, th, pc, qc):
+    P, dP, Q, dQ = _PQ(pc, qc)
+    f = lambda u, v: mp.exp(2 * R * v) * (R * th * P(u) * Q(v) + dP(u) * Q(v) + th * P(u) * dQ(v)) ** 2
+    return float(1 + mp.quad(f, [0, 1], [0, 1]) / th)
+
+def kappa_general(name, th=0.5):
+    p = PARAMS[name]
+    return 1 - math.log(c_general(p["R"], th, p["pc"], p["qc"])) / p["R"]
+
+def S_sum_P(M, a, b, pc):
+    P = _PQ(pc, [])[0]
+    mu = mobius(M); l = math.log(M)
+    hs = [(h, mu[h] * P(math.log(M / h) / l)) for h in range(1, M + 1) if mu[h]]
+    return sum(ch * ck * math.gcd(h, k) ** (1 + a + b) * h ** (-1 - b) * k ** (-1 - a) for h, ch in hs for k, ck in hs)
+
+def S_pred_P(M, a, b, pc):
+    P, dP, _, _ = _PQ(pc, [])
+    l = math.log(M)
+    return float(mp.quad(lambda u: (dP(u) + a * l * P(u)) * (dP(u) + b * l * P(u)), [0, 1])) / l
+
+def line_identity_general(t, g1=2.0, g3=0.7, L=None):
+    """W = (eta + g1 eta'/L + g3 eta'''/L^3)/|h| at s=1/2+it, eta = pi^{-s/2} Gamma(s/2) zeta(s): Re W = Z(t)."""
+    L = L or math.log(t)
+    eta = lambda s: mp.pi ** (-s / 2) * mp.gamma(s / 2) * mp.zeta(s)
+    s = mp.mpf(1) / 2 + 1j * t
+    W = (eta(s) + g1 * mp.diff(eta, s, 1) / L + g3 * mp.diff(eta, s, 3) / L ** 3) / abs(mp.pi ** (-s / 2) * mp.gamma(s / 2))
+    return float(W.real), float(mp.siegelz(t)), float(W.imag)

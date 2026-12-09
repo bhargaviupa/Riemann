@@ -1,6 +1,6 @@
 # F1. Where the Riemann hypothesis is a theorem: curves over finite fields (F.weil)
 
-Status: **PARTIAL** — statement, mechanism and numerical test; the algebraic-geometry inputs are cited.
+Status: the general theorems are **cited**; a family of curves is proved from scratch in F2.
 
 *Historical context.* Artin (1924) defined zeta functions of curves over F_q and conjectured RH for
 them; Hasse (1933) proved it for elliptic curves, Weil (1948) for all curves, Deligne (1974) for all
@@ -38,3 +38,7 @@ Z(E/F_p,T) has Re s=0.5000. The normalised traces a_p/(2√p) follow the Sato–
 | positivity of intersection form (Hodge index) | Weil's positivity criterion (equivalent to RH, unproved) |
 | explicit formula = Lefschetz trace formula | explicit formula (file 05), proved, but no cohomology |
 Li's criterion (file E1) and Weil positivity are the number-field shadows of the positive form.
+
+
+**Update (F2).** For the curves x^a+y^b=1 (including y²=x³+1) the Riemann hypothesis is proved from scratch in
+`F2-diagonal-curves.md`. The general theorems above remain cited.

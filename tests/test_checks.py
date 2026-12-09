@@ -136,3 +136,17 @@ def test_quantum_side_checks():
     assert qc.toeplitz_moment(6, 1) == 7
     r, geo, spec = qc.bolza_smoothed_density([0.0])[0]
     assert abs(geo - spec) < 1e-3
+
+
+def test_partials_built():
+    import levinson as lv, debruijn_newman as dbn, fermat_curves as fc
+    assert 0.3657 < lv.kappa_general("conrey_1983") < 0.3659
+    assert 0.3474 < lv.kappa_general("levinson_linear") < 0.3475
+    assert lv.kappa_general("simple_zeros", 0.4999) > 0.356
+    rw, z, _ = lv.line_identity_general(100.3)
+    assert abs(rw - z) < 1e-8
+    assert dbn.strip_shrink_check(trials=50) < 1e-6
+    for p, a, b in ((7, 2, 3), (13, 4, 4), (31, 5, 3)):
+        assert abs(fc.count_Fp(p, a, b) - fc.predicted(p, a, b, 1)[0]) < 1e-6
+        assert abs(fc.count_Fp2(p, a, b) - fc.predicted(p, a, b, 2)[0]) < 1e-6
+        assert fc.predicted(p, a, b, 1)[1] < 1e-9

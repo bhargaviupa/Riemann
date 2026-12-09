@@ -53,3 +53,5 @@ to height 3·10¹²).
 
 **Update (H8).** Levinson's theorem (κ>0.34, simple zeros) is now proved in full in `H8-levinson.md`; Selberg's
 statement N₀(T)≥cT log T follows from it. The outlines above of Selberg's own method and of Conrey's 2/5 remain outlines.
+
+**Update (H9).** General weights P, Q are treated in `H9-levinson-general-weights.md` (0.3658 with θ<½). Conrey's 2/5 is cited.

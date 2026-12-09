@@ -117,19 +117,35 @@ CHAPTERS = [
   gap="The argument needs H to be a large constant, while zeros are 2π/log T apart, so it gives cT instead of cT log T. Closing that factor of log T is exactly what Selberg's mollifier does."),
 
  dict(id="proportion", years="1932 – 2020", title="A positive proportion of zeros on the line",
-  nodes=["R.07a", "R.07", "H.tw", "H.mob", "H.moll", "H.levineq", "H.lev", "H.sel", "H.con", "H.num_line"],
-  files=["docs/H8-levinson.md", "docs/H7-twisted-moment-and-mollifier.md", "docs/07-approximate-functional-equation-and-riemann-siegel.md", "docs/H3-zeros-on-the-line-outline.md"],
+  nodes=["R.07a", "R.07", "H.tw", "H.mob", "H.moll", "H.levineq", "H.lev", "H.lev2", "H.sel", "H.con", "H.num_line"],
+  files=["docs/H8-levinson.md", "docs/H9-levinson-general-weights.md", "docs/H7-twisted-moment-and-mollifier.md", "docs/07-approximate-functional-equation-and-riemann-siegel.md", "docs/H3-zeros-on-the-line-outline.md"],
   lead="From a positive density to a positive proportion. Levinson's theorem, more than a third of the zeros on the line and simple, is now written out in full here (not independently reviewed). Conrey's 2/5 and the later records are still outlines.",
   steps=[
+   "Tool, proved here: the Riemann–Siegel formula. Z(t) = 2 Σ_{n≤N} cos(θ(t) − t log n)/√n + (−1)^(N−1) (t/2π)^(−¼) C₀(p) + O(t^(−¾)), with N the integer part of √(t/2π) and p its fractional part. Proof by moving Riemann's contour integral through the saddle near i√(2πt); the resulting integral has a closed form.",
    "The function. Let f = χ′/χ, about −log(t/2π), and G = ζ − ζ′/f. On the critical line e^(iθ(t)) G(½+it) = Z(t)/2 − i Z′(t)/(2θ′(t)). So Z vanishes exactly when this number is zero or has argument π/2 mod π.",
    "Counting by argument. As t runs from T to 2T the argument of e^(iθ)G grows by θ(2T) − θ(T), about π times the number of all zeros, minus 2π for each zero of G to the right of the line. Each time the argument passes π/2 mod π, Z has a simple zero. Result: simple zeros on the line ≥ all zeros − 2·(zeros of G with σ ≥ ½) − O(log T). This direct form avoids the theorem on zeros of ζ′ that the literature quotes at this point.",
    "Zeros of G are bounded by a mean value: Littlewood's lemma (proved here) on a rectangle whose left side is at ½ − R/log T, then Jensen's inequality, give N_G ≤ (T log T/4πR)·log(mean of |Gψ|²) for any mollifier ψ.",
    "The mean value. With ψ(s) = Σ_{h≤T^θ} μ(h)(log(T^θ/h)/log T^θ) h^(−s−R/L) and θ < ½, the twisted second moment with a smooth weight and small complex shifts (same method as the mean-square chapter; two extra residues cancel exactly) reduces the mean to an arithmetic sum.",
    "The arithmetic sum is evaluated from Möbius sums: M(x) ≪ x/log^a x follows from the prime number theorem with error by an elementary induction, and no bound for 1/ζ inside the critical strip is needed. The mean of |Gψ|² tends to c(R,θ) = 1 + (1/θ)∫∫ e^(2Rv) [(1−v)(1+Rθu) − θu]² du dv.",
    "Conclusion: proportion ≥ 1 − (1/R) log c(R,θ). At R = 1.3 and θ near ½, c = 2.3501 and the bound is 0.3427. Selberg's 1942 statement, a positive proportion, follows; his own method (a mollifier for ζ^(−½) and short intervals) is only outlined.",
-   "Conrey 1989: longer mollifiers (length T^θ with θ up to 4/7, using Kloosterman-sum estimates) give more than 2/5. Later refinements reach 41% and then just over 5/12. Outline only."],
+   "General weights (proved here): the mollifier coefficients may be P(log(M/h)/log M) for any polynomial P, and ζ + ζ′/L may be replaced by Q(−L⁻¹ d/ds)ζ for any real polynomial Q with Q(0) = 1 and Q(x) + Q(1−x) constant. Optimising gives 0.3474 for linear Q with P = x (Levinson's refined value), 0.3562 with simple zeros, and 0.3658 (Conrey's 1983 value). All with mollifier length below T^(1/2).",
+   "Conrey 1989: longer mollifiers (length T^θ with θ up to 4/7, using Kloosterman-sum estimates) give more than 2/5. Later refinements reach 41% and then just over 5/12. Cited, not built."],
   checked="Line identity to 8 digits at t = 1000.7. The constant 2.35007 computed two independent ways. Mollified mean of |Vψ|² at T = 500 with a mollifier of length 3: 3.732 measured against 3.756 from the main term. Arithmetic sum against its limit at M = 3000: 0.924 against 1, converging like 1/log M as the proof predicts. Mollified mean square of ζ at T = 200000, length 7: 5.340 against 5.340.",
-  gap="The proof is long and has not been read by anyone else. Error terms are not explicit, so there is no numerical threshold for 'large T'. Only the simplest choice P = x, Q = 1 − x is treated. A 2025 preprint (Conrey, Farmer, Kwan, Lin, Turnage-Butterbaugh) shows the method gives a positive proportion for every mollifier length; that is not built here."),
+  gap="The proofs are long and have not been read by anyone else. Error terms are not explicit, so there is no numerical threshold for 'large T'. The figure 0.3562 for simple zeros was computed here and has not been matched to a published value. Conrey's 2/5 needs estimates for sums of Kloosterman sums and is out of reach of these methods. A 2025 preprint (Conrey, Farmer, Kwan, Lin, Turnage-Butterbaugh) shows the method gives a positive proportion for every mollifier length; that is not built here."),
+
+ dict(id="functionfields", years="1924 – 1974", title="Where the Riemann hypothesis is a theorem: curves over finite fields",
+  nodes=["F.diag", "F.weil"],
+  files=["docs/F2-diagonal-curves.md", "docs/F1-function-fields.md"],
+  lead="For a curve over a finite field the zeta function is a rational function and its Riemann hypothesis is a theorem (Hasse, Weil, Deligne). The general proofs are cited. For one family the proof is elementary and is given here in full.",
+  steps=[
+   "The family: x^a + y^b = 1 over F_q with a and b dividing q − 1. It includes the elliptic curve y² = x³ + 1.",
+   "Count solutions with multiplicative characters: the number of points is a sum of Jacobi sums J(χ,ψ).",
+   "Each Jacobi sum is a quotient of Gauss sums, and a Gauss sum has absolute value √q by a two-line computation. So |J| = √q.",
+   "Hasse–Davenport: over the extension of degree k the Gauss sum is −(−g)^k. Proof by unique factorisation of polynomials over F_q.",
+   "Result: N_k = q^k − Σ (±1)^k − Σ (−J_i)^k, so the zeta function is a rational function whose nontrivial zeros have |q^(−s)| = q^(−½), that is Re s = ½.",
+   "General curves (cited): the eigenvalues of Frobenius are not explicit, and the proof is the positivity of a quadratic form. For ζ no analogue of either argument is known."],
+  checked="Brute-force point counts over F_p and F_(p²) for eight curves (genus up to 7) agree exactly with the formula, and every |J| equals √p to 13 digits. Separately, for y² = x³ + x + 1 at 427 primes, |a_p| ≤ 2√p and the traces follow the Sato–Tate law.",
+  gap="Only diagonal curves are proved. Hasse's theorem for all elliptic curves, Weil's for all curves and Deligne's theorem are cited."),
 
  dict(id="selberg", years="1956", title="The Selberg trace formula: a zeta function whose Riemann hypothesis is a theorem",
   nodes=["S.sel", "S.gutz"],
@@ -144,6 +160,18 @@ CHAPTERS = [
    "Dictionary: primes ↔ primitive closed geodesics, log p ↔ length, explicit formula ↔ trace formula, Γ-factor ↔ area term, zeros ↔ eigenvalues. For ζ the right-hand column has no known operator. That is the Hilbert–Pólya question."],
   checked="On the Bolza surface (genus 2) the closed geodesics were enumerated directly from the group. For each length the count of geodesics comes out an integer to 6 decimals (24, 24, 48, 96, 48, 48 for the first six primitive lengths). The heat trace computed from geodesics alone gives 1.084002 at t = 1, against 1.084000 from the constant function plus the first two published eigenvalue groups (3.8389 with multiplicity 3, 5.3536 with multiplicity 4).",
   gap="Three standard results are used without proof (spectral theorem for compact self-adjoint operators, Green's identity on a compact surface, proper discontinuity). Surfaces with cusps, such as the modular surface, where the continuous spectrum and ζ itself enter the formula, are not treated. Weyl's law and the prime geodesic theorem are not proved. The published eigenvalues used in the check are quoted from memory."),
+ dict(id="dbn", years="1950 – 2020", title="De Bruijn and Newman: RH is, if true, barely true",
+  nodes=["E.dbn", "E.rt"],
+  files=["docs/E3-de-bruijn-newman.md"],
+  lead="Deform Ξ by a backward heat flow, multiplying its Fourier kernel by e^(τu²). The zeros move; there is a threshold Λ such that all zeros are real exactly from Λ on. RH says Λ ≤ 0.",
+  steps=[
+   "Zero dynamics (derived here): each zero moves with velocity 2 Σ 1/(x_j − x_k). Zeros repel as τ increases.",
+   "De Bruijn's lemma (proved here): if all zeros of F lie in |Im z| ≤ Δ, then all zeros of F(z+iλ) + F(z−iλ) lie in |Im z| ≤ √(Δ² − λ²). Proof: compare the Hadamard products at z + iλ and z − iλ factor by factor.",
+   "The heat step is a limit of such steps: multiplying the kernel by cosh(λu)^n with nλ²/2 = s tends to multiplying by e^(su²). So the strip containing the zeros shrinks: Δ² decreases by 2s.",
+   "Consequences (proved here): the zeros of Ξ lie in |Im| ≤ ½, so they are all real from τ = 1/8 on, which is Λ ≤ ½ in the usual normalisation; once real, they stay real; and RH ⇔ Λ ≤ 0.",
+   "Cited: Newman 1976, Λ > −∞, with the conjecture Λ ≥ 0. Rodgers and Tao 2018: Λ ≥ 0. Polymath 15 and Platt–Trudgian: Λ ≤ 0.2. So RH ⇔ Λ = 0."],
+  checked="Velocities of the first three zeros by finite differences: −1.15926, −1.50999, −1.17167; from the repulsion law with our zeros: −1.15928, −1.51001, −1.17169. De Bruijn's lemma on 200 random polynomials: no violation beyond rounding.",
+  gap="Λ ≥ 0 (Rodgers–Tao) is a long proof and is cited. Its meaning for strategy: an argument for RH that would also work for a slightly deformed Ξ must fail."),
 ]
 
 QUANTUM = dict(
@@ -212,10 +240,12 @@ HONEST = [
 ]
 
 STILL_OPEN_INTERNAL = [
- ("R.07", "Prove the Riemann–Siegel formula with its first correction term (saddle-point analysis)."),
- ("H.con", "Conrey's 2/5 (mollifier length up to T^(4/7)); Selberg's own 1942 method. Levinson's theorem is done and needs an independent reading."),
- ("E.robin", "Robin's criterion with explicit constants; the remaining case of Nicolas' converse."),
- ("Q.moments", "Selberg's integral (the general Keating–Snaith product formula); Ingham's fourth moment."),
- ("S.gutz", "Gutzwiller's formula in general is a semiclassical approximation and is only outlined. The Selberg trace formula is done for compact surfaces; cusps (the modular surface) are not treated."),
+ ("everything marked proved", "Independent reading. In particular Levinson (H8, H9), the Selberg trace formula (S1) and the Riemann–Siegel proof (file 07) are long and were checked only by their author and by numerics."),
+ ("H.con", "Conrey's 2/5: needs mollifier length T^(4/7) and Kloosterman-sum estimates. Cited."),
+ ("E.robin, E.nicolas", "Robin's criterion with explicit constants; the remaining case of Nicolas' converse (zeros approaching Re s = 1)."),
+ ("F.weil", "Hasse–Weil for general curves. Only diagonal curves are proved."),
+ ("E.rt", "Rodgers–Tao (Λ ≥ 0). Cited."),
+ ("Q.cue, Q.moments", "Selberg's integral for non-integer k; Ingham's fourth moment."),
+ ("S.sel", "Trace formula with cusps (the modular surface); Weyl's law; prime geodesic theorem."),
  ("H.zfree", "Vinogradov–Korobov zero-free region."),
 ]

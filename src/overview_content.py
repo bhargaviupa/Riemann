@@ -87,18 +87,30 @@ CHAPTERS = [
   checked="The identity holds to working precision; the boundary quantity is 3·10^−9 at α = 0.775 (π/4 = 0.7854). The first 1000 zeros are found as 1000 sign changes of Z, all simple.",
   gap="Littlewood's 1914 theorem that π(x) − Li(x) changes sign infinitely often is not yet built here."),
 
- dict(id="proportion", years="1921 – 2020", title="How many zeros are on the line",
-  nodes=["R.07a", "R.07", "H.afe", "H.hl", "H.sel", "H.lev", "H.con", "H.num_line"],
+ dict(id="meansquare", years="1918 – 1921", title="Hardy and Littlewood: the mean square and a positive density of zeros",
+  nodes=["H.afe", "H.hl"], files=["docs/H5-mean-square-and-hardy-littlewood.md"],
+  lead="How large is ζ on the critical line on average, and how often does Z change sign? Both are now proved here in full. The route uses an exact smoothed functional equation instead of Hardy and Littlewood's approximate one; the final sign-change argument is theirs.",
+  steps=[
+   "Exact equation for a product. With Λ(s) = π^(−s/2) Γ(s/2) ζ(s), integrate Λ(s₁+w) Λ(s₂+w) e^(w²)/w over a vertical line and move the line across w = 0. The functional equation turns the far side into the same integral at (1−s₁, 1−s₂). Result: ζ(s₁)ζ(s₂) is a rapidly converging double sum over m, n plus a second one multiplied by χ(s₁)χ(s₂).",
+   "Take s₁ = ½ + i(t+a), s₂ = ½ − i(t+b) and integrate over T ≤ t ≤ 2T. The terms m = n give a contour integral containing ζ(1 + i(a−b) + 2w), whose residues are the main term. Two extra residues, one from each sum, cancel exactly.",
+   "The terms m ≠ n oscillate like (m/n)^(it). One integration by parts and a count of pairs bound them by √T log T.",
+   "Theorem MS: ∫ ζ(½+i(t+a)) ζ(½−i(t+b)) dt = ∫ [ζ(1+iα) + χχ·ζ(1−iα)] dt + O(T^(3/4)), α = a − b, uniformly in bounded shifts and with a slowly varying weight. At a = b this is ∫₀^T |ζ(½+it)|² dt = T log(T/2π) + (2γ−1)T + O(T^(3/4)).",
+   "Short averages, H a large constant. With I(t) = ∫₀^H Z(t+a) da: the mean of |I|² is at most 8H (the main term is a sine-integral kernel). With D(t) = ∫₀^H ζ(½+i(t+a)) da − H: the mean of |D|² is at most a constant independent of H.",
+   "If Z keeps one sign on (t, t+H) then |I(t)| = ∫|Z| ≥ H − |D(t)|. By Cauchy–Schwarz the set of such t in [T, 2T] has measure at most CT/H. Take H large: at least half of all t see a sign change within H, so N₀(T) ≥ cT."],
+  checked="Shifted moments at T = 100 agree with the main term to about √T. At T = 20000 the mean of |I|² is 11.7 for H = 2 and 36.7 for H = 6 (limit 2πH); the mean of |D|² is 4.4 and 4.8 (bound 8.44).",
+  gap="The argument needs H to be a large constant, while zeros are 2π/log T apart, so it gives cT instead of cT log T. Closing that factor of log T is exactly what Selberg's mollifier does."),
+
+ dict(id="proportion", years="1932 – 2020", title="A positive proportion of zeros on the line",
+  nodes=["R.07a", "R.07", "H.sel", "H.lev", "H.con", "H.num_line"],
   files=["docs/07-approximate-functional-equation-and-riemann-siegel.md", "docs/H3-zeros-on-the-line-outline.md"],
-  lead="From infinitely many to a positive proportion to more than 5/12. These proofs are long; here they are outlines with the mechanism identified, not complete proofs.",
+  lead="From a positive density to a positive proportion to more than 5/12. These proofs are long; here they are still outlines with the mechanism identified, not complete proofs.",
   steps=[
    "Tool: the approximate functional equation, ζ(½+it) ≈ Σ_{n≤N} n^(−½−it) + χ(½+it) Σ_{n≤N} n^(−½+it) with N = √(t/2π). A smoothed exact version is proved here (Theorem 12). The sharp Riemann–Siegel form with its first correction is verified numerically, not proved.",
-   "Hardy–Littlewood 1921: compare ∫ |Z| with |∫ Z| on short intervals [t, t+H]. Where they differ, Z changes sign. Mean-value estimates give N₀(T) ≥ cT.",
-   "Selberg 1942: multiply Z by a mollifier, a short Dirichlet polynomial approximating ζ^(−½), which flattens the large values. The same comparison then gives N₀(T) ≥ c T log T, a positive proportion.",
+   "Selberg 1942: multiply Z by a mollifier, a short Dirichlet polynomial approximating ζ^(−½), which flattens the large values. The Hardy–Littlewood comparison then works on intervals of length about 1/log T and gives N₀(T) ≥ c T log T, a positive proportion.",
    "Levinson 1974: relate zeros on the line to zeros of ζ′ to the left of it, and count those with a mollified mean square on a line just left of ½. Result: more than 1/3.",
    "Conrey 1989: longer mollifiers (length T^θ with θ up to 4/7, using Kloosterman-sum estimates) give more than 2/5. Later refinements reach 41% and then just over 5/12."],
-  checked="Smoothed AFE identity verified by contour integration to 10^−23. Riemann–Siegel with the C₀ term: error 1.3·10^−4 at t = 1000.",
-  gap="Full proofs of the Hardy–Littlewood, Selberg, Levinson and Conrey theorems are the largest unbuilt block. The mollifier method has a known ceiling well below 100% without new input."),
+  checked="Smoothed AFE identity verified by contour integration to 10^−23. Riemann–Siegel with the C₀ term: error 1.3·10^−4 at t = 1000. The first 1000 zeros are on the line and simple.",
+  gap="Full proofs of the Selberg, Levinson and Conrey theorems are the largest unbuilt block. The next step is the mollified version of Theorem MS. The mollifier method has a known ceiling well below 100% without new input."),
 
  dict(id="functionfields", years="1924 – 1974", title="Where the Riemann hypothesis is a theorem",
   nodes=["F.weil"], files=["docs/F1-function-fields.md"],
@@ -189,7 +201,7 @@ HONEST = [
 
 STILL_OPEN_INTERNAL = [
  ("R.07", "Prove the Riemann–Siegel formula with its first correction term (saddle-point analysis)."),
- ("H.hl, H.sel, H.lev, H.con", "Turn the outlines for zeros on the line into full proofs, starting with the mean square of ζ on the line."),
+ ("H.sel, H.lev, H.con", "Selberg, Levinson and Conrey: full proofs. Next step is the mollified mean square, built on Theorem MS."),
  ("H.lit", "Littlewood's sign-change theorem for π(x) − Li(x)."),
  ("E.robin", "Robin's criterion."),
  ("Q.pair", "Montgomery's pair-correlation theorem under RH."),

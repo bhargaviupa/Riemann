@@ -21,8 +21,8 @@ graph TD
   H_zfree["H.zfree<br/>de la Vallee Poussin zero-free region (Vinogrado"]:::done
   H_Z["H.Z<br/>Hardy Z-function: real on the line, |Z|=|zeta|"]:::done
   H_hardy["H.hardy<br/>Hardy 1914: infinitely many zeros on Re s=1/2"]:::done
-  H_afe["H.afe<br/>Approximate functional equation; mean value of |"]:::cited
-  H_hl["H.hl<br/>Hardy-Littlewood 1921: N0(T) >> T (positive-dens"]:::cited
+  H_afe["H.afe<br/>Mean square of zeta on the line with shifts and "]:::done
+  H_hl["H.hl<br/>Hardy-Littlewood 1921: N0(T) >= cT (full proof)"]:::done
   H_sel["H.sel<br/>Selberg 1942: N0(T) >> T log T (positive proport"]:::cited
   H_lev["H.lev<br/>Levinson 1974: at least 1/3 of zeros on the line"]:::cited
   H_con["H.con<br/>Conrey 1989: at least 2/5 of zeros on the line ["]:::cited
@@ -98,11 +98,12 @@ graph TD
   H_Z --> H_hardy
   R_01 --> H_hardy
   L0_poisson --> H_hardy
+  L0_gamma --> H_afe
+  R_01 --> H_afe
+  H_lind --> H_afe
   H_Z --> H_afe
-  R_07a --> H_afe
-  L0_mellin --> H_afe
-  H_hardy --> H_hl
   H_afe --> H_hl
+  H_Z --> H_hl
   H_hl --> H_sel
   R_04 --> H_sel
   H_sel --> H_lev

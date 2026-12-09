@@ -68,3 +68,8 @@ def test_function_field_hasse():
 def test_J_constant():
     a, lhs, rhs = rc.check_J_constant(3, 300)
     assert a < 1e-15 and abs(lhs - rhs) < 2e-3
+
+def test_hardy_littlewood_bounds():
+    import mean_square as ms
+    A, B, nos = ms.hl_fast(2000, 2, step=0.05)
+    assert A < 16 and B < 8.44 and nos < 0.05

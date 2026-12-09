@@ -1,3 +1,6 @@
+> Update: the mean square of ζ and the Hardy–Littlewood theorem N₀(T)≫T are now proved in full in
+> `H5-mean-square-and-hardy-littlewood.md`. The outlines below remain outlines for Selberg, Levinson, Conrey.
+
 # H3. How many zeros are on the line? (outline — statements and mechanisms, not proofs)
 
 Status: **PARTIAL (outline)**. Proved in this repo: Hardy's theorem (file H2). Verified numerically

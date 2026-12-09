@@ -219,26 +219,27 @@
   },
   {
    "id": "H.afe",
-   "title": "Approximate functional equation; mean value of |zeta|^2 (Hardy-Littlewood 1918/21) [outline only]",
+   "title": "Mean square of zeta on the line with shifts and weight (Theorem MS); exact smoothed equation for zeta(s1)zeta(s2); Hardy-Littlewood 1918 asymptotic",
    "level": 2,
-   "status": "PARTIAL",
+   "status": "DONE",
    "deps": [
-    "H.Z",
-    "R.07a",
-    "L0.mellin"
+    "L0.gamma",
+    "R.01",
+    "H.lind",
+    "H.Z"
    ],
-   "file": "docs/H3-zeros-on-the-line-outline.md"
+   "file": "docs/H5-mean-square-and-hardy-littlewood.md"
   },
   {
    "id": "H.hl",
-   "title": "Hardy-Littlewood 1921: N0(T) >> T (positive-density-type lower bound) [outline only]",
+   "title": "Hardy-Littlewood 1921: N0(T) >= cT (full proof)",
    "level": 2,
-   "status": "PARTIAL",
+   "status": "DONE",
    "deps": [
-    "H.hardy",
-    "H.afe"
+    "H.afe",
+    "H.Z"
    ],
-   "file": "docs/H3-zeros-on-the-line-outline.md"
+   "file": "docs/H5-mean-square-and-hardy-littlewood.md"
   },
   {
    "id": "H.sel",

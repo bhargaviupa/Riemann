@@ -17,7 +17,7 @@
 | 1914 | Hardy | ★ Infinitely many zeros on Re s=1/2 | H.Z (DONE), H.hardy (DONE) | H |
 | 1914 | Littlewood | ★ pi(x)-Li(x) changes sign infinitely often | H.lit (TODO) | H |
 | 1914 | Polya (attribution to Hilbert uncertain) | ★ Hilbert-Polya idea: zeros as eigenvalues of a self-adjoint operator (origin story to be verified) | Q.hp (OPEN) | M |
-| 1921 | Hardy; Littlewood | ★ Approximate functional equation / mean values; N0(T)>>T (check exact statement) | H.afe (PARTIAL), H.hl (PARTIAL) | M |
+| 1921 | Hardy; Littlewood | ★ Approximate functional equation / mean values; N0(T)>>T (check exact statement) | H.afe (DONE), H.hl (DONE) | M |
 | 1924 | Artin | Zeta functions of curves over finite fields and their RH | F.weil (PARTIAL) | M |
 | 1932 | Siegel | Publishes the Riemann-Siegel formula from Riemann's unpublished notes | R.07 (PARTIAL) | H |
 | 1933 | Hasse | RH for elliptic curves over finite fields (first function-field case) | F.weil (PARTIAL) | H |

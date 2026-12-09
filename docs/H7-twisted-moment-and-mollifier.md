@@ -87,21 +87,36 @@ the same type as in step 1.
 
 Selberg's 1942 proof is long because it runs the sign-change argument on intervals of length 1/log T
 with |M|² built from ζ^{-½}, which needs a fourth-power mollifier computation. Two later developments
-make a positive proportion much cheaper. (Sources: search-result summaries only; arXiv was not
-reachable from this session, so statements marked ⚠ are from memory and must be checked.)
+make a positive proportion much cheaper. (Both papers below were read in source form; see SOURCES.md.)
 
-1. **Levinson's method** (1974; simplified by Conrey–Ghosh 1985 and by M. Young, "A short proof of
-Levinson's theorem", arXiv:1002.4403). No sign changes. One counts zeros of ζ on the line through zeros
-of a combination G=ζ+ζ′/L to the right of a line σ₀=½−R/L (L=log T), and bounds those by Littlewood's
-lemma and Jensen: ⚠ κ≥1−(1/R)·log((1/T)∫_1^T|G·ψ(σ₀+it)|²dt)+o(1), ψ a mollifier. Only a **second**
-moment of ζ times a Dirichlet polynomial, with shifts of size 1/L, is needed — exactly the shape of
-Theorem MS and Theorem H7.
-2. **Smooth weights.** Young's simplification is to integrate against a smooth weight w(t) instead of
-over a sharp interval. Then the off-diagonal terms are not merely bounded, they are negligible, for
-every mollifier of length T^θ with θ<½. We prove this below with our own tools (Theorem H7′).
-3. ⚠ A 2025 preprint (arXiv:2508.11108, seen only as a search snippet) states that Levinson's method
-in Conrey's form gives a positive proportion **for every mollifier length θ>0**. If so, even very
-short mollifiers suffice and the arithmetic is the only real work.
+1. **Levinson's method** (1974; Conrey–Ghosh 1985; M. Young, "A short proof of Levinson's theorem",
+arXiv:1002.4403). No sign changes. By Speiser and Levinson–Montgomery, zeros of ζ off the line
+correspond to zeros of ζ′ left of the line, equivalently zeros of ζ+ζ′/L to the right of it; these
+are bounded by Littlewood's lemma and Jensen. With L=log T, σ₀=½−R/L, V(s)=Q(−(1/L)d/ds)ζ(s) (Q real,
+Q(0)=1) and ψ(s)=Σ_{h≤M}μ(h)h^{-(s+½−σ₀)}P(log(M/h)/log M) (M=T^θ, P(0)=0, P(1)=1), the conclusion is
+ **κ≥1−(1/R)·log((1/T)∫_1^T|Vψ(σ₀+it)|²dt)+o(1)**  (Young, eq. (1.1); proof in Levinson/Conrey, not in Young).
+Young's Theorem 1: for θ<½ the mean value tends to
+ c(P,Q,R,θ)=1+(1/θ)∫_0^1∫_0^1e^{2Rv}(d/dx[e^{Rθx}P(x+u)Q(v+θx)]_{x=0})²du dv.
+With P(x)=x, Q(x)=1−x, R=1.3, θ=½: c=2.35, κ≥0.34 (we recomputed: c=2.3501, κ≥0.3427).
+Only a **second** moment of ζ times a Dirichlet polynomial, with shifts α,β≪1/L, is needed.
+Consistency check with our Claim H7.C: Q≡1, R=0, P(x)=x gives c=1+1/θ, exactly the claim.
+2. **Smooth weights.** Young integrates against a smooth w(t) (w^{(j)}≪(T/L)^{-j}); then for hk≤T^{2θ},
+θ<½, the off-diagonal terms are O(T^{-A}) by repeated integration by parts, using
+|log(hm/kn)|≥1/(2√(hkmn)). This is his Lemma 4; Theorem H7′ below is the same statement proved with
+our tools (we found it independently, for α=β=0). His approximate functional equation is our H5.2 with
+an extra factor p(s)=((α+β)²−4s²)/(α+β)² in the kernel, which removes the pole of ζ(1+α+β+2s) — the
+pole whose residues we showed cancel exactly in H5.3.
+3. **Arithmetic.** Young evaluates the main term by Mellin integrals: Σ_{hm=kn}μ(h)μ(k)h^{-½−v}k^{-½−u}
+m^{-½−α−s}n^{-½−β−s}=ζ(1+u+v)ζ(1+α+β+2s)A/(ζ(1+α+u+s)ζ(1+β+v+s)), A an Euler product with
+A_{0,0}(0,0,0)=1; the contours are moved using the classical zero-free region and the bound for 1/ζ
+there. That bound (Titchmarsh 3.11.8) is the one analytic input we have not built yet.
+4. **Short mollifiers.** Conrey, Farmer, Kwan, Lin, Turnage-Butterbaugh, "Short mollifiers of the
+Riemann zeta-function" (arXiv:2508.11108, 2025): with P(x)=x and a suitable C¹ function Q=Q_θ, Levinson's
+method gives κ>2θ/3 for all small θ>0 (Theorem 1), contrary to the old belief (Farmer 1994) that
+Levinson's method needs a long mollifier. With the classical Q(x)=1−x it does fail for short
+mollifiers: at θ=1/6 we compute the best bound over 0.5≤R≤3.9 to be negative (−0.046, at R≈2.7).
+So for our purposes: θ<½ from Theorem H7′ and Q(x)=1−x already give 34%; and even the sharp-interval
+range θ<1/6 of Theorem H7 would give a positive proportion with their Q.
 
 ## H7′.1 Higher derivatives of g and V
 Fix A≥3 and 0<δ≤¼. For −½+δ≤c≤A, t≥T₀, j≥0 (a=b=0):
@@ -130,8 +145,9 @@ O(T^{-B}). Sum over h,k≤y with (hk)^{-½}: T^{½+ε}·y≤T^{1−2ε}. ∎
 So the reduction of the mollified mean square to the arithmetic sum S(y,𝓛) holds for **θ<½** (in
 smoothed form), not only θ<1/6. Numerical evidence is the same table as above.
 
-## What is now needed for a positive proportion by this route
-(a) Levinson's inequality (argument principle + Littlewood's lemma, file L0-7) — to be written and
-checked against Young's paper. (b) Theorem H7′ with complex shifts of size 1/L off the line (the
-proof of H5.3 allows it; needs g-bounds for complex shifts). (c) The arithmetic main term (Claim H7.C
-and its shifted analogue), which needs the prime number theorem for μ with error term.
+## What is now needed for Levinson's theorem (κ≥0.34, which supersedes Selberg's theorem) by this route
+(a) Levinson's inequality above: argument principle + Littlewood's lemma (file L0-7) + Speiser /
+Levinson–Montgomery. Not in Young's paper; to be written from Levinson/Conrey.
+(b) H5.2–H5.3 and Theorem H7′ with complex shifts α,β≪1/L (same proofs; g-bounds for complex shifts).
+(c) The bound 1/ζ(s)≪log^C t in the zero-free region (extends H1), then Young's Mellin evaluation.
+Each is short; (a) is the conceptual step.

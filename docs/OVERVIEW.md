@@ -188,7 +188,7 @@ Claims: `R.07a` (DONE), `R.07` (PARTIAL), `H.tw` (DONE), `H.moll` (PARTIAL), `H.
 
 **Checked numerically:** Smoothed AFE identity verified by contour integration to 10^−23. Riemann–Siegel with the C₀ term: error 1.3·10^−4 at t = 1000. The first 1000 zeros are on the line and simple. Mollified mean square at T = 200000 with a mollifier of length 7: 5.340 measured, 5.340 from the arithmetic sum, 11.9 without mollifier.
 
-**Gap:** Full proofs of the Selberg, Levinson and Conrey theorems are the largest unbuilt block. The next step is the mollified version of Theorem MS. The mollifier method has a known ceiling well below 100% without new input.
+**Gap:** Not yet proved here. The plan is now Levinson's method in M. Young's short form (2010) instead of Selberg's original: it needs only a second moment with a smooth weight, which we have for mollifier length below T^(1/2), and gives 34%, more than Selberg. Three pieces remain: Levinson's inequality, the same moment with small complex shifts, and a bound for 1/ζ near the line Re s = 1. A 2025 preprint (Conrey, Farmer, Kwan, Lin, Turnage-Butterbaugh) shows the method works for every mollifier length.
 
 Full text: [H7-twisted-moment-and-mollifier.md](H7-twisted-moment-and-mollifier.md), [07-approximate-functional-equation-and-riemann-siegel.md](07-approximate-functional-equation-and-riemann-siegel.md), [H3-zeros-on-the-line-outline.md](H3-zeros-on-the-line-outline.md)
 

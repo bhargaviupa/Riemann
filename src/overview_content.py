@@ -125,7 +125,7 @@ CHAPTERS = [
    "Levinson 1974: relate zeros on the line to zeros of ζ′ to the left of it, and count those with a mollified mean square on a line just left of ½. Result: more than 1/3.",
    "Conrey 1989: longer mollifiers (length T^θ with θ up to 4/7, using Kloosterman-sum estimates) give more than 2/5. Later refinements reach 41% and then just over 5/12."],
   checked="Smoothed AFE identity verified by contour integration to 10^−23. Riemann–Siegel with the C₀ term: error 1.3·10^−4 at t = 1000. The first 1000 zeros are on the line and simple. Mollified mean square at T = 200000 with a mollifier of length 7: 5.340 measured, 5.340 from the arithmetic sum, 11.9 without mollifier.",
-  gap="Full proofs of the Selberg, Levinson and Conrey theorems are the largest unbuilt block. The next step is the mollified version of Theorem MS. The mollifier method has a known ceiling well below 100% without new input."),
+  gap="Not yet proved here. The plan is now Levinson's method in M. Young's short form (2010) instead of Selberg's original: it needs only a second moment with a smooth weight, which we have for mollifier length below T^(1/2), and gives 34%, more than Selberg. Three pieces remain: Levinson's inequality, the same moment with small complex shifts, and a bound for 1/ζ near the line Re s = 1. A 2025 preprint (Conrey, Farmer, Kwan, Lin, Turnage-Butterbaugh) shows the method works for every mollifier length."),
 
  dict(id="functionfields", years="1924 – 1974", title="Where the Riemann hypothesis is a theorem",
   nodes=["F.weil"], files=["docs/F1-function-fields.md"],

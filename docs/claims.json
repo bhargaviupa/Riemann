@@ -575,7 +575,7 @@
   },
   {
    "id": "H.tw",
-   "title": "Twisted second moment of zeta and mean square of zeta times a Dirichlet polynomial of length T^theta, theta<1/6 (Lemma TM, Theorem H7)",
+   "title": "Twisted second moment of zeta; mean square of zeta times a Dirichlet polynomial: sharp interval for length T^theta, theta<1/6, smooth weight for theta<1/2 (Lemma TM, Theorems H7, H7')",
    "level": 2,
    "status": "DONE",
    "deps": [

@@ -52,7 +52,7 @@ graph TD
   E_lh["E.lh<br/>RH => log zeta = o(log t) right of the line => L"]:::done
   R_07a["R.07a<br/>Exact smoothed approximate functional equation ("]:::done
   H_num_line["H.num_line<br/>Numerical: first 1000 zeros on the line and simp"]:::done
-  H_tw["H.tw<br/>Twisted second moment of zeta and mean square of"]:::done
+  H_tw["H.tw<br/>Twisted second moment of zeta; mean square of ze"]:::done
   H_moll["H.moll<br/>Mollified mean square tends to 1+1/theta: reduce"]:::cited
   L0_base --> L0_abel
   L0_abel --> L0_gamma

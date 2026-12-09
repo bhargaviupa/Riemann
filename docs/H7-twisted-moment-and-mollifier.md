@@ -80,3 +80,58 @@ proof above goes through with the 𝓜 of H5.3, giving twisted main terms ζ(1+i
 3. Run the H5.4 argument with Z replaced by Z·|M|² (Selberg uses coefficients of ζ^{-½}, so that
 |M|²≈1/|ζ|) and H≍1/log T; the fourth power of the mollifier makes the arithmetic sums longer but of
 the same type as in step 1.
+
+---
+
+# H7b. A shorter route (added after looking at recent literature)
+
+Selberg's 1942 proof is long because it runs the sign-change argument on intervals of length 1/log T
+with |M|² built from ζ^{-½}, which needs a fourth-power mollifier computation. Two later developments
+make a positive proportion much cheaper. (Sources: search-result summaries only; arXiv was not
+reachable from this session, so statements marked ⚠ are from memory and must be checked.)
+
+1. **Levinson's method** (1974; simplified by Conrey–Ghosh 1985 and by M. Young, "A short proof of
+Levinson's theorem", arXiv:1002.4403). No sign changes. One counts zeros of ζ on the line through zeros
+of a combination G=ζ+ζ′/L to the right of a line σ₀=½−R/L (L=log T), and bounds those by Littlewood's
+lemma and Jensen: ⚠ κ≥1−(1/R)·log((1/T)∫_1^T|G·ψ(σ₀+it)|²dt)+o(1), ψ a mollifier. Only a **second**
+moment of ζ times a Dirichlet polynomial, with shifts of size 1/L, is needed — exactly the shape of
+Theorem MS and Theorem H7.
+2. **Smooth weights.** Young's simplification is to integrate against a smooth weight w(t) instead of
+over a sharp interval. Then the off-diagonal terms are not merely bounded, they are negligible, for
+every mollifier of length T^θ with θ<½. We prove this below with our own tools (Theorem H7′).
+3. ⚠ A 2025 preprint (arXiv:2508.11108, seen only as a search snippet) states that Levinson's method
+in Conrey's form gives a positive proportion **for every mollifier length θ>0**. If so, even very
+short mollifiers suffice and the arithmetic is the only real work.
+
+## H7′.1 Higher derivatives of g and V
+Fix A≥3 and 0<δ≤¼. For −½+δ≤c≤A, t≥T₀, j≥0 (a=b=0):
+ |∂_t^jg(w,t)|≤C_jt^{c−j}(1+|v|)^{C_j},  hence |∂_t^jV(x;t)|≤C_jt^{-j}min(1,(t/x)^A).
+*Proof.* H5.1(a) holds for δ/2≤x≤A (same proof). g=exp(E), E=logΓ(z+w/2)+logΓ(z̄+w/2)−logΓ(z)−logΓ(z̄),
+z=¼+it/2, and ∂_tE=(i/2)[dig(z+w/2)−dig(z)−dig(z̄+w/2)+dig(z̄)]. For j≥1, dig^{(j)}(u)=(−1)^{j+1}j!Σ_n(n+u)^{-j-1}
+≪_j|u|^{-j} for Re u≥δ/2 (as in H5.1(b)). So ∂_t^{j+1}E≪_j(1+|v|)^{j+2}t^{-j-1} (for |v|≤t/2 integrate
+dig^{(j+1)} along the segment of length |w|/2; for |v|>t/2 use the crude bound and t<2|v|). By the
+chain rule ∂_t^jg is g times a polynomial in ∂_tE,…,∂_t^jE of total weight j. For V move the line to
+Re w=A, or to Re w=−¼ (residue 1, whose t-derivatives vanish). ∎
+
+## Theorem H7′ (smooth weight: mollifier length up to T^{½−ε})
+Fix 0<ε<1/8. Let w be smooth, supported in [T,2T], with |w^{(j)}|≤C_jΔ^{-j}, Δ=T^{1−ε}. Then for
+1≤h,k with hk≤T^{1−5ε}:
+ ∫w(t)(h/k)^{-it}|ζ(½+it)|²dt=(h′k′)^{-½}∫w(t)[log(t/(2πh′k′))+2γ_E]dt+O(T^{½+ε}(h′k′)^{-ε})+O_B(T^{-B}),
+and for A(s)=Σ_{h≤y}a_hh^{-s}, |a_h|≤1, y≤T^{½−3ε}:
+ ∫w(t)|ζA(½+it)|²dt=Σ_{h,k≤y}a_ha_k(g/(hk))∫w(t)[log(t/2π)+2γ_E−log(hk/g²)]dt+O(T^{1−2ε}).
+*Proof.* Diagonal: as in Lemma TM but move the line to Re w=−½+ε (still Re(s+w)/2>0, no new poles);
+the remainder is O(t^{-½+ε}(h′k′)^{-ε}). Off-diagonal: F(t)=w(t)V(mn;t) has |F^{(j)}|≤C_jΔ^{-j}min(1,(2T/mn)^A)
+by H7′.1, so j integrations by parts give
+ |∫(M/N)^{-it}F(t)dt|≤C_jT·min(1,(2T/mn)^A)·(Δ|log(M/N)|)^{-j}, M=mh≠N=nk.
+If M/N∉[½,2] the factor is ≤(Δlog 2)^{-j}. Otherwise |log(M/N)|≥1/(2max(M,N))≥1/(4√(MN)), and
+MN=mn·hk; for mn≤T^{1+ε}: Δ|log(M/N)|≥T^{1−ε}/(4T^{(1+ε)/2}(hk)^{½})≥¼T^{ε}; for mn>T^{1+ε} the factor
+(2T/mn)^A with A large takes over. Taking j, A large in terms of B and ε, the total off-diagonal is
+O(T^{-B}). Sum over h,k≤y with (hk)^{-½}: T^{½+ε}·y≤T^{1−2ε}. ∎
+So the reduction of the mollified mean square to the arithmetic sum S(y,𝓛) holds for **θ<½** (in
+smoothed form), not only θ<1/6. Numerical evidence is the same table as above.
+
+## What is now needed for a positive proportion by this route
+(a) Levinson's inequality (argument principle + Littlewood's lemma, file L0-7) — to be written and
+checked against Young's paper. (b) Theorem H7′ with complex shifts of size 1/L off the line (the
+proof of H5.3 allows it; needs g-bounds for complex shifts). (c) The arithmetic main term (Claim H7.C
+and its shifted analogue), which needs the prime number theorem for μ with error term.

@@ -31,16 +31,16 @@ graph TD
   E_rh["E.rh<br/>Riemann Hypothesis: all nontrivial zeros on Re s"]:::open
   E_mert["E.mert<br/>RH <=> M(x)=O(x^{1/2+eps}) (both directions prov"]:::done
   E_psi["E.psi<br/>von Koch: RH <=> Psi(x)-x=O(x^{1/2} log^2 x) <=>"]:::done
-  E_robin["E.robin<br/>Robin: RH <=> sigma(n)<e^gamma n loglog n (n>504"]:::todo
+  E_robin["E.robin<br/>Robin 1984: RH <=> sigma(n) < e^gamma n loglog n"]:::cited
   E_li["E.li<br/>Li criterion: RH <=> lambda_n>=0 (both direction"]:::done
   E_dbn["E.dbn<br/>de Bruijn-Newman: heat flow and zero dynamics de"]:::cited
   S_sel["S.sel<br/>Selberg trace formula (1956) for compact hyperbo"]:::done
-  S_gutz["S.gutz<br/>Gutzwiller trace formula (1971): quantum density"]:::todo
+  S_gutz["S.gutz<br/>Gutzwiller trace formula (1971): semiclassical s"]:::cited
   F_weil["F.weil<br/>Function-field RH (Hasse/Weil/Deligne): statemen"]:::cited
   Q_hp["Q.hp<br/>Hilbert-Polya program: find self-adjoint H with "]:::open
   Q_pair["Q.pair<br/>Montgomery 1973 (under RH): F(alpha)=alpha+T^(-2"]:::done
-  Q_bk["Q.bk<br/>Berry-Keating (1999): H=xp semiclassics reproduc"]:::todo
-  Q_moments["Q.moments<br/>Keating-Snaith (2000): moments of zeta vs charac"]:::todo
+  Q_bk["Q.bk<br/>Berry-Keating (1999), H=xp: phase-space count re"]:::done
+  Q_moments["Q.moments<br/>Keating-Snaith (2000): CUE moments (k=1 proved, "]:::cited
   Q_bbm["Q.bbm<br/>Bender-Brody-Muller (2017) PT-symmetric Hamilton"]:::open
   R_05b["R.05b<br/>Riemann's J(x), pi(x) formulas including the con"]:::done
   R_06b["R.06b<br/>PNT with error term x*exp(-c sqrt(log x)) from z"]:::done
@@ -56,6 +56,8 @@ graph TD
   H_moll["H.moll<br/>Mollified mean square tends to 1+1/theta for mol"]:::done
   H_mob["H.mob<br/>Moebius sums from the PNT with error: M(x) << x/"]:::done
   H_levineq["H.levineq<br/>Levinson's inequality, direct form: simple zeros"]:::done
+  E_mertens3["E.mertens3<br/>Mertens' theorems with the constant e^gamma; Gro"]:::done
+  E_nicolas["E.nicolas<br/>Nicolas' criterion, eventual form: RH => N_k/phi"]:::done
   L0_base --> L0_abel
   L0_abel --> L0_gamma
   L0_base --> L0_gamma
@@ -136,12 +138,14 @@ graph TD
   R_04 --> E_psi
   E_psi_conv --> E_psi
   E_psi --> E_robin
+  E_nicolas --> E_robin
   R_02 --> E_li
   R_04 --> E_li
   R_02 --> E_dbn
   L0_poisson --> E_dbn
   R_05 --> S_sel
   S_sel --> S_gutz
+  L0_poisson --> S_gutz
   R_01 --> F_weil
   R_05 --> F_weil
   R_04 --> Q_hp
@@ -152,8 +156,8 @@ graph TD
   R_06b --> Q_pair
   L0_gamma --> Q_pair
   R_04 --> Q_bk
-  Q_hp --> Q_bk
-  S_gutz --> Q_bk
+  L0_poisson --> Q_bk
+  R_01 --> Q_bk
   Q_pair --> Q_moments
   H_afe --> Q_moments
   Q_hp --> Q_bbm
@@ -193,6 +197,15 @@ graph TD
   L0_gamma --> H_levineq
   H_lind --> H_levineq
   R_01 --> H_levineq
+  R_06b --> E_mertens3
+  L0_gamma --> E_mertens3
+  L0_euler --> E_mertens3
+  L0_abel --> E_mertens3
+  E_mertens3 --> E_nicolas
+  E_psi --> E_nicolas
+  H_lit --> E_nicolas
+  R_05t --> E_nicolas
+  R_02 --> E_nicolas
   classDef done fill:#cfe8cf;
   classDef cited fill:#fff2b3;
   classDef todo fill:#eee;

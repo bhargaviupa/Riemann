@@ -342,13 +342,14 @@
   },
   {
    "id": "E.robin",
-   "title": "Robin: RH <=> sigma(n)<e^gamma n loglog n (n>5040)",
+   "title": "Robin 1984: RH <=> sigma(n) < e^gamma n loglog n for n > 5040. Cited, not proved here; Gronwall and Nicolas (eventual form) proved; verified for n <= 2e6 and along colossally abundant numbers",
    "level": 3,
-   "status": "TODO",
+   "status": "PARTIAL",
    "deps": [
-    "E.psi"
+    "E.psi",
+    "E.nicolas"
    ],
-   "file": null
+   "file": "docs/E4-robin-nicolas.md"
   },
   {
    "id": "E.li",
@@ -384,13 +385,14 @@
   },
   {
    "id": "S.gutz",
-   "title": "Gutzwiller trace formula (1971): quantum density of states = sum over classical periodic orbits",
+   "title": "Gutzwiller trace formula (1971): semiclassical statement with derivation in outline; exact cases proved (circle via Poisson; hyperbolic surfaces = Selberg, term by term); formal dictionary with the zeros",
    "level": 4,
-   "status": "TODO",
+   "status": "PARTIAL",
    "deps": [
-    "S.sel"
+    "S.sel",
+    "L0.poisson"
    ],
-   "file": null
+   "file": "docs/S2-gutzwiller.md"
   },
   {
    "id": "F.weil",
@@ -430,26 +432,26 @@
   },
   {
    "id": "Q.bk",
-   "title": "Berry-Keating (1999): H=xp semiclassics reproduces N(T) smooth part and log-terms; Connes' trace formula approach",
+   "title": "Berry-Keating (1999), H=xp: phase-space count reproduces N(T) up to the constant 1/8; dilation generator has spectrum R; zeta as multiplier with zeros as missing lines (proved). Interpretation as a spectrum and Connes' trace formula: cited",
    "level": 4,
-   "status": "TODO",
+   "status": "DONE",
    "deps": [
     "R.04",
-    "Q.hp",
-    "S.gutz"
+    "L0.poisson",
+    "R.01"
    ],
-   "file": null
+   "file": "docs/Q3-berry-keating.md"
   },
   {
    "id": "Q.moments",
-   "title": "Keating-Snaith (2000): moments of zeta vs characteristic polynomials of CUE; Conrey-Farmer-Keating-Rubinstein-Snaith recipe",
+   "title": "Keating-Snaith (2000): CUE moments (k=1 proved, product formula cited and checked exactly for N<=8, k<=4), asymptotics f(k)N^{k^2}; conjecture for zeta moments (open for k>=3; k=1 proved in H5, k=2 Ingham cited)",
    "level": 4,
-   "status": "TODO",
+   "status": "PARTIAL",
    "deps": [
     "Q.pair",
     "H.afe"
    ],
-   "file": null
+   "file": "docs/Q4-keating-snaith.md"
   },
   {
    "id": "Q.bbm",
@@ -622,6 +624,33 @@
     "R.01"
    ],
    "file": "docs/H8-levinson.md"
+  },
+  {
+   "id": "E.mertens3",
+   "title": "Mertens' theorems with the constant e^gamma; Gronwall: limsup sigma(n)/(n loglog n) = e^gamma",
+   "level": 3,
+   "status": "DONE",
+   "deps": [
+    "R.06b",
+    "L0.gamma",
+    "L0.euler",
+    "L0.abel"
+   ],
+   "file": "docs/E4-robin-nicolas.md"
+  },
+  {
+   "id": "E.nicolas",
+   "title": "Nicolas' criterion, eventual form: RH => N_k/phi(N_k) > e^gamma loglog N_k for all large k, with log f(x) = -(2+O(0.24))/(sqrt x log x); converse proved when 1/2 < sup Re rho < 1 (the case sup = 1 and the all-k form are cited)",
+   "level": 3,
+   "status": "DONE",
+   "deps": [
+    "E.mertens3",
+    "E.psi",
+    "H.lit",
+    "R.05t",
+    "R.02"
+   ],
+   "file": "docs/E4-robin-nicolas.md"
   }
  ]
 }

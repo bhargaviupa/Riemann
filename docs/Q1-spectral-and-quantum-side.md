@@ -130,3 +130,7 @@ regularized by the smooth cutoff; with a sharp cutoff the convergence is only co
    boundary conditions, BBM), compare its spectrum against our 1000 zeros using exactly the
    statistics above (spacing, Σ², and S(T) via orbit sum). This gives a quantitative scoreboard
    for proposed Hilbert–Pólya operators.
+
+
+**Update.** The quantum-side items are now in their own files: Selberg trace formula (S1, proved for compact
+surfaces), Gutzwiller (S2, exact cases proved, general formula outlined), Berry–Keating (Q3), Keating–Snaith (Q4).

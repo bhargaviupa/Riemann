@@ -27,7 +27,7 @@
 | 1950 | de Bruijn | Heat-flow deformation H_t of Xi: zeros real for t>=1/2, and real zeros stay real forward in time | E.dbn (PARTIAL) | H |
 | 1956 | Selberg | ★ Trace formula; zeta function of a hyperbolic surface with RH-type statement (eigenvalue interpretation) | S.sel (DONE) | H |
 | 1958 | Vinogradov; Korobov | Improved zero-free region (exponent-pair / exponential sums) | H.zfree (DONE) | H |
-| 1971 | Gutzwiller | Trace formula connecting quantum spectra and periodic orbits | S.gutz (TODO) | H |
+| 1971 | Gutzwiller | Trace formula connecting quantum spectra and periodic orbits | S.gutz (PARTIAL) | H |
 | 1973 | Montgomery | ★ Pair correlation of zeros; link to random matrix statistics | no node yet | H |
 | 1973.5 | Dyson (via Montgomery) | Recognises pair correlation of zeros = GUE; Odlyzko's numerics (1980s) confirm | Q.pair (DONE) | M |
 | 1974 | Levinson | ★ At least 1/3 of the zeros are on the line | H.lev (DONE) | H |
@@ -35,15 +35,15 @@
 | 1976 | Newman | Defines the constant Lambda; conjectures Lambda>=0 | E.dbn (PARTIAL) | H |
 | 1980 | Newman | Short analytic proof of the PNT (Zagier's exposition 1997) | R.06 (DONE) | H |
 | 1980 | Odlyzko | Large-scale numerical computation of zeros; GUE agreement (first papers 1980s) | Q.pair (DONE), Q.num_gue (DONE) | M |
-| 1984 | Robin | RH <=> sigma(n)<e^gamma n loglog n for n>5040 | E.robin (TODO) | H |
+| 1984 | Robin | RH <=> sigma(n)<e^gamma n loglog n for n>5040 | E.robin (PARTIAL) | H |
 | 1985 | Odlyzko; te Riele | Disprove the Mertens conjecture |M(x)|<sqrt(x) | E.mert (DONE) | H |
 | 1985 | Berry | Semiclassical theory of spectral rigidity: number-variance saturation from short orbits | Q.num_gue (DONE) | M |
 | 1989 | Conrey | At least 2/5 of the zeros are on the line | H.con (PARTIAL) | H |
 | 1997 | Li | RH <=> lambda_n>=0 for all n | E.li (DONE) | H |
-| 1999 | Berry; Keating | ★ H=xp semiclassical model: smooth zero counting reproduced; quantum chaos without time-reversal symmetry | Q.bk (TODO) | H |
-| 1999 | Connes | Trace formula in noncommutative geometry; spectral realization of zeros as absorption spectrum | Q.bk (TODO) | M |
+| 1999 | Berry; Keating | ★ H=xp semiclassical model: smooth zero counting reproduced; quantum chaos without time-reversal symmetry | Q.bk (DONE) | H |
+| 1999 | Connes | Trace formula in noncommutative geometry; spectral realization of zeros as absorption spectrum | Q.bk (DONE) | M |
 | 1999 | Bombieri; Lagarias | Clarify Li's criterion (positivity, asymptotics of lambda_n under/without RH) | E.li (DONE) | M |
-| 2000 | Keating; Snaith | ★ Moments of |zeta| and CUE characteristic polynomials | Q.moments (TODO) | H |
+| 2000 | Keating; Snaith | ★ Moments of |zeta| and CUE characteristic polynomials | Q.moments (PARTIAL) | H |
 | 2011 | Bui; Conrey; Young | More than 41% of zeros on the line (Acta Arith. 150; the paper proves >=41.05%). Feng's later figure is quoted as 41.28% in some sources and 41.73% in others: unresolved here | H.con (PARTIAL) | M |
 | 2017 | Bender; Brody; Muller | PT-symmetric operator whose formal eigenvalues are the zeros (Phys. Rev. Lett. 118, 130201). The authors state they cannot prove the eigenvalues real; Bellissard's comment disputes the analysis | Q.bbm (OPEN) | H |
 | 2018 | Rodgers; Tao | ★ de Bruijn-Newman constant Lambda>=0 (Newman's conjecture); arXiv 2018, Forum Math. Pi 8 (2020) | E.dbn (PARTIAL) | H |

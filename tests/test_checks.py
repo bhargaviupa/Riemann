@@ -118,3 +118,21 @@ def test_selberg_trace_formula():
     assert abs(spec[0][0] - 2 * math.acosh(1 + math.sqrt(2))) < 1e-9 and round(spec[0][1]) == 24
     ident, geo = st.heat_trace_geometric(1.0, ell, chord)
     assert abs(ident + geo - 1 - 0.084000) < 2e-5
+
+
+def test_robin_nicolas():
+    import robin, math
+    assert abs(robin.mertens(10 ** 5) - 1) < 1e-3
+    exc, nmax, rmax = robin.robin(20000)
+    assert max(exc) == 5040 and len(exc) == 26 and rmax < math.exp(robin.EG)
+    pk, logf, sc = robin.nicolas(10 ** 6)
+    assert (logf < 0).all() and -2.2 < sc[-1] < -1.9
+
+
+def test_quantum_side_checks():
+    import quantum_checks as qc
+    assert abs(qc.bk_constant() + 0.125) < 0.005
+    assert all(qc.toeplitz_moment(N, k) == qc.ks_formula(N, k) for N in range(1, 7) for k in range(1, 4))
+    assert qc.toeplitz_moment(6, 1) == 7
+    r, geo, spec = qc.bolza_smoothed_density([0.0])[0]
+    assert abs(geo - spec) < 1e-3

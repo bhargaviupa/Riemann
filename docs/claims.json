@@ -376,7 +376,7 @@
   },
   {
    "id": "E.weilpos",
-   "title": "Weil explicit formula for band-limited test functions; RH => Weil form >= 0 (proved). Experiment: the form on [-L/2,L/2] from primes <= 13 has smallest eigenvalue 6e-50 > 0 in dimension 61 and its eigenvector reproduces the first zeros to 1e-46 (observed, not proved)",
+   "title": "Weil explicit formula for band-limited test functions; RH => Weil form >= 0 (proved). Reproduction of Connes-Consani-Moscovici (arXiv:2511.22755): truncated form from primes <= 13, smallest eigenvalue 6e-50 > 0 in dimension 61, zeros of the minimal vector's transform real (their theorem, proof reproduced) and within 1e-46 of the first zeta zeros (observed; convergence unproved)",
    "level": 3,
    "status": "DONE",
    "deps": [

@@ -1,4 +1,5 @@
-"""Exploratory: the Weil quadratic form restricted to test functions supported on a short log-interval
+"""Reproduction of Connes-Consani-Moscovici, "Zeta Spectral Triples", arXiv:2511.22755, at smaller size:
+the Weil quadratic form restricted to test functions supported on a short log-interval
 (docs/O1-weil-form-experiment.md).  f in L^2[-L/2, L/2], basis phi_j(u) = L^(-1/2) exp(2 pi i j u / L), |j| <= n.
   QW(f) = sum over zeros rho = 1/2 + i gamma of  fhat(gamma) * conj(fhat(conj gamma)),   fhat(r) = int f(u) e^{iru} du,
 computed WITHOUT zeros from the explicit formula (poles, primes p^k <= e^L, archimedean term).
@@ -90,8 +91,9 @@ def experiment(X=14, n=20, dps=50, rmax=None, show=10):
 def zero_operator(L, n, c):
     """fhat_c(r) = (2/sqrt L) sin(rL/2) * sum_j w_j / (r - d_j),  d_j = -2 pi j / L,  w_j = (-1)^j c_j.
     The roots of sum_j w_j/(r - d_j) are the eigenvalues, on the hyperplane w-perp, of  M = (I - e w^T / (w^T e)) D,
-    D = diag(d_j), e = (1,..,1)  (Lemma S in docs/O1).  M is self-adjoint for the form x^T diag(w) y, which is
-    indefinite when the w_j have mixed signs.  Returns (number of negative w_j, eigenvalues of M without the trivial 0)."""
+    D = diag(d_j), e = (1,..,1).  M is the transpose of the perturbed scaling operator D' of
+    Connes-Consani-Moscovici, which is self-adjoint for the inner product T = Q - eps_min (see ccm_selfadjoint_check),
+    so the eigenvalues are real.  Returns (number of negative w_j, eigenvalues of M without the trivial 0)."""
     L = mp.mpf(L); m = 2 * n + 1
     w = [(-1) ** j * c[j + n] for j in range(-n, n + 1)]; d = [-2 * mp.pi * j / L for j in range(-n, n + 1)]
     sw = mp.fsum(w); M = mp.matrix(m)
@@ -101,6 +103,28 @@ def zero_operator(L, n, c):
     E.remove(min(E, key=abs))                       # the eigenvalue 0 of M belonging to the left vector w
     if w[n] < 0: w = [-x for x in w]
     return sum(1 for x in w if x < 0), E
+
+def ccm_selfadjoint_check(L, n, Q):
+    """Connes-Consani-Moscovici, arXiv:2511.22755, section 5.2 (after Connes-van Suijlekom), checked on our matrix.
+    In their gauge tau = S Q S, S = diag((-1)^j) (interval [0, L] instead of [-L/2, L/2]):
+      (a) tau_ij = (b_i - b_j)/(i - j), so  D tau - tau D = |beta><eta| - |eta><beta|,  D = diag(j), eta = (1,..,1);
+      (b) with T = tau - eps_min >= 0, T xi = 0, <eta|xi> = 1:  T D xi = -beta, and D' = D - |D xi><eta| satisfies
+          T D' = (T D')^T, i.e. D' is self-adjoint for the positive semi-definite inner product <f, g>_T = f^T T g.
+    Hence the spectrum of D' on E_N / C xi is real - unconditionally, given a simple even minimal eigenvector.
+    Returns (rank-2 defect of the commutator, defect of T D xi = -beta, asymmetry of T D', min eigenvalue of T)."""
+    fro = lambda A: mp.sqrt(mp.fsum(x * x for x in A))
+    m = 2 * n + 1; S = mp.diag([(-1) ** j for j in range(-n, n + 1)]); tau = S * Q * S
+    lam, c, spec = minimal_vector(tau)
+    eta = mp.matrix([1] * m); xi = mp.matrix(c); xi = xi / (eta.T * xi)[0]
+    D = mp.diag(list(range(-n, n + 1))); T = tau - lam * mp.eye(m)
+    beta = -(T * D * xi)
+    C = D * tau - tau * D
+    d1 = fro(C - (beta * eta.T - eta * beta.T)) / fro(C)
+    b_direct = mp.matrix([C[i, n] for i in range(m)]); b_direct = b_direct - b_direct[n] * eta   # C[i,j] = b_i - b_j
+    d2 = fro(b_direct - beta) / fro(beta)
+    Dp = D - (D * xi) * eta.T; M = T * Dp
+    d3 = fro(M - M.T) / fro(M)
+    return d1, d2, d3, min(mp.eigsy(T, eigvals_only=True))
 
 def offline_perturbation(L, n, g0, delta):
     """Matrix change when the on-line pair +-g0 (each counted twice, as a 'double zero') is replaced by the

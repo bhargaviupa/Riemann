@@ -172,7 +172,9 @@ def test_open_items_exploration():
     zs = wf.fhat_zeros(L, n, c, 20)
     assert abs(min(zs, key=lambda z: abs(z - mp.zetazero(1).imag)) - mp.zetazero(1).imag) < mp.mpf(10) ** -10
     neg, E = wf.zero_operator(L, n, c)
-    assert neg > 0 and all(abs(z.imag) < mp.mpf(10) ** -20 for z in E)     # indefinite metric, yet real spectrum
+    d1, d2, d3, tmin = wf.ccm_selfadjoint_check(L, n, Q)
+    assert d1 < mp.mpf(10) ** -25 and d3 < mp.mpf(10) ** -25 and tmin > -mp.mpf(10) ** -30   # CCM, key lemma of section 5.2
+    assert all(abs(z.imag) < mp.mpf(10) ** -20 for z in E)                  # real spectrum, as the theorem requires
     P = wf.offline_perturbation(L, n, mp.zetazero(1).imag, mp.mpf("1e-4"))
     assert wf.minimal_vector(Q + P)[0] < 0                                   # an off-line first zero breaks positivity
     b = oi.bbm_checks()

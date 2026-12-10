@@ -12,9 +12,10 @@ Write the zeros as ½+iγ.
  take the diagonal operator on ℓ²; conversely a self-adjoint operator has real spectrum.) So existence
  is not the question. The programme asks for an operator **defined without reference to the zeros**,
  whose self-adjointness is provable, and whose spectral determinant is ξ(½+iE).
-* **Why "defined without the zeros" is still not enough.** File O1 gives finite matrices built only
- from primes ≤13, whose spectra reproduce zeros to 10⁻⁴⁶. They are not a solution: the limit is not
- controlled, and in the basis used there the operator is Hermitian only for an indefinite form.
+* **Why "defined without the zeros" and "self-adjoint" together are still not enough.** The
+ Connes–Consani–Moscovici operators (file O1) are built only from primes ≤λ², are self-adjoint by a
+ theorem, and their spectra reproduce low zeros to dozens of digits. They are not a solution: each
+ is a different operator for each (λ, N), and the convergence of their spectra to the zeros is unproved.
 
 ## O2.2 Constraints any candidate must meet (each is a theorem in this repository or a tested fact)
 1. Counting: N(E)=(E/2π)log(E/2π)−E/2π+7/8+S(E), S(E)=O(log E) (file 04). The
@@ -64,11 +65,11 @@ Checks (`bbm_checks`, 30 digits): Δψ_z=x^{-z} to 2·10⁻³¹ (three values of
 | Laplacian on a compact hyperbolic surface (S1) | yes | yes | zeros of a different function (Selberg's zeta) |
 | Frobenius on a curve over F_q (F2, F3) | yes | positivity proved | zeros of the curve's zeta function |
 | BBM operator (O2.3) | yes | **no** (no Hilbert space; B2–B4) | formally, including trivial zeros |
-| zero operator of the truncated Weil form (O1.4) | yes (primes ≤13) | **no** in the basis used (indefinite form); real spectrum observed | first 11 of 20 eigenvalues, numerically; limit unproved |
-| Connes–Consani–Moscovici spectral triples (arXiv:2511.22755) | yes | not checked here | convergence to the zeros would imply RH (stated there; unproved) |
+| Connes–Consani–Moscovici operators (arXiv:2511.22755; reproduced in O1) | yes (primes ≤λ²) | **yes**, for the inner product given by the Weil form minus its smallest eigenvalue, assuming that eigenvalue is simple with even eigenvector (true numerically) | numerically the low zeros, to dozens of digits; convergence unproved, and proving it would prove RH |
 
 ## O2.5 Where this leaves the two open items
-* Hilbert–Pólya: every candidate fails exactly one column, and the failing column always amounts to
- a positivity statement equivalent to RH. The experiment in O1 shows that excellent numerical
+* Hilbert–Pólya: every candidate fails at least one column. For the closest one (Connes–Consani–
+ Moscovici) self-adjointness is settled and the failing column is convergence, which the authors
+ say would establish RH. The experiment in O1 shows that excellent numerical
  agreement is available cheaply and proves nothing.
 * BBM: open in the specific sense of O2.3 — an inner product is missing.

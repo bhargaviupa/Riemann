@@ -183,3 +183,15 @@ def test_open_items_exploration():
     assert oi.binomial_injection()
     I, S1, S2, m1, m2 = oi.moment_chain(200, 2, 3, step=0.1)
     assert I >= abs(S1) ** 4 / S2 ** 3 and abs(abs(S1) / m1 - 1) < 0.05 and abs(S2 / m2 - 1) < 0.05
+
+
+def test_riemann_other_works_links():
+    import riemann_links as rl, mpmath as mp
+    mp.mp.dps = 30
+    assert abs(4 * rl.k_transform(5) - rl.Xi(5)) < mp.mpf(10) ** -20           # Xi = 4 * transform of Riemann's k
+    assert abs(rl.k(mp.mpf(2)) - rl.k(mp.mpf(1) / 2)) < mp.mpf(10) ** -25
+    a, b = rl.nachlass_check(20)
+    assert abs(a.real - b.real) < mp.mpf(10) ** -15 and abs(b.imag) > mp.mpf(10) ** -8   # Lambda = Re phi, phi not real
+    assert abs(rl.riemann_zero_sum() - mp.mpf("0.0230957089")) < mp.mpf(10) ** -10      # Riemann's own figure
+    r = rl.k_versus_minimal(14, 6, 40)
+    assert r["overlap"] > 0.98 and r["lam_min"] < r["rayleigh"] < mp.mpf(10) ** -6

@@ -752,6 +752,17 @@
     "L0.base"
    ],
    "file": "docs/Q4-keating-snaith.md"
+  },
+  {
+   "id": "R.k_null",
+   "title": "Riemann's 1859 kernel k (Xi = 4 * Fourier transform of k) is a null vector of the Weil form on the zero side (trivial: its transform vanishes at every zero); its cut-off is a near-null vector of the truncated form with overlap -> 1 with the minimal eigenvector in runs n=6..20 (observed). Nachlass identity Lambda = Re phi on the line checked numerically (Siegel 1932). Survey of Riemann's other works: no new link found",
+   "level": 3,
+   "status": "DONE",
+   "deps": [
+    "R.01",
+    "E.weilpos"
+   ],
+   "file": "docs/R8-riemann-other-works.md"
   }
  ]
 }

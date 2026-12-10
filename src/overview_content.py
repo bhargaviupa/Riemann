@@ -63,8 +63,8 @@ CHAPTERS = [
   gap="Vinogradov–Korobov (1958), the best zero-free region known, needs exponential-sum estimates and is not yet built here. No region of the form σ > 1 − δ is known for any fixed δ > 0."),
 
  dict(id="equivalences", years="1901 – 1997", title="What the Riemann hypothesis is equivalent to",
-  nodes=["E.rh", "E.psi", "E.psi_conv", "E.mert", "E.mert_conv", "E.lh", "H.lind", "E.li", "E.mertens3", "E.nicolas", "E.robin", "E.robin5040", "E.weilpos"],
-  files=["docs/E1-rh-equivalences.md", "docs/E2-mertens-and-lindelof-under-RH.md", "docs/H4-convexity-and-lindelof.md", "docs/E4-robin-nicolas.md", "docs/E5-robin-eventual.md", "docs/O1-weil-form-experiment.md"],
+  nodes=["E.rh", "E.psi", "E.psi_conv", "E.mert", "E.mert_conv", "E.lh", "H.lind", "E.li", "E.mertens3", "E.nicolas", "E.robin", "E.robin5040", "E.weilpos", "R.k_null"],
+  files=["docs/E1-rh-equivalences.md", "docs/E2-mertens-and-lindelof-under-RH.md", "docs/H4-convexity-and-lindelof.md", "docs/E4-robin-nicolas.md", "docs/E5-robin-eventual.md", "docs/O1-weil-form-experiment.md", "docs/R8-riemann-other-works.md"],
   lead="RH is a statement about the size of error terms. Each equivalence below is proved in both directions unless marked otherwise.",
   steps=[
    "Von Koch: RH ⇔ Ψ(x) − x = O(√x log² x). Forward: put T = √x in the truncated explicit formula. Converse: s ∫ (Ψ(x) − x) x^(−s−1) dx is analytic wherever the bound makes it converge, so −ζ′/ζ has no poles there.",
@@ -223,6 +223,9 @@ QUANTUM = dict(
  ])
 
 IDEAS = [
+ ("Riemann's own kernel is a null vector of the Weil form",
+  "Looked through Riemann's other writings for a missed link (his papers could not be read here; Siegel's 1932 report on the unpublished notes was read, the rest is from memory). One exact link: the function k in the 1859 paper, whose Fourier transform is Ξ/4, makes every term of the Weil form vanish. Cut off to the interval used in file O1 it is a near-null vector, and its overlap with the minimal eigenvector rises 0.986, 0.994, 0.997, 0.99995 for n = 6, 8, 10, 20. The minimal vector is a corrected version of it, more accurate by many orders. This is the second missing step in the Connes–Consani–Moscovici paper, not a new idea. The notes' second representation of ζ (checked to 12 digits) was tried by Riemann and by Siegel for counting zeros and gave only a bound of order T for the zeros on the line, the same order as Hardy–Littlewood in 1921.",
+  "survey plus numerical check; no new link found"),
  ("Primes are exponentially blind to near-collisions of zeros",
   "Result of a first experiment. At the closest early pair of zeros (t ≈ 7005.08, gap 0.042 mean spacings) the prime sum shows one smeared double step, even with 78,734 prime powers. Its sharpness follows 2·log X / log(T/2π) to within a few percent, so separating a gap of δ mean spacings needs prime powers up to about (T/2π)^(1/δ): roughly 10^72 for this pair. A failure of RH would begin as exactly such a collision, so explicit-formula methods with short prime sums cannot see it. Open question: is there a weighting of the prime sum, or extra arithmetic input, that beats this Fourier-uncertainty limit?",
   "observed here, one pair; consistent with known heuristics"),

@@ -67,6 +67,7 @@ graph TD
   F_diag["F.diag<br/>RH for the curves x^a+y^b=1 over finite fields ("]:::done
   F_hasse["F.hasse<br/>Hasse's theorem |N-q-1| <= 2 sqrt q for every el"]:::done
   Q_cue["Q.cue<br/>CUE moments: E|det(1-U)|^{2k} = prod Gamma(j)Gam"]:::done
+  R_k_null["R.k_null<br/>Riemann's 1859 kernel k (Xi = 4 * Fourier transf"]:::done
   L0_base --> L0_abel
   L0_abel --> L0_gamma
   L0_base --> L0_gamma
@@ -235,6 +236,8 @@ graph TD
   L0_base --> F_diag
   L0_base --> F_hasse
   L0_base --> Q_cue
+  R_01 --> R_k_null
+  E_weilpos --> R_k_null
   classDef done fill:#cfe8cf;
   classDef cited fill:#fff2b3;
   classDef todo fill:#eee;

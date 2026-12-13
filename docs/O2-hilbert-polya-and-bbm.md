@@ -66,7 +66,7 @@ Checks (`bbm_checks`, 30 digits): Δψ_z=x^{-z} to 2·10⁻³¹ (three values of
 | Frobenius on a curve over F_q (F2, F3) | yes | positivity proved | zeros of the curve's zeta function |
 | BBM operator (O2.3) | yes | **no** (no Hilbert space; B2–B4) | formally, including trivial zeros |
 | Connes–Consani–Moscovici operators (arXiv:2511.22755; reproduced in O1) | yes (primes ≤λ²) | **yes**, for the inner product given by the Weil form minus its smallest eigenvalue, assuming that eigenvalue is simple with even eigenvector (true numerically) | numerically the low zeros, to dozens of digits; convergence unproved, and proving it would prove RH |
-| Sierra's moving-mirror model in Rindler spacetime (arXiv:1404.4252, 1601.01797; see Q5) | yes, put in by hand through μ(n) in the mirror strengths | argued from local matching conditions; a one-parameter family (boundary phase) | one zero at a time, each needing its own boundary phase; first-order analysis, confirmed for γ₁ by the exact product in Q5.3 |
+| Sierra's moving-mirror model in Rindler spacetime (arXiv:1404.4252, 1601.01797; see Q5) | mirrors yes (μ(n) put in by hand); the boundary phase no, it is tuned to each zero | argued from local matching conditions; a one-parameter family (boundary phase) | one zero at a time, each needing its own boundary phase; first-order analysis, confirmed for γ₁ by the exact product in Q5.3 |
 
 ## O2.5 Where this leaves the two open items
 * Hilbert–Pólya: every candidate fails at least one column. For the closest one (Connes–Consani–

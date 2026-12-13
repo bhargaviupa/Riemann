@@ -763,6 +763,17 @@
     "E.weilpos"
    ],
    "file": "docs/R8-riemann-other-works.md"
+  },
+  {
+   "id": "Q.spacetime",
+   "title": "Models tying the zeros to a spacetime (Sierra et al.: xp, Rindler mirrors, AdS2; Hartnoll-Yang: primon gas near a singularity): reading report. None gives a single operator or a proof; Sierra's 'route to RH' is heuristic by his own account. Experiment: exact transfer-matrix product of the mirror model agrees with the first-order prediction at the first zero (observed, k <= 1e6)",
+   "level": 4,
+   "status": "DONE",
+   "deps": [
+    "Q.bk",
+    "R.07"
+   ],
+   "file": "docs/Q5-spacetime-models.md"
   }
  ]
 }

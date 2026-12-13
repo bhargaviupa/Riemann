@@ -195,3 +195,15 @@ def test_riemann_other_works_links():
     assert abs(rl.riemann_zero_sum() - mp.mpf("0.0230957089")) < mp.mpf(10) ** -10      # Riemann's own figure
     r = rl.k_versus_minimal(14, 6, 40)
     assert r["overlap"] > 0.98 and r["lam_min"] < r["rayleigh"] < mp.mpf(10) ** -6
+
+
+def test_sierra_mirror_model_exact_product():
+    import sierra_mirrors as sm, numpy as np
+    K = 20000; mu = sm.mobius(K); g1 = 14.134725141734693
+    assert mu[30] == -1 and mu[12] == 0 and mu[35] == 1
+    t = sm.tuned_theta(g1, 0.05, K, mu, (2000, K))
+    assert abs(t[2000][0] - t[K][0]) < 0.03 and t[K][1] < 0.25 and t[K][2] > 15      # phase settles, tuned state decays
+    ex = sm.amplitudes(g1, 0.05, t[K][0], K, mu, (K,)); fo = sm.first_order(g1, 0.05, t[K][0], K, mu, (K,))
+    assert abs(ex[K][0] / fo[K] - 1) < 0.1                                             # first order is accurate at small eps
+    u = sm.tuned_theta(17.0, 0.05, K, mu, (K,))
+    assert u[K][1] > 1                                                                 # away from a zero nothing decays

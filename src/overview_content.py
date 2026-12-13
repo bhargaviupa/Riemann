@@ -223,6 +223,9 @@ QUANTUM = dict(
  ])
 
 IDEAS = [
+ ("Spacetime models of the zeros: read, and one tested",
+  "Five papers were read (Sierra and co-authors on xp, accelerated mirrors in Rindler spacetime and AdS₂; Hartnoll–Yang on gravity near a singularity), most of the text through reader agents with the key quotations checked in source. None gives a single operator whose spectrum is the zeros and none claims a proof; Sierra calls his own argument for the hypothesis heuristic. In his mirror model the primes are put in by hand and each zero needs its own boundary phase. New here: the exact product of transfer matrices up to a million mirrors. At the first zero the tuned state decays with exponent −0.265 against −0.252 predicted; away from zeros nothing decays.",
+  "reading report; experiment on one zero"),
  ("Riemann's own kernel is a null vector of the Weil form",
   "Looked through Riemann's other writings for a missed link (his papers could not be read here; Siegel's 1932 report on the unpublished notes was read, the rest is from memory). One exact link: the function k in the 1859 paper, whose Fourier transform is Ξ/4, makes every term of the Weil form vanish. Cut off to the interval used in file O1 it is a near-null vector, and its overlap with the minimal eigenvector rises 0.986, 0.994, 0.997, 0.99995 for n = 6, 8, 10, 20. The minimal vector is a corrected version of it, more accurate by many orders. This is the second missing step in the Connes–Consani–Moscovici paper, not a new idea. The notes' second representation of ζ (checked to 12 digits) was tried by Riemann and by Siegel for counting zeros and gave only a bound of order T for the zeros on the line, the same order as Hardy–Littlewood in 1921.",
   "survey plus numerical check; no new link found"),

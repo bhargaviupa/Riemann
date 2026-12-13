@@ -68,6 +68,7 @@ graph TD
   F_hasse["F.hasse<br/>Hasse's theorem |N-q-1| <= 2 sqrt q for every el"]:::done
   Q_cue["Q.cue<br/>CUE moments: E|det(1-U)|^{2k} = prod Gamma(j)Gam"]:::done
   R_k_null["R.k_null<br/>Riemann's 1859 kernel k (Xi = 4 * Fourier transf"]:::done
+  Q_spacetime["Q.spacetime<br/>Models tying the zeros to a spacetime (Sierra et"]:::done
   L0_base --> L0_abel
   L0_abel --> L0_gamma
   L0_base --> L0_gamma
@@ -238,6 +239,8 @@ graph TD
   L0_base --> Q_cue
   R_01 --> R_k_null
   E_weilpos --> R_k_null
+  Q_bk --> Q_spacetime
+  R_07 --> Q_spacetime
   classDef done fill:#cfe8cf;
   classDef cited fill:#fff2b3;
   classDef todo fill:#eee;

@@ -22,3 +22,7 @@ Entries below were moved from conf M to H after checking. Entries still marked M
 - C. L. Siegel, "Über Riemanns Nachlass zur analytischen Zahlentheorie" (1932), English translation by E. Barkan and D. Sklar, arXiv:1810.05198. Read in source form: introduction, §3, §4; §1–§2 skimmed. Used for: the integral representation with 𝔣(s), Re φ on the critical line, Riemann's numerical values, Siegel's assessment, Siegel's bound for N₀(T). (Translator names from memory of the arXiv listing; check before citing.)
 - Riemann's own papers (1851, 1854, 1857, 1859 and fragments): **not read here** (public editions blocked by the session's network policy). Statements about them in R8.3 are from memory.
 - From memory, not checked: J. Arias de Reyna's numerical work on the zeros of Riemann's auxiliary function.
+
+## Read on 2026-12-13 for file Q5 (arXiv source)
+- G. Sierra, arXiv:1404.4252: lines 1–1059 of the source read directly; the remainder read in full by a reader agent; key quotations checked in source.
+- G. Sierra, arXiv:1601.01797; G. Sierra, J. Rodríguez-Laguna, arXiv:1102.5356; J. Molina-Vilaplana, G. Sierra, arXiv:1212.2436; S. Hartnoll, M. Yang, arXiv:2502.02661: each read in full by a reader agent, reports with line numbers; decisive quotations checked in source by grep. Summaries in Q5 are second-hand to that extent.

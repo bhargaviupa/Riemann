@@ -11,11 +11,16 @@ This repository's own work had no part in it.
 - Read in part (introduction, §2, parts of §4–§5, conclusion): L. Askianakis, *Recombining earlier
   mathematics in an AI-assisted proof: the Alpöge–Claude Lean proof of the Riemann hypothesis*,
   arXiv:2612.00887.
-- **Not read:** Alpöge's four-page announcement, the Lean code (reported as about 17 million lines),
-  Sernau's shortened formalisation, Rubinstein's 49-page outline, and the news articles themselves.
-  Their hosts are blocked by this session's network settings. Statements about the announcement
-  date, the Lean certification and press reaction come from a web-search summary of news coverage
-  (Nature, Phys.org, heise, IBM, The Rundown) and are **second-hand**.
+- Read in full (after the session's network settings were extended on 2026-12-23): L. Alpöge,
+  untitled four-page announcement, alpo.ge/remark.pdf.
+- Read in part (abstract, the fifteen-step outline and "the argument in brief", about 230 of 3430
+  lines of extracted text): M. O. Rubinstein, *An outline of the shortened proof of the Riemann
+  hypothesis*, version 1.5.15, 11 December 2026. P1.3 follows it.
+- **Not read:** the Lean code (reported as about 17 million lines), Sernau's shortened
+  formalisation, the body of Rubinstein's outline (§1–§15 and the worked examples), and the news
+  articles (Nature redirected to a blocked host; Phys.org refused the request). The statement that
+  the Lean proof was certified by the Lean organisations on 21 November comes only from a
+  web-search summary of that coverage and is **second-hand**.
 
 ## P1.1 What is reported
 
@@ -83,24 +88,51 @@ large-sieve computation line by line. **Status: conditional theorem, transcribed
 changes: only a one-sided bound is needed; the sum is sampled on a sparse set; and subtracting
 the χ_d-twist removes the main term and, for a well-chosen d, all interference from other zeros.
 
-## P1.3 The arithmetic half (described, not read)
+## P1.3 The arithmetic half (after Rubinstein's outline and the announcement; described, not verified)
 
-The upper bound in the criterion is the new mathematics. From Holtz §4–§5 and Askianakis:
+What must be shown: for every admissible d and ε > 0, R_d(y) ≤ y^{−1/2+ε} for large y (one-sided).
+Rubinstein's steps 5–14, in his words where quoted:
 
-- The prime sum is realised as an "excess" r_x in a construction with **iterated theta lifts on
-  unitary groups**, along a tower with about √x stages.
-- One selected subspace W of "theta columns" has a height H(W), the sum of a contribution at the
-  complex places and at all primes. A determinant identity at auxiliary twists and the **product
-  formula** give G(W) ≤ H(W)/n + K (Holtz, Prop. 5.1, elementary). An upper estimate for H(W)
-  contains −m·r_x and a lower estimate for G(W) does not; subtracting gives m·r_x ≤ (finite-place
-  terms) + small errors.
-- What remains is a signed sum over primes of local terms (largest minors of a trace pairing on
-  explicit lattices, and valuations of torus periods): Holtz's estimate (A). In her words a
-  bound "at the strength of (A) is, however, outside the scope of this note".
-- The tower is chosen with a set of integers avoiding weighted three-term relations, built from
-  points on a sphere as in **Behrend's 1946 construction** (Askianakis §5, crediting Alpöge).
+- **Chebyshev's principle (step 5).** "A positive integer that is divisible by many primes but is
+  not too large bounds a sum over those primes from above." This is how Chebyshev bounded prime
+  sums with factorials in 1850.
+- **Complex multiplication forces divisibility (step 6).** At a prime p inert in K = ℚ(√−d),
+  elliptic curves with complex multiplication by K have supersingular reduction, which forces
+  extra divisibility by p in combinations of high derivatives of the associated theta functions.
+  The classical instance: derivatives of the lemniscate sine at 0, of order ≥ p, are divisible by
+  p for p ≡ 3 (mod 4). The weight 1 − χ_d selects exactly these primes.
+- **Size against divisibility (step 7).** Vectors of derivatives are measured in a Gaussian norm
+  (monomial z^j of squared length j!). The lattice period, through the Chowla–Selberg formula,
+  supplies the constant L′/L(1, χ_d) − γ of the prime sum.
+- **A Gram determinant instead of one integer (step 8).** The squared volume of many such vectors
+  is bounded above by Hadamard's inequality and below by the product formula, "the
+  higher-dimensional version of 'a nonzero integer is at least 1'".
+- **Iteration (steps 9–10).** A chain of m theta lifts between unitary groups; each lift gains the
+  inert-prime divisibility once more (linear in m) while the accumulated costs are bounded
+  quadratically in m. Taking m ≍ √x and dividing by m gives the exponent ½. Three theorems
+  relative to one enormous main term h, which cancels without being evaluated: A (the lifts are
+  short: at most h − m·rem), B (enough of them: a second-moment argument), C (integral forms are
+  long: a lower bound from the product formula with twists, Hecke L-values and Euler systems).
+- **Seesaw identity (step 11).** Lifts defined by automorphic integrals equal a constant times
+  lifts along chains of definite lattices, which are finite matrices of theta derivatives.
+- **Dirichlet L-functions (step 15).** Replace Q by Q times the modulus.
 
-I cannot say more than this. I have not seen the argument that proves (A).
+From the announcement itself: Alpöge describes the argument as "a descendant of Stepanov's"
+(the elementary proof of RH for curves over finite fields, which uses a function vanishing to
+high multiplicity). Multiplicity "is hard to find over the integers"; the chain of theta lifts
+plays that role, each lift "mimicking multiplicity", and the chain length √X for a von Mangoldt
+sum of length X was, he writes, Claude's suggestion. His timeline runs from 6 October to
+16 November 2026. He states that he presents "a complete argument before having mastered a
+massive neighbourhood around its mathematics", that parts of his own summary paraphrase Claude
+and "might make zero sense", and that only the Lean code is offered as the proof. He expects
+large simplifications; Rubinstein's outline is of an already shortened version, and notes for
+example that the factor 11 in Q is unnecessary.
+
+A link to this repository: file F1–F3 prove RH for some curves over finite fields by Gauss sums
+and by Manin's elementary argument for elliptic curves. Stepanov's method, the ancestor named
+here, is **not** built in this repository.
+
+I have not read the proofs of Theorems A, B, C and cannot assess them.
 
 ## P1.4 What this means for the rest of this repository
 
@@ -115,11 +147,12 @@ I cannot say more than this. I have not seen the argument that proves (A).
   the zeros, convergence in the Connes–Consani–Moscovici construction (O1). RH does not imply these.
 - An earlier statement of mine in this project is now out of date: on 2026-12-13 I answered that
   "nothing" bore on a proof and that the missing structure "has not transferred to number fields
-  in seventy years". The announced proof is, as described, an arithmetic-geometric positivity
-  argument; I was unaware of it.
+  in seventy years". The announced proof is, as described, an arithmetic-geometric argument
+  (a descendant of Stepanov's function-field proof); I was unaware of it.
 
 ## P1.5 Not done
 
-- Reading the announcement, Rubinstein's outline, or any Lean file.
+- Reading the body of Rubinstein's outline or any Lean file; building Stepanov's method here as the
+  function-field model of the argument.
 - Any numerical evaluation of R_d(y) (the constant c_d converges slowly; not attempted).
 - Any independent check of the arithmetic half.

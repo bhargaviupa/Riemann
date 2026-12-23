@@ -462,6 +462,17 @@
    ],
    "conf": "H",
    "breakthrough": false
+  },
+  {
+   "year": 2026,
+   "who": "Alpöge (with Claude)",
+   "what": "Announced proof of RH and of GRH for Dirichlet L-functions with a Lean 4 formalisation (20 Nov 2026); reported certified in Lean; human review ongoing. Follow-ups: Holtz arXiv:2612.03144, Askianakis arXiv:2612.00887",
+   "nodes": [
+    "E.rh",
+    "P.criterion"
+   ],
+   "conf": "M",
+   "breakthrough": true
   }
  ]
 }

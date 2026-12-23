@@ -207,3 +207,15 @@ def test_sierra_mirror_model_exact_product():
     assert abs(ex[K][0] / fo[K] - 1) < 0.1                                             # first order is accurate at small eps
     u = sm.tuned_theta(17.0, 0.05, K, mu, (K,))
     assert u[K][1] > 1                                                                 # away from a zero nothing decays
+
+
+def test_announced_proof_criterion_arithmetic():
+    import mpmath as mp
+    Q, d = 18480, 9239
+    assert Q == 16 * 3 * 5 * 7 * 11 and all(d % p for p in range(2, 97))          # 9239 is prime (97^2 > 9239)
+    assert all((-d) % m == 1 for m in (8, 3, 5, 7, 11))                             # primes dividing Q split in Q(sqrt(-d))
+    a, s = mp.mpf(7), mp.mpc(1.7, 0.9)                                              # single prime-power term of the Mellin transform
+    I = mp.quad(lambda y: (1 / a - 1 / y) * y ** (-s), [a, 100, mp.inf])
+    assert abs(I - a ** (-s) / (s * (s - 1))) < mp.mpf(10) ** -10
+    v, N, phi = mp.mpf("0.8"), 1, 3840                                              # sign of the residue in the Landau step
+    assert -N / (phi * v ** 2 * (1 - v)) < 0

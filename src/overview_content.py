@@ -223,6 +223,9 @@ QUANTUM = dict(
  ])
 
 IDEAS = [
+ ("The announced proof, as far as it could be read",
+  "Two follow-up papers were read (one in full, one in part); the announcement, the Lean code and the news articles could not be opened from this session. The analytic half is a one-sided criterion: if a certain centred sum over primes inert in an imaginary quadratic field, sampled at fourth powers, is bounded above by about T², a classical theorem of Landau excludes any zero off the line. The arithmetic half, which proves that bound through theta lifts, heights and the product formula, was not read and is not reproduced. Results here stated under the hypothesis would become unconditional; an operator for the zeros, the moment conjecture and simplicity of zeros stay open.",
+  "report on others' work; second-hand in part"),
  ("Spacetime models of the zeros: read, and one tested",
   "Five papers were read (Sierra and co-authors on xp, accelerated mirrors in Rindler spacetime and AdS₂; Hartnoll–Yang on gravity near a singularity), most of the text through reader agents with the key quotations checked in source. None gives a single operator whose spectrum is the zeros and none claims a proof; Sierra calls his own argument for the hypothesis heuristic. In his mirror model the primes are put in by hand and each zero needs its own boundary phase. New here: the exact product of transfer matrices up to a million mirrors. At the first zero the tuned state decays with exponent −0.265 against −0.252 predicted; away from zeros nothing decays.",
   "reading report; experiment on one zero"),
@@ -250,7 +253,7 @@ IDEAS = [
 ]
 
 HONEST = [
- "The Riemann hypothesis is open. Nothing here claims progress toward a proof.",
+ "A proof of the Riemann hypothesis was announced on 20 November 2026 (Alpöge with Claude) and is reported as formally verified in Lean. This repository did not contribute to it, does not prove the hypothesis and has not checked that proof; see file P1.",
  "Proofs in this repository were written and checked by the same author and have not been independently reviewed. Numerical agreement is a sanity check, not a proof.",
  "Timeline entries marked M are from memory and not yet checked. Entries checked against sources are listed in docs/SOURCES.md.",
  "Chapters marked outline give statements and mechanisms. They are not proofs.",

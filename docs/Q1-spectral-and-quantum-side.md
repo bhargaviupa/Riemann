@@ -1,7 +1,7 @@
 # Q1. The spectral / quantum side: dictionary, statistics, and experiments on our own zeros
 
 Status: **dictionary and numerics are done and reproducible; the deep theorems (Montgomery,
-Selberg trace formula, Berry–Keating, Connes) are stated, not proved here.** RH is open; nothing
+Selberg trace formula, Berry–Keating, Connes) are stated, not proved here.** A proof of RH was announced on 20 November 2026 (see P1), unrelated to this file; nothing
 below supports it beyond the known numerical facts.
 
 ## 1. The dictionary (every line is already a theorem in files 02–05)

@@ -28,7 +28,7 @@ graph TD
   H_con["H.con<br/>Conrey 1989: more than 2/5 of zeros on the line "]:::cited
   H_lind["H.lind<br/>Convexity bound zeta(1/2+it) << t^{1/4+eps}; Lin"]:::done
   H_lit["H.lit<br/>Schmidt 1903 and Littlewood 1914: Psi(x)-x = Ome"]:::done
-  E_rh["E.rh<br/>Riemann Hypothesis: all nontrivial zeros on Re s"]:::open
+  E_rh["E.rh<br/>Riemann Hypothesis: all nontrivial zeros on Re s"]:::cited
   E_mert["E.mert<br/>RH <=> M(x)=O(x^{1/2+eps}) (both directions prov"]:::done
   E_psi["E.psi<br/>von Koch: RH <=> Psi(x)-x=O(x^{1/2} log^2 x) <=>"]:::done
   E_robin["E.robin<br/>Robin's criterion, eventual form: RH <=> sigma(n"]:::done
@@ -69,6 +69,7 @@ graph TD
   Q_cue["Q.cue<br/>CUE moments: E|det(1-U)|^{2k} = prod Gamma(j)Gam"]:::done
   R_k_null["R.k_null<br/>Riemann's 1859 kernel k (Xi = 4 * Fourier transf"]:::done
   Q_spacetime["Q.spacetime<br/>Models tying the zeros to a spacetime (Sierra et"]:::done
+  P_criterion["P.criterion<br/>One-sided fourth-power criterion (Holtz, arXiv:2"]:::cited
   L0_base --> L0_abel
   L0_abel --> L0_gamma
   L0_base --> L0_gamma
@@ -241,6 +242,8 @@ graph TD
   E_weilpos --> R_k_null
   Q_bk --> Q_spacetime
   R_07 --> Q_spacetime
+  H_lit --> P_criterion
+  R_03 --> P_criterion
   classDef done fill:#cfe8cf;
   classDef cited fill:#fff2b3;
   classDef todo fill:#eee;

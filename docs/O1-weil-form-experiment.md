@@ -1,6 +1,6 @@
 # O1. Open item "RH": the Weil quadratic form on a short interval — what is proved, what is observed
 
-Status. RH is **open** and stays open; nothing below is progress toward a proof.
+Status. A proof of RH was announced on 20 November 2026 (see P1); this file predates it, has no connection to it, and nothing below is a proof or progress toward one.
 * **Proved here** (compressed proof, not independently reviewed): Weil's explicit formula for the test
  functions used (Theorem W); RH ⇒ the quadratic form is non-negative (W2); the algebra of the "zero
  operator" (O1.4, following the paper).

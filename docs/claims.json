@@ -305,14 +305,14 @@
   },
   {
    "id": "E.rh",
-   "title": "Riemann Hypothesis: all nontrivial zeros on Re s=1/2",
+   "title": "Riemann Hypothesis: all nontrivial zeros on Re s=1/2. Proof announced 20 Nov 2026 (Alpöge with Claude), reported formally verified in Lean; NOT proved or checked in this repository",
    "level": 3,
-   "status": "OPEN",
+   "status": "CITED",
    "deps": [
     "R.02",
     "R.04"
    ],
-   "file": "docs/O1-weil-form-experiment.md"
+   "file": "docs/P1-alpoge-claude-proof.md"
   },
   {
    "id": "E.mert",
@@ -774,6 +774,17 @@
     "R.07"
    ],
    "file": "docs/Q5-spacetime-models.md"
+  },
+  {
+   "id": "P.criterion",
+   "title": "One-sided fourth-power criterion (Holtz, arXiv:2612.03144): an upper bound T^(2+eps) for a sampled, twisted, centred prime sum implies RH. Transcribed outline; uses cited inputs (PNT in progressions, Heath-Brown quadratic large sieve) and Landau's theorem; the arithmetic bound itself is not derived",
+   "level": 3,
+   "status": "PARTIAL",
+   "deps": [
+    "H.lit",
+    "R.03"
+   ],
+   "file": "docs/P1-alpoge-claude-proof.md"
   }
  ]
 }

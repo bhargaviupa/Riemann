@@ -5,7 +5,7 @@
 | year | who | result | claim nodes (status) | conf |
 |---|---|---|---|---|
 | 1737 | Euler | Euler product; divergence of sum 1/p | L0.euler (DONE) | H |
-| 1859 | Riemann | ★ Memoir: continuation, functional equation, xi, explicit formula for J(x), conjecture on zeros | R.01 (DONE), R.02 (DONE), R.05 (DONE), E.rh (OPEN) | H |
+| 1859 | Riemann | ★ Memoir: continuation, functional equation, xi, explicit formula for J(x), conjecture on zeros | R.01 (DONE), R.02 (DONE), R.05 (DONE), E.rh (CITED) | H |
 | 1893 | Hadamard | ★ Factorization of entire functions; proves product formula for xi | L0.hadamard (DONE), R.02 (DONE) | H |
 | 1895 | von Mangoldt | Proves Riemann's explicit formula (Chebyshev psi form) | R.05 (DONE), R.05t (DONE), R.05b (DONE) | H |
 | 1896 | Hadamard; de la Vallee Poussin | ★ Independently prove zeta(1+it)!=0 and hence the prime number theorem | R.03 (DONE), R.06 (DONE) | H |
@@ -49,3 +49,4 @@
 | 2018 | Rodgers; Tao | ★ de Bruijn-Newman constant Lambda>=0 (Newman's conjecture); arXiv 2018, Forum Math. Pi 8 (2020) | E.dbn (DONE) | H |
 | 2020 | Pratt; Robles; Zaharescu; Zeindler | More than 5/12 of zeros on the critical line (Res. Math. Sci. 7, 2020) | H.con (CITED) | H |
 | 2021 | Platt; Trudgian | RH verified for 0<Im rho<=3,000,175,332,800, the first 12,363,153,437,138 zeros (Bull. London Math. Soc. 53, 2021); also gives Lambda<=0.2 | H.num_line (DONE) | H |
+| 2026 | Alpöge (with Claude) | ★ Announced proof of RH and of GRH for Dirichlet L-functions with a Lean 4 formalisation (20 Nov 2026); reported certified in Lean; human review ongoing. Follow-ups: Holtz arXiv:2612.03144, Askianakis arXiv:2612.00887 | E.rh (CITED), P.criterion (PARTIAL) | M |

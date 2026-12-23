@@ -26,3 +26,8 @@ Entries below were moved from conf M to H after checking. Entries still marked M
 ## Read on 2026-12-13 for file Q5 (arXiv source)
 - G. Sierra, arXiv:1404.4252: lines 1–1059 of the source read directly; the remainder read in full by a reader agent; key quotations checked in source.
 - G. Sierra, arXiv:1601.01797; G. Sierra, J. Rodríguez-Laguna, arXiv:1102.5356; J. Molina-Vilaplana, G. Sierra, arXiv:1212.2436; S. Hartnoll, M. Yang, arXiv:2502.02661: each read in full by a reader agent, reports with line numbers; decisive quotations checked in source by grep. Summaries in Q5 are second-hand to that extent.
+
+## Read on 2026-12-23 for file P1
+- O. Holtz, "The Riemann Hypothesis for humans", arXiv:2612.03144. Read in full in source form.
+- L. Askianakis, "Recombining earlier mathematics in an AI-assisted proof: The Alpöge-Claude Lean proof of the Riemann hypothesis", arXiv:2612.00887. Read in part (introduction, section 2, openings of sections 4 and 5, conclusion).
+- **Not read** (hosts blocked): L. Alpöge (with Claude), announcement of 20 November 2026; L. Sernau et al., Lean formalisation; M. Rubinstein, outline; news coverage (Nature, Phys.org, heise, IBM, The Rundown), known only through a web-search summary.

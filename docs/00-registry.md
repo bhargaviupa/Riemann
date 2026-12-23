@@ -14,7 +14,7 @@ Numbering follows the order of the memoir. "Ed." = Edwards, *Riemann's Zeta Func
 | R8 | π(x) = Σ μ(n)/n J(x^{1/n}) and Li(x) main term | PROVED-R modulo R7 | Riemann | 05 (todo) |
 | R9 | Prime number theorem π(x)~x/log x | Not claimed by Riemann; follows from R4 | Hadamard, dlVP 1896 | 06 (todo) |
 | R10| Series over zeros converges (order of summation, pairing ρ,1-ρ) | GAP-OURS (need careful statement) | von Mangoldt: symmetric truncation | 02 (seed), 05 |
-| R11| All nontrivial zeros have Re ρ = 1/2 | **OPEN** (RH) | Riemann: "very probable", unproved | — |
+| R11| All nontrivial zeros have Re ρ = 1/2 | **ANNOUNCED** (RH) | Riemann: "very probable". Proof announced 20 Nov 2026 (Alpöge with Claude), reported verified in Lean; not proved or checked here | P1 |
 | R12| Riemann–Siegel asymptotic formula for Z(t) | From Nachlass, not in memoir | Siegel 1932 | 07 (todo) |
 | R13| Numerical: first zeros on the line | verification only | Riemann (Nachlass), Gram, etc. | src |
 

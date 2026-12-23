@@ -71,6 +71,7 @@ graph TD
   Q_spacetime["Q.spacetime<br/>Models tying the zeros to a spacetime (Sierra et"]:::done
   P_criterion["P.criterion<br/>One-sided fourth-power criterion (Holtz, arXiv:2"]:::cited
   P_lemniscate["P.lemniscate<br/>Lemniscate shadow of the announced proof (after "]:::done
+  P_outline["P.outline<br/>Reading report on Rubinstein's outline of the sh"]:::done
   L0_base --> L0_abel
   L0_abel --> L0_gamma
   L0_base --> L0_gamma
@@ -246,6 +247,7 @@ graph TD
   H_lit --> P_criterion
   R_03 --> P_criterion
   L0_base --> P_lemniscate
+  L0_base --> P_outline
   classDef done fill:#cfe8cf;
   classDef cited fill:#fff2b3;
   classDef todo fill:#eee;

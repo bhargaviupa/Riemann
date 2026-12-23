@@ -13,12 +13,11 @@ This repository's own work had no part in it.
   arXiv:2612.00887.
 - Read in full (after the session's network settings were extended on 2026-12-23): L. Alpöge,
   untitled four-page announcement, alpo.ge/remark.pdf.
-- Read in part (abstract, the fifteen-step outline and "the argument in brief", about 230 of 3430
-  lines of extracted text): M. O. Rubinstein, *An outline of the shortened proof of the Riemann
-  hypothesis*, version 1.5.15, 11 December 2026. P1.3 follows it.
+- Read in full (text extraction of the PDF; see file P3): M. O. Rubinstein, *An outline of the
+  shortened proof of the Riemann hypothesis*, version 1.5.15, 11 December 2026. P1.3 was written
+  from its opening outline only; the full reading report, with corrections to P1.2 and P1.3, is P3.
 - **Not read:** the Lean code (reported as about 17 million lines), Sernau's shortened
-  formalisation, the body of Rubinstein's outline (§1–§15 and the worked examples), and the news
-  articles (Nature redirected to a blocked host; Phys.org refused the request). The statement that
+  formalisation, and the news articles (Nature redirected to a blocked host; Phys.org refused the request). The statement that
   the Lean proof was certified by the Lean organisations on 21 November comes only from a
   web-search summary of that coverage and is **second-hand**.
 
@@ -150,11 +149,12 @@ I have not read the proofs of Theorems A, B, C and cannot assess them.
   in seventy years". The announced proof is, as described, an arithmetic-geometric argument
   (a descendant of Stepanov's function-field proof); I was unaware of it.
 
-A concrete small-scale illustration of steps 5–7 is in file P2.
+A concrete small-scale illustration of steps 5–7 is in file P2. The full reading of Rubinstein's
+outline is in file P3.
 
 ## P1.5 Not done
 
-- Reading the body of Rubinstein's outline or any Lean file; building Stepanov's method here as the
+- Reading any Lean file; building Stepanov's method here as the
   function-field model of the argument.
 - Any numerical evaluation of R_d(y) (the constant c_d converges slowly; not attempted).
 - Any independent check of the arithmetic half.

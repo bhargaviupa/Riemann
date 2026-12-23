@@ -30,5 +30,5 @@ Entries below were moved from conf M to H after checking. Entries still marked M
 ## Read on 2026-12-23 for file P1
 - O. Holtz, "The Riemann Hypothesis for humans", arXiv:2612.03144. Read in full in source form.
 - L. Askianakis, "Recombining earlier mathematics in an AI-assisted proof: The Alpöge-Claude Lean proof of the Riemann hypothesis", arXiv:2612.00887. Read in part (introduction, section 2, openings of sections 4 and 5, conclusion).
-- L. Alpöge, four-page announcement, alpo.ge/remark.pdf: read in full. M. O. Rubinstein, "An outline of the shortened proof of the Riemann hypothesis", v1.5.15 (11 Dec 2026): abstract, fifteen-step outline and summary read, plus §5 and Appendix A.1, A.2, A.7 (used in file P2); the rest of the body not read.
+- L. Alpöge, four-page announcement, alpo.ge/remark.pdf: read in full. M. O. Rubinstein, "An outline of the shortened proof of the Riemann hypothesis", v1.5.15 (11 Dec 2026): read in full from a text extraction of the PDF (formulas garbled in extraction and reconstructed from context; reference list not followed). Used in files P2 and P3.
 - **Not read:** the Lean code; L. Sernau et al., shortened formalisation; news coverage (Nature, Phys.org, heise, IBM, The Rundown), known only through a web-search summary, including the report of Lean certification.

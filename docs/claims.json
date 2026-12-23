@@ -795,6 +795,16 @@
     "L0.base"
    ],
    "file": "docs/P2-lemniscate-shadow.md"
+  },
+  {
+   "id": "P.outline",
+   "title": "Reading report on Rubinstein's outline of the shortened proof (v1.5.15), read in full: what it proves (criterion, two-scale identity, A+B+C => RH) and what it only describes (Theorems A, B, C); eleven displayed statements checked on small or toy data. Report only; verifies nothing about the proof",
+   "level": 3,
+   "status": "DONE",
+   "deps": [
+    "L0.base"
+   ],
+   "file": "docs/P3-rubinstein-outline.md"
   }
  ]
 }

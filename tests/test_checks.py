@@ -231,3 +231,22 @@ def test_lemniscate_shadow_of_announced_proof():
     assert all(ls.vp(A[101], p) == 0 for p in (5, 13, 17, 29))
     fac, cof = ls.gram_example()
     assert cof == 1 and fac == {2: 216, 3: 109, 5: 51, 7: 31, 11: 17, 13: 14, 17: 8, 19: 7, 23: 5, 29: 2, 31: 1}
+
+
+def test_rubinstein_outline_statements():
+    """Displayed statements from the body of Rubinstein's outline, on small or toy data (file P3)."""
+    import rubinstein_checks as rc
+    assert rc.inert_prime_example() == (-1, 2641, 1)
+    assert rc.partner_congruence(trials=5)
+    first, ok, hits157, split = rc.lemniscate_congruences(N=270)
+    assert first == [1, -12, 3024, -4390848] and ok
+    assert hits157 == [101, 257] and split == []
+    for d, eK, hK in ((4, 4, 1), (7, 2, 1), (23, 2, 3)):
+        assert abs(rc.logderiv_L_direct(d) - rc.logderiv_L_gamma(d, eK, hK)) < 1e-20
+    assert abs(rc.logderiv_L_direct(23) - float(rc.mp.euler) - 1 + 1.99934) < 1e-5
+    u, v = rc.lemniscate_period_identity()
+    assert abs(u - v) < 1e-20
+    rem, rhs, info = rc.two_scale_identity()
+    assert rem == rhs and info == (16, 4, 4, 2)
+    assert rc.cancellation() <= 1e-6
+    assert rc.places_count() == (True, True, 8, 6, 5040)

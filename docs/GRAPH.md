@@ -70,6 +70,7 @@ graph TD
   R_k_null["R.k_null<br/>Riemann's 1859 kernel k (Xi = 4 * Fourier transf"]:::done
   Q_spacetime["Q.spacetime<br/>Models tying the zeros to a spacetime (Sierra et"]:::done
   P_criterion["P.criterion<br/>One-sided fourth-power criterion (Holtz, arXiv:2"]:::cited
+  P_lemniscate["P.lemniscate<br/>Lemniscate shadow of the announced proof (after "]:::done
   L0_base --> L0_abel
   L0_abel --> L0_gamma
   L0_base --> L0_gamma
@@ -244,6 +245,7 @@ graph TD
   R_07 --> Q_spacetime
   H_lit --> P_criterion
   R_03 --> P_criterion
+  L0_base --> P_lemniscate
   classDef done fill:#cfe8cf;
   classDef cited fill:#fff2b3;
   classDef todo fill:#eee;

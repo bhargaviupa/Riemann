@@ -785,6 +785,16 @@
     "R.03"
    ],
    "file": "docs/P1-alpoge-claude-proof.md"
+  },
+  {
+   "id": "P.lemniscate",
+   "title": "Lemniscate shadow of the announced proof (after Rubinstein, App. A.1-A.2): derivatives of the lemniscate sine at 0 are divisible by p^floor(np/(p^2-1)) for p = 3 mod 4; size and guaranteed divisibility agree up to a prime-sum error (checked n=101, 201; 8x8 determinant factored). Illustration only",
+   "level": 3,
+   "status": "DONE",
+   "deps": [
+    "L0.base"
+   ],
+   "file": "docs/P2-lemniscate-shadow.md"
   }
  ]
 }

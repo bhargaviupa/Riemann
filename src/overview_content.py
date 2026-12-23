@@ -223,6 +223,9 @@ QUANTUM = dict(
  ])
 
 IDEAS = [
+ ("A shadow of the proof that Gauss could have computed",
+  "Following an appendix of Rubinstein's outline: the n-th derivative at 0 of the lemniscate sine is an integer divisible by a high, predictable power of every prime of the form 4k+3 and by no small prime of the form 4k+1. Its size and that guaranteed divisibility agree up to a small remainder (3.14 against terms of several hundred at n = 101), and the remainder is the error of a sum over those primes. This is Chebyshev's 1850 idea with an elliptic function in place of a factorial. It stops there: about half of the number is an uncontrolled cofactor, and closing that gap is what the modern machinery in the proof is for.",
+  "reproduction of a published example; proves nothing"),
  ("The announced proof, as far as it could be read",
   "Read: the four-page announcement in full, one follow-up paper in full, and the opening outline of Rubinstein's exposition; not read: the Lean code and the body of the exposition. The analytic half is a one-sided criterion: if a centred sum over primes inert in an imaginary quadratic field is bounded above by about y^(−1/2), a classical theorem of Landau excludes any zero off the line. The arithmetic half follows Chebyshev's principle that a quantity divisible by many primes but not too large bounds a prime sum: complex multiplication forces divisibility by the inert primes, a chain of about √x theta lifts repeats the gain, and a determinant is bounded above by its size and below by the product formula. The author calls it a descendant of Stepanov's proof for curves over finite fields. Results here stated under the hypothesis would become unconditional; an operator for the zeros, the moment conjecture and simplicity of zeros stay open.",
   "report on others' work; second-hand in part"),

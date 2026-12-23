@@ -150,6 +150,8 @@ I have not read the proofs of Theorems A, B, C and cannot assess them.
   in seventy years". The announced proof is, as described, an arithmetic-geometric argument
   (a descendant of Stepanov's function-field proof); I was unaware of it.
 
+A concrete small-scale illustration of steps 5–7 is in file P2.
+
 ## P1.5 Not done
 
 - Reading the body of Rubinstein's outline or any Lean file; building Stepanov's method here as the

@@ -219,3 +219,15 @@ def test_announced_proof_criterion_arithmetic():
     assert abs(I - a ** (-s) / (s * (s - 1))) < mp.mpf(10) ** -10
     v, N, phi = mp.mpf("0.8"), 1, 3840                                              # sign of the residue in the Landau step
     assert -N / (phi * v ** 2 * (1 - v)) < 0
+
+
+def test_lemniscate_shadow_of_announced_proof():
+    import lemniscate_shadow as ls
+    A = ls.lemniscate_derivatives(101)
+    assert A[1] == 1 and A[5] == -12 and A[9] == 3024 and A[2] == A[3] == A[4] == 0
+    s, r, g = ls.size_and_ramp(101, A)
+    assert abs(s - 245.18) < 0.01 and abs(r - 333.26) < 0.01 and abs(s - r - g - 3.14) < 0.01     # Rubinstein, table in A.1
+    assert all(ls.vp(A[101], p) == 101 * p // (p * p - 1) for p in (3, 7, 11, 19, 23))
+    assert all(ls.vp(A[101], p) == 0 for p in (5, 13, 17, 29))
+    fac, cof = ls.gram_example()
+    assert cof == 1 and fac == {2: 216, 3: 109, 5: 51, 7: 31, 11: 17, 13: 14, 17: 8, 19: 7, 23: 5, 29: 2, 31: 1}

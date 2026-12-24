@@ -1,5 +1,6 @@
 import RiemannLean.File01
 import RiemannLean.Formula2
+import RiemannLean.Entire
 open RiemannLean
 #print axioms theta_inv
 #print axioms psi_inv
@@ -17,3 +18,9 @@ open RiemannLean
 #print axioms formula_two_rhs_symm
 #print axioms psi_le
 #print axioms integral_Ioc_eq_integral_Ioi_inv
+#print axioms differentiable_J
+#print axioms J_eq_integral
+#print axioms completedZeta₀_eq_J
+#print axioms formula_two_all
+#print axioms functional_equation_from_formula_two
+#print axioms xi_eq_integral

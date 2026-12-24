@@ -1,7 +1,7 @@
 # Lean formalisation: status
 
 **Summary.** One file out of about fifty has a Lean 4 counterpart: file 01 (continuation and the
-functional equation), in `lean/RiemannLean/File01.lean`. It compiles against Mathlib v4.37.1 with no
+functional equation), in `lean/RiemannLean/File01.lean` and `lean/RiemannLean/Formula2.lean`. It compiles against Mathlib v4.37.1 with no
 `sorry`, and every theorem in it depends only on Lean's three standard axioms (`propext`,
 `Classical.choice`, `Quot.sound`). **Nothing else in this repository is formally verified.**
 
@@ -17,6 +17,11 @@ proves a result by a different route, the route in the write-up remains unchecke
 | θ = 1 + 2ψ | `theta_eq` | proved here (splitting the sum over ℤ; summability by comparison with a geometric series) |
 | Equation (1): ψ(1/x) = √x·ψ(x) + (√x − 1)/2 | `psi_inv` | proved here from the two lines above |
 | Lemma 2: π^{−s/2}Γ(s/2)ζ(s) = ∫₀^∞ ψ(x)x^{s/2−1}dx for Re s > 1 | `mellin_psi` | proved here from Mathlib's term-by-term Mellin lemma (same route as the write-up) |
+| The Mellin integrand of ψ is integrable on (0, ∞) for Re s > 1 | `integrableOn_mellin_psi` | proved here (a non-integrable integrand would give integral 0, but the value Γ-factor·ζ(s) is non-zero) |
+| Substitution x → 1/x on (0, 1] | `integral_Ioc_eq_integral_Ioi_inv` | proved here from Mathlib's Mellin inversion lemma |
+| **Formula (2)** for Re s > 1: Λ(s) = 1/(s(s−1)) + ∫₁^∞ ψ(x)(x^{s/2−1} + x^{−(s+1)/2})dx | `formula_two` | proved here, **following the write-up's derivation** (split at 1, substitute, use equation (1), integrate the two pure powers) |
+| The right side of (2) is unchanged under s ↦ 1−s | `formula_two_rhs_symm` | proved here (algebra) |
+| ψ(x) ≤ e^{−πx}/(1 − e^{−π}) for x ≥ 1 | `psi_le` | proved here (comparison with a geometric series) |
 | Λ(s) = π^{−s/2}Γ(s/2)ζ(s) away from the poles of Γ(s/2) | `completed_eq` | unfolding Mathlib's definition |
 | Theorem 1: Λ(1−s) = Λ(s) | `functional_equation` | **Mathlib's theorem, restated** |
 | Simple pole at 1 with residue 1; ζ(0) = −½; ζ(−2k) = 0 | `zeta_residue_one`, `zeta_zero`, `zeta_trivial_zeros` | **Mathlib's theorems, restated** |
@@ -28,11 +33,14 @@ proves a result by a different route, the route in the write-up remains unchecke
 
 **Not formalised from file 01.**
 
-- Formula (2), the representation Λ(s) = 1/(s(s−1)) + ∫₁^∞ ψ(x)(x^{s/2−1} + x^{−(s+1)/2})dx, and the
-  write-up's own derivation of the continuation and functional equation from it (splitting the
-  integral at 1 and substituting x → 1/x). Mathlib reaches the same conclusions through a general
-  framework for such pairs of functions, so the conclusions are checked but this derivation is not.
-- The bound ψ(x) ≤ C·e^{−πx} for x ≥ 1.
+- One step of the write-up's own route to the continuation: that the integral in (2) converges for
+  every complex s and is an entire function of s, so that (2), proved in Lean only for Re s > 1,
+  *defines* the continuation and makes the functional equation visible. The ingredients are in
+  place (`formula_two`, `formula_two_rhs_symm`, `psi_le`), but holomorphy of the integral in s and the
+  identity-theorem step are not done. The continuation and functional equation themselves are
+  machine-checked through Mathlib's independent proof (`functional_equation`).
+- Consequently the write-up's derivations of ζ(0) = −½ and of the trivial zeros *from (2)* are not
+  checked; the facts themselves are (Mathlib).
 
 **Two technical remarks.**
 
@@ -42,7 +50,9 @@ proves a result by a different route, the route in the write-up remains unchecke
   integrable. `mellin_psi` therefore asserts the value of the integral; integrability is implied by
   the lemma used but is not stated separately.
 
-**What the formalisation found.** No error in the statements of file 01.
+**What the formalisation found.** No error in the statements of file 01. One thing the write-up
+skips: it splits ∫₀^∞ at 1 without saying why each piece is integrable; Lean required that
+(`integrableOn_mellin_psi` and the three integrability facts inside `formula_two`).
 
 **Reproducing.** From `lean/`: run `./setup.sh` (installs Lean, downloads the prebuilt Mathlib, about
 8 GB, and builds). `lake env lean RiemannLean/Axioms.lean` prints the axioms each theorem uses.

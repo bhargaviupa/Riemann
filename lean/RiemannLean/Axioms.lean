@@ -1,4 +1,5 @@
 import RiemannLean.File01
+import RiemannLean.Formula2
 open RiemannLean
 #print axioms theta_inv
 #print axioms psi_inv
@@ -12,3 +13,7 @@ open RiemannLean
 #print axioms xi_critical_line_real
 #print axioms xi_real_axis_real
 #print axioms xi_eq_zero_iff
+#print axioms formula_two
+#print axioms formula_two_rhs_symm
+#print axioms psi_le
+#print axioms integral_Ioc_eq_integral_Ioi_inv

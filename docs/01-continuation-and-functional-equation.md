@@ -1,5 +1,8 @@
 # 01. Continuation and the functional equation (R1–R3)
 
+**Lean.** The statements of this file, except formula (2) and its derivation, are machine-checked in
+`lean/RiemannLean/File01.lean`; several are restatements of Mathlib theorems. See `docs/LEAN.md`.
+
 **Notation.** s = σ+it, ψ(x)=Σ_{n≥1} e^{-πn²x}, θ(x)=1+2ψ(x)=Σ_{n∈Z} e^{-πn²x}, x>0.
 
 ## Lemma 1 (theta inversion)

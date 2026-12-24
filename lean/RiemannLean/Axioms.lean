@@ -1,0 +1,14 @@
+import RiemannLean.File01
+open RiemannLean
+#print axioms theta_inv
+#print axioms psi_inv
+#print axioms mellin_psi
+#print axioms completed_eq
+#print axioms functional_equation
+#print axioms xi_eq
+#print axioms xi_differentiable
+#print axioms xi_one_sub
+#print axioms xi_conj
+#print axioms xi_critical_line_real
+#print axioms xi_real_axis_real
+#print axioms xi_eq_zero_iff

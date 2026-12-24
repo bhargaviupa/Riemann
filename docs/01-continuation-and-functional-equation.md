@@ -1,8 +1,8 @@
 # 01. Continuation and the functional equation (R1–R3)
 
-**Lean.** The statements of this file are machine-checked in `lean/RiemannLean/` (formula (2) for
-Re s > 1 only); several are restatements of Mathlib theorems, and the step "the integral in (2) is
-entire" is not formalised. See `docs/LEAN.md`.
+**Lean.** The statements of this file are machine-checked in `lean/RiemannLean/`, including formula (2)
+for all s ≠ 0, 1 and the functional equation derived from it; several other statements are
+restatements of Mathlib theorems. See `docs/LEAN.md`.
 
 **Notation.** s = σ+it, ψ(x)=Σ_{n≥1} e^{-πn²x}, θ(x)=1+2ψ(x)=Σ_{n∈Z} e^{-πn²x}, x>0.
 

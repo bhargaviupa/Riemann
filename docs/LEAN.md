@@ -1,15 +1,19 @@
 # Lean formalisation: status
 
-**Summary.** One file out of about fifty has a Lean 4 counterpart: file 01 (continuation and the
-functional equation), in `lean/RiemannLean/File01.lean` and `lean/RiemannLean/Formula2.lean`. It compiles against Mathlib v4.37.1 with no
-`sorry`, and every theorem in it depends only on Lean's three standard axioms (`propext`,
-`Classical.choice`, `Quot.sound`). **Nothing else in this repository is formally verified.**
+**Summary.** Two files out of about fifty have a Lean 4 counterpart, in `lean/RiemannLean/`:
+file 01 (continuation and the functional equation) completely, and file 02 (order one and the
+Hadamard product) up to the point where Hadamard's factorisation theorem is needed. Everything
+compiles against Mathlib v4.37.1 with no `sorry`, and each of the 25 named theorems depends only on
+Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). **Nothing else in this
+repository is formally verified.**
 
 **What "formalised" means here, precisely.** Mathlib already contains the Riemann zeta function, its
 continuation and its functional equation. So for most of file 01 the Lean file *states* the claim in
 the form the write-up uses and *derives it from Mathlib's theorems*. That confirms the statements are
 true as written. It does not check the prose proofs in `docs/01-…md` line by line: where Mathlib
 proves a result by a different route, the route in the write-up remains unchecked.
+
+## File 01
 
 | Claim in file 01 | Lean name | How it is proved in Lean |
 |---|---|---|
@@ -31,16 +35,38 @@ proves a result by a different route, the route in the write-up remains unchecke
 | ξ(s̄) = conj ξ(s); ξ real on the real axis and on Re s = ½ | `xi_conj`, `xi_real_axis_real`, `xi_critical_line_real` | proved here, using Mathlib's conjugation symmetry of Λ |
 | Zeros of ξ = zeros of ζ other than the trivial ones | `xi_eq_zero_iff` | proved here |
 
-**Not formalised from file 01.**
+| The integral in (2) converges for every s and is an entire function of s | `mellinConvergent_psiTail`, `differentiable_J`, `J_eq_integral` | proved here from Mathlib's Mellin-transform lemmas, using `psi_le` |
+| **Formula (2) for every s ≠ 0, 1** | `formula_two_all` (pole-free form: `completedZeta₀_eq_J`) | proved here: `formula_two` plus the identity theorem |
+| The functional equation, derived from (2) as in the write-up | `functional_equation_from_formula_two` | proved here (the integral is symmetric) |
+| ξ(s) = ½ + ½s(s−1)·I(s), I the integral of (2) | `xi_eq_integral` | proved here |
 
-- One step of the write-up's own route to the continuation: that the integral in (2) converges for
-  every complex s and is an entire function of s, so that (2), proved in Lean only for Re s > 1,
-  *defines* the continuation and makes the functional equation visible. The ingredients are in
-  place (`formula_two`, `formula_two_rhs_symm`, `psi_le`), but holomorphy of the integral in s and the
-  identity-theorem step are not done. The continuation and functional equation themselves are
-  machine-checked through Mathlib's independent proof (`functional_equation`).
-- Consequently the write-up's derivations of ζ(0) = −½ and of the trivial zeros *from (2)* are not
-  checked; the facts themselves are (Mathlib).
+**Not formalised from file 01.** The write-up's derivations of ζ(0) = −½ and of the trivial zeros
+*from formula (2)*; the facts themselves are checked through Mathlib.
+
+**A caveat on independence.** `formula_two_all` extends (2) from Re s > 1 by the identity theorem,
+comparing with Mathlib's Λ₀, whose analyticity Mathlib proves by its own route. So the write-up's
+route is checked step by step, but the final chain still leans on Mathlib's continuation for the
+*definition* of ζ outside Re s > 1.
+
+## File 02
+
+| Claim in file 02 | Lean name | How it is proved in Lean |
+|---|---|---|
+| Lemma 3: every zero of ξ has 0 ≤ Re ≤ 1 | `xi_ne_zero_of_one_lt_re`, `xi_zero_re_mem_Icc` | proved here from Mathlib's non-vanishing of ζ for Re s > 1 and ξ(1−s) = ξ(s) |
+| x^a ≤ a^a·e^x for a, x > 0 | `rpow_le_mul_exp` | proved here |
+| Bound for the integral I(s) when Re s ≥ ½ | `norm_integral_le` | proved here |
+| **Theorem 2:** there is A with \|ξ(s)\| ≤ A·exp(4\|s\| log\|s\|) for \|s\| ≥ 2 | `xi_growth` | proved here, same plan as the write-up (bound for Re s ≥ ½, then reflect) |
+
+The Lean proof of Theorem 2 takes a shorter path than the write-up at one point: it bounds x^{σ/2}
+by (σ/2)^{σ/2}·e^x directly and never mentions the Gamma function, so the write-up's intermediate
+estimates \|I(s)\| ≤ 3π^{−σ/2}Γ(σ/2) and Γ(a) ≤ 2(2a)^a are **not** checked. The constant A is
+½ + 2c₀/(1 − e^{−π}) with c₀ = ∫₁^∞ e^{−(π−1)x}dx.
+
+**Not formalised from file 02, and why.** Hadamard's factorisation theorem is not in Mathlib
+(its file named "Hadamard" is the three-lines theorem). Everything in file 02 after Theorem 2
+depends on it: Lemma 4 (infinitely many zeros, order exactly 1), the product (3), Proposition 5
+(the value of B and of Σ Re 1/ρ), and Theorem 3 (Riemann's product formula). Formalising these
+means first formalising Hadamard factorisation (file L0-8 here), a substantial project of its own.
 
 **Two technical remarks.**
 
@@ -50,7 +76,7 @@ proves a result by a different route, the route in the write-up remains unchecke
   integrable. `mellin_psi` therefore asserts the value of the integral; integrability is implied by
   the lemma used but is not stated separately.
 
-**What the formalisation found.** No error in the statements of file 01. One thing the write-up
+**What the formalisation found.** No error in the statements of file 01 or in Lemma 3 and Theorem 2 of file 02. One thing the write-up
 skips: it splits ∫₀^∞ at 1 without saying why each piece is integrable; Lean required that
 (`integrableOn_mellin_psi` and the three integrability facts inside `formula_two`).
 

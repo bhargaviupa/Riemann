@@ -223,6 +223,9 @@ QUANTUM = dict(
  ])
 
 IDEAS = [
+ ("The one half as a damping rate, measured from the primes",
+  "The zeros of a truncated zeta function spiral into the true zeros, rotating at the zero's height and shrinking at rate one half in the variable log N. Turning this round, a signal built from the primes alone is a sum of such modes, and a standard signal-analysis method estimates the operator that advances it. Its leading eigenvalues give the first six zeros with real part within 0.003 of one half using primes up to ten million, and the estimate tightens as more primes are used. A planted fake zero with real part 0.7 is reported correctly, so the method is not built to return one half. The matrix is fitted to data and nothing forces its eigenvalues onto the circle; that they lie there is a restatement of the hypothesis, not an explanation.",
+  "numerical experiment on classical formulas; proves nothing"),
  ("Where the difficulty of the announced proof sits",
   "Rubinstein's outline, read in full, splits cleanly. A few pages of classical mathematics take three theorems, called A, B and C, to the hypothesis: a one-sided criterion, an identity that isolates the prime sum at one scale, and a cancellation of an enormous main term that is never evaluated. Eleven displayed statements from those pages were checked here on small cases and all hold. Theorems A, B and C themselves are only described, not proved, in the outline; C, a lower bound that plays the part of 'a nonzero integer is at least 1', rests on Galois representations and Euler systems and exists so far as a machine-checked proof. The outline itself lists a simpler proof as an open question.",
   "reading report on others' work; the checks test algebra and classical facts only"),

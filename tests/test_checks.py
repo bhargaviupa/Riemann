@@ -250,3 +250,12 @@ def test_rubinstein_outline_statements():
     assert rem == rhs and info == (16, 4, 4, 2)
     assert rc.cancellation() <= 1e-6
     assert rc.places_count() == (True, True, 8, 6, 5040)
+
+
+def test_prime_resonance_experiment():
+    import prime_resonance_experiment as pr
+    rec = pr.recovered_zeros(10 ** 5, count=3)
+    for (sig, t), t0 in zip(rec, pr.ZEROS):
+        assert abs(sig - 0.5) < 0.01 and abs(t - t0) < 0.01
+    sig, t = pr.control_off_line(X=10 ** 5)
+    assert abs(sig - 0.7) < 0.01 and abs(t - 27.0) < 0.02

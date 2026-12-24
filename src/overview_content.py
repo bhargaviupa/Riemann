@@ -223,6 +223,9 @@ QUANTUM = dict(
  ])
 
 IDEAS = [
+ ("A self-adjoint system from the primes, and what it needs",
+  "Gonek's model has real zeros, but tested here its phase wiggles and the companion spectrum is polluted, so it is not the phase of a self-adjoint boundary problem: with primes up to 10 the companion condition has 63 solutions between heights 100 and 160 where there should be 29. Changing only the weights on the primes to Fejer's makes the phase increase throughout, the two spectra interlace, and an explicit real symmetric matrix exists whose eigenvalues are the model's zeros, within 0.018 of the true zeros using primes up to 300 squared. The reason is that the phase's slope becomes a sum of non-negative bumps, one per zero, if the hypothesis holds; off-line zeros would force the phase to fall somewhere. This is Weil's positivity criterion read as monotonicity of a phase, not a new criterion, and it was observed in one window only.",
+  "numerical experiment with a heuristic explanation; proves nothing"),
  ("Approximations whose zeros are all on the line",
   "Gonek (2007) replaces the first N terms of zeta by finitely many prime factors, then adds the mirror image under the functional equation. The product has no zeros at all, and the sum has every zero exactly on the critical line, by a two-line argument that uses no hypothesis. In his words the Euler product keeps zeros off the rest of the strip and the functional equation puts them on the line. Checked here: with primes up to 300 the first ten zeros of the model sit within 0.002 of the true ones; with a sharp cutoff in place of his smooth weights the approach stalls at about 0.03. The step from the models to zeta itself is proved only assuming the hypothesis.",
   "reading report on a published paper, with numerical checks; proves nothing"),

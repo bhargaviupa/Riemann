@@ -275,3 +275,11 @@ def test_gonek_finite_euler_products():
     assert max(abs(x) for x in d) < 0.01
     for t, row in gk.chi_modulus_check():
         assert row[0] > 1 > row[2] and abs(row[1] - 1) < 1e-12
+
+
+def test_gonek_operator_fejer_vs_gonek():
+    import gonek_operator as go
+    r = go.build(10, 100.0, 130.0, fejer=True)
+    assert r["interlaced"] and r["min_deriv"] > 0 and r["min_weight"] > 0 and r["max_eig_error"] < 1e-9
+    r = go.build(10, 100.0, 130.0, fejer=False)
+    assert r["min_deriv"] < 0 and not r["interlaced"]

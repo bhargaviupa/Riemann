@@ -105,6 +105,55 @@ def spiral(Ns=(20, 40, 80, 160), k=1):
     return rows
 
 
+# ---- Part C: the norm (docs/O4.4) ------------------------------------------------------
+
+def mean_square_predicted(nzeros=80):
+    """Sum over all zeros of 1/|rho(rho+1)|^2, assuming RH and simple zeros (first nzeros pairs)."""
+    from mpmath import zetazero
+    tot = 0.0
+    for k in range(1, nzeros + 1):
+        t = float(zetazero(k).imag)
+        tot += 2.0 / ((0.25 + t * t) * (2.25 + t * t))
+    return tot
+
+
+def mean_square_windows(X=10 ** 7, dt=0.002, width=2.0, sigma=0.5):
+    """Mean of (remainder / x^(1+sigma))^2 over successive tau-windows of the given width."""
+    taus, g = prime_signal(X, dt=dt)
+    g = g * np.exp((0.5 - sigma) * taus)
+    n = int(width / dt)
+    return [(float(taus[i]), float(np.mean(g[i:i + n] ** 2))) for i in range(0, len(g) - n + 1, n)]
+
+
+def critical_exponent(X=10 ** 7):
+    """Exponent sigma at which the window mean squares neither grow nor decay (least squares)."""
+    w = mean_square_windows(X)
+    t = np.array([a for a, _ in w])
+    y = np.log(np.array([b for _, b in w]))
+    slope = np.polyfit(t, y, 1)[0]
+    return 0.5 + slope / 2
+
+
+def isometry_defect(X=10 ** 7, dt=0.02, L=40):
+    """Gram matrix of delayed copies of g in the mean-square inner product; how far the shift
+    is from preserving it, and the smallest eigenvalue (positivity)."""
+    _, g = prime_signal(X, dt=dt)
+    n = len(g) - L - 1
+    V = np.array([g[j:j + n] for j in range(L + 1)])
+    G = V @ V.T / n
+    defect = np.linalg.norm(G[1:, 1:] - G[:-1, :-1]) / np.linalg.norm(G[:-1, :-1])
+    return float(defect), float(np.linalg.eigvalsh(G).min()), float(G[0, 0])
+
+
+def part_c():
+    print("Part C: the mean-square norm")
+    print("  predicted from zeros (RH, simple zeros): %.4e" % mean_square_predicted())
+    for X in (10 ** 5, 10 ** 6, 10 ** 7):
+        w = mean_square_windows(X)
+        print("  X=%.0e window means: " % X + " ".join("%.3e" % b for _, b in w))
+    print("  exponent with stationary mean square, X=1e7: %.4f" % critical_exponent())
+    print("  shift isometry defect %.2e, smallest Gram eigenvalue %.2e, |g|^2 = %.4e" % isometry_defect())
+
 if __name__ == "__main__":
     print("Part A: spiral of the first zero of the truncated zeta function")
     for row in spiral():
@@ -122,3 +171,4 @@ if __name__ == "__main__":
     dev = abs(abs(lam) - 1)
     print("Shift matrix (60x60, X=1e6): %d of 60 eigenvalues within 0.001 of the unit circle; "
           "largest deviation %.2f (spurious modes)" % (int((dev < 1e-3).sum()), dev.max()))
+    part_c()

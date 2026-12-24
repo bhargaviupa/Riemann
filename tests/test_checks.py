@@ -259,3 +259,11 @@ def test_prime_resonance_experiment():
         assert abs(sig - 0.5) < 0.01 and abs(t - t0) < 0.01
     sig, t = pr.control_off_line(X=10 ** 5)
     assert abs(sig - 0.7) < 0.01 and abs(t - 27.0) < 0.02
+
+
+def test_mean_square_norm():
+    import prime_resonance_experiment as pr
+    assert abs(pr.critical_exponent(10 ** 6) - 0.5) < 0.02
+    defect, lam_min, norm2 = pr.isometry_defect(10 ** 6)
+    assert defect < 0.02 and lam_min > -1e-12
+    assert abs(norm2 / pr.mean_square_predicted(40) - 1) < 0.05

@@ -267,3 +267,11 @@ def test_mean_square_norm():
     defect, lam_min, norm2 = pr.isometry_defect(10 ** 6)
     assert defect < 0.02 and lam_min > -1e-12
     assert abs(norm2 / pr.mean_square_predicted(40) - 1) < 0.05
+
+
+def test_gonek_finite_euler_products():
+    import gonek_checks as gk
+    d = gk.zeros_near(30, count=5)
+    assert max(abs(x) for x in d) < 0.01
+    for t, row in gk.chi_modulus_check():
+        assert row[0] > 1 > row[2] and abs(row[1] - 1) < 1e-12

@@ -5,8 +5,9 @@ the product over the roots α of ξ(½+iα)=0. Hadamard proved it in 1893 (for t
 reason). Here we give the full argument, citing only the general factorization
 theorem.
 
-**Lean.** Lemma 3 and Theorem 2 are machine-checked in `lean/RiemannLean/File02.lean`. Nothing after
-Theorem 2 is: it all depends on Hadamard's factorisation, which is not in Mathlib. See `docs/LEAN.md`.
+**Lean.** Lemma 3 and Theorem 2 are machine-checked in `lean/RiemannLean/File02.lean`. The rest is not
+repeated there: Hadamard's factorisation and the product for ξ are already formalised in the public
+TauCeti library. See `docs/LEAN.md` and `docs/LEAN-MAP.md`.
 
 Notation as in file 01: s=σ+it, Λ(s)=π^{-s/2}Γ(s/2)ζ(s), ξ(s)=½s(s−1)Λ(s).
 Let ρ=β+iγ run over the zeros of ξ (= nontrivial zeros of ζ), with multiplicity.

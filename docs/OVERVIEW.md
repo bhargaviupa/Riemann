@@ -5,7 +5,7 @@
 ## Read this first
 
 - A proof of the Riemann hypothesis was announced on 20 November 2026 (Alpöge with Claude) and is reported as formally verified in Lean. This repository did not contribute to it, does not prove the hypothesis and has not checked that proof; see file P1.
-- Proofs in this repository were written and checked by the same author and have not been independently reviewed. Numerical agreement is a sanity check, not a proof. Two files of about fifty have machine-checked statements in Lean: the functional equation in full, and the growth bound for ξ; several statements are restatements of theorems already in the Mathlib library, and the Hadamard product is not formalised.
+- Proofs in this repository were written and checked by the same author and have not been independently reviewed. Numerical agreement is a sanity check, not a proof. Two files of about fifty have machine-checked statements in Lean: the functional equation in full, and the growth bound for ξ; several statements are restatements of theorems already in the Mathlib library, and a survey (docs/LEAN-MAP.md) lists which write-ups are already formalised in public libraries (about half the classical chain) and which have no formal counterpart found.
 - Timeline entries marked M are from memory and not yet checked. Entries checked against sources are listed in docs/SOURCES.md.
 - Chapters marked outline give statements and mechanisms. They are not proofs.
 

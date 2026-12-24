@@ -6,7 +6,7 @@ gap with a self-contained proof, and then see what can be extended.
 
 Honest status: a proof of the Riemann Hypothesis (RH) was **announced on 20 November 2026** (Alpöge with Claude) and is reported as formally verified in Lean. Nothing in this repository proves RH, contributed to that proof, or has checked it; see `docs/P1-alpoge-claude-proof.md`.
 
-Formal verification: file 01 and the first half of file 02 have a Lean counterpart (`lean/`, status in `docs/LEAN.md`). Everything else is unverified prose and numerical checks.
+Formal verification: file 01 and the first half of file 02 have a Lean counterpart (`lean/`, status in `docs/LEAN.md`); `docs/LEAN-MAP.md` lists which write-ups are already formalised in other public libraries and which are not. Everything else is unverified prose and numerical checks.
 Every statement carries a status tag (see `docs/00-registry.md`):
 
 | tag | meaning |

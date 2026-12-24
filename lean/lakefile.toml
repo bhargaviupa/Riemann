@@ -1,10 +1,18 @@
 name = "RiemannLean"
 defaultTargets = ["RiemannLean"]
 
+# TauCeti supplies Hadamard's factorisation theorem and the Hadamard product for the completed
+# zeta function. The revision is the one pinned by the PrimeNumberTheoremAnd project on
+# 2026-12-22; Mathlib is pinned to the revision TauCeti itself uses.
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti.git"
+rev = "6126d8b4e2adda5ea6204123aea00939e34c7212"
+
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
-rev = "v4.37.1"
+rev = "3b556f815b813d7d43e156c4ffc2c07abb413ce0"
 
 [[lean_lib]]
 name = "RiemannLean"

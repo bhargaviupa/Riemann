@@ -3,9 +3,17 @@
 **Summary.** Two files out of about fifty have a Lean 4 counterpart, in `lean/RiemannLean/`:
 file 01 (continuation and the functional equation) completely, and file 02 (order one and the
 Hadamard product) up to the point where Hadamard's factorisation theorem is needed. Everything
-compiles against Mathlib v4.37.1 with no `sorry`, and each of the 25 named theorems depends only on
+compiles with Lean 4.38.0-rc2 against the Mathlib revision pinned by TauCeti, with no `sorry`, and each of the 25 named theorems depends only on
 Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). **Nothing else in this
-repository is formally verified.**
+repository is formally verified here.** Much of the classical chain is, however, already formalised
+in other public libraries; `docs/LEAN-MAP.md` lists what was found where, and which write-ups have
+no formal counterpart anywhere we looked. Formal work in this repository is from now on aimed at
+those gaps, not at restating what exists.
+
+**Dependency.** The project requires the TauCeti library (which supplies, among much else,
+Hadamard's factorisation and the Hadamard product for ξ) so that gap-filling proofs can build on
+it. Its prebuilt cache is not downloaded; the modules actually imported are compiled from source,
+which can take an hour.
 
 **What "formalised" means here, precisely.** Mathlib already contains the Riemann zeta function, its
 continuation and its functional equation. So for most of file 01 the Lean file *states* the claim in
@@ -62,11 +70,12 @@ by (σ/2)^{σ/2}·e^x directly and never mentions the Gamma function, so the wri
 estimates \|I(s)\| ≤ 3π^{−σ/2}Γ(σ/2) and Γ(a) ≤ 2(2a)^a are **not** checked. The constant A is
 ½ + 2c₀/(1 − e^{−π}) with c₀ = ∫₁^∞ e^{−(π−1)x}dx.
 
-**Not formalised from file 02, and why.** Hadamard's factorisation theorem is not in Mathlib
-(its file named "Hadamard" is the three-lines theorem). Everything in file 02 after Theorem 2
-depends on it: Lemma 4 (infinitely many zeros, order exactly 1), the product (3), Proposition 5
-(the value of B and of Σ Re 1/ρ), and Theorem 3 (Riemann's product formula). Formalising these
-means first formalising Hadamard factorisation (file L0-8 here), a substantial project of its own.
+**The rest of file 02 exists elsewhere, and is not repeated here.** Hadamard's factorisation
+theorem is not in Mathlib, but it is in TauCeti (`TauCeti.hadamard_of_orderLE_one`), together with
+the product for ξ (`TauCeti.LFunctions.zetaEntireCompletion_hadamard`), infinitely many zeros
+(`infinite_support_zetaZeroMult`) and ξ'/ξ(1) = 1 + γ/2 − ½ log 4π (`logDeriv_riemannXi_one`).
+These were read in the TauCeti sources and its Hadamard modules compiled here without error; no
+axiom check was run on them here. Riemann's symmetric product formula (Theorem 3) was not found.
 
 **Two technical remarks.**
 

@@ -1,2 +1,11 @@
 __pycache__/
 .pytest_cache/
+# outputs written by the O7 experiment scripts (snapshots are kept in docs/O7/)
+src/o7/**/output.txt
+src/o7/**/results*.md
+src/o7/**/tables.md
+src/o7/**/run.log
+src/o7/**/*.npy
+src/o7/**/*.npz
+src/o7/**/*.pkl
+src/o7/**/cache/

@@ -1,0 +1,17 @@
+# O7 scripts
+
+Experiment O7 (`docs/O7-euler-products-along-series.md`): partial Euler products evaluated at exponents taken
+from a series converging to 1/2. Every script imports the shared harness `src/series_euler.py` and writes its
+output next to itself (ignored by git; snapshots of the reports are in `docs/O7/`). Run from the script's folder:
+`cd src/o7/<part> && python3 run.py`.
+
+| folder | part | report | runtime |
+|---|---|---|---|
+| `monotone` | real s_N, monotone series (O7.2) | `docs/O7/monotone.md` | ~10 s |
+| `oscillating` | real s_N, oscillating series, adversarial s (O7.2) | `docs/O7/oscillating.md` | ~1 min |
+| `complex` | s_N + it, minima vs zeta zeros, truncated brackets (O7.3) | `docs/O7/complex.md` | ~4 min |
+| `minloc` | minimum near gamma_1 up to 10^5 primes, raw and pole-corrected (O7.3) | `docs/O7/minimum-near-gamma1.txt` | ~2 min |
+| `search` | series families searched for small min_t abs P_N (O7.4) | `docs/O7/series-search.txt` | ~1 min |
+| `catalogue` | modified products that do vanish (O7.5) | `docs/O7/catalogue.md` | ~2 min |
+| `symmetrised` | P_N(s) + chi(s) P_N(conj s) along the series (O7.5) | `docs/O7/symmetrised.md` | ~4 min |
+| `gonek_series` | zero-tracking series from Gonek's smoothed model (O7.5) | `docs/O7/gonek-series.md` | ~3 min |

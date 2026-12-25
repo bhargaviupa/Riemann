@@ -18,3 +18,4 @@ output next to itself (ignored by git; snapshots of the reports are in `docs/O7/
 | `powers` | one prime-power term added per step, series starting from zero (O7.8) | `docs/O7/one-term-per-step.txt` | ~2 s |
 | `powers` (`alternating.py`) | the same products along alternating series started from zero (O7.8b) | `docs/O7/one-term-per-step-alternating.txt` | ~7 s |
 | `powers` (`shifted.py`) | brackets moved to 1/2: 1 + p^(1/2-s) + ... (O7.8c) | `docs/O7/one-term-per-step-shifted.txt` | ~7 s |
+| `from_above` | series converging to 1/2 from above, in all four settings (O7.9) | `docs/O7/from-above.txt` | ~20 s |

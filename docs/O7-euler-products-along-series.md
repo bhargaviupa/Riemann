@@ -280,3 +280,26 @@ A step has an exact zero if and only if s_N = ½.
   is where the ζ signal moves: |G_N(1 + 14.1347i)| = 0.206, 0.109, 0.063, 0.049 at N = 10, 50, 100, 200.
   This is the dip of O7.3, shifted by ½. On Re s = ½ the brackets stop converging, which is why the cut-off
   zeros collect there.
+
+## O7.9 Series converging to ½ from above (script `src/o7/from_above`, snapshot `O7/from-above.txt`)
+
+All partial sums are > ½: A: 1 − 1/3 − 1/9 − … (s_N = ½ + 1/(2·3^{N−1})); B: s_N = 1/X_N with
+X_N = 1 + ½ + ¼ + … → 2 (s = 1, 2/3, 4/7, 8/15, …); C: slow, s_N = ½ + 1/(2√N). Each was run in all four
+settings, with min over t of |·| at s_N + it (for (iv), t ≥ C₀; the smallest values were refined with
+40-digit arithmetic).
+
+| setting | A, step 30 | B, step 30 | C, step 30 (s = 0.591) | exact zeros? |
+|---|---|---|---|---|
+| (i) full product P_N | 0.077 at 14.141 | 0.077 at 14.141 | 0.117 at 14.133 | never (O7.1) |
+| (ii) one term per step F_N | 0.073 at 14.176 | 0.073 at 14.176 | 0.113 at 14.171 | never (zeros only on Re s = 0) |
+| (iii) moved to ½, G_N | 2·10⁻²¹ | 1·10⁻¹⁶ | 5·10⁻⁶ | only if s_N = ½ exactly |
+| (iv) symmetrised Z_N | 1.7·10⁻¹⁵ at 30.42 | 1.1·10⁻¹⁰ at 30.42 | 0.0084 at 14.136 | only if s_N = ½ exactly |
+
+* **Above is the mirror of below.** No step has an exact zero in any setting. In (i) and (ii) the minima
+  behave exactly as from below: about 0.07–0.3, with dips next to γ₁ once s_N is near ½. In (iii) and (iv)
+  the minimum shrinks in proportion to s_N − ½. Series A, a factor of 3 per step, gives 1.95·10⁻²¹ in (iii)
+  at step 30, against 1.94·10⁻²¹ for 1/3 + 1/9 + … from below.
+* **Slow approach locks onto γ₁.** With the slow series C (still 0.09 above ½ at step 30), the minimum of
+  the symmetrised model sits at 14.12–14.16 from step 7 on. That is the horizontal shadow of the zero
+  ½ + iγ₁.
+* **Real values** at s_N are all > 1 (2.0, 5.20, 11.6, 21.2, 32.3 for A in (i)).

@@ -255,3 +255,28 @@ exactly. Since every zero lies on Re s = 0, a step has an exact zero exactly whe
 * **Moving it to ½.** With brackets moved to ½ (1 + p^{½−s} + …) and the series ½ + E, which converges to ½,
   the same thing happens on Re s = ½: exact zeros at every other step, near-zeros in between. These zeros
   still belong to single primes, not to ζ.
+
+### O7.8c Brackets moved to ½ (script `src/o7/powers/shifted.py`, snapshot `O7/one-term-per-step-shifted.txt`)
+
+The same one-term-per-step order, with every bracket moved to ½:
+(1 + 2^{½−s}), (1 + 2^{½−s})(1 + 3^{½−s}), (1 + 2^{½−s} + 2^{2(½−s)})(1 + 3^{½−s}), … This is
+G_N(s) = F_N(s − ½), so every zero of every step lies exactly on Re s = ½, at ½ + 2πij/((k+1) log p).
+A step has an exact zero if and only if s_N = ½.
+
+| series | exact zeros (N ≤ 30) | min_t \|G_N(s_N + it)\| at the other steps |
+|---|---|---|
+| S1: ½ + (½ − ½ + ¼ − ¼ + …) → ½ | every odd step, on Re s = ½ (checked to ≤ 2·10⁻¹⁶) | 0.13, 0.035, 0.016, 0.0033, …, 8·10⁻¹² at step 30 |
+| S2: 1/3 + 1/9 + … from zero → ½ | none (s_N < ½ at every step) | 0.41, 0.041, 0.013, 0.0019, …, 2·10⁻²¹ at step 30 |
+| S3: 2/3 − 2/9 + … from zero → ½ | none | as S2 to within a few %, 2·10⁻²¹ at step 30 |
+
+* **What this gives.** The shift produces what was asked for. S1 lands on an exact zero with real part
+  exactly ½ at every other step. The original series S2 comes within 2·10⁻²¹ of a zero by step 30, because
+  near a zero |G_N| is proportional to |s_N − ½|, which shrinks like 3^{−N}.
+* **These are not ζ's zeros.** They are the zeros of single cut-off brackets: step 1 vanishes at
+  ½ + i(2j+1)π/log 2 = ½ + 4.532i, ½ + 13.597i, … At step 30 there are 716 of them with t ≤ 60, against
+  13 zeros of ζ. Their spacing, 0.084, accounts for how close some of them come to the γ_n.
+* **Where ζ's zeros go.** As more powers are added, each bracket tends to 1/(1 − p^{½−s}) for Re s > ½, so
+  the product tends to the Euler product of ζ(s − ½). Its zeros are at ½ + ρ = 1 + iγ, on Re s = 1, and that
+  is where the ζ signal moves: |G_N(1 + 14.1347i)| = 0.206, 0.109, 0.063, 0.049 at N = 10, 50, 100, 200.
+  This is the dip of O7.3, shifted by ½. On Re s = ½ the brackets stop converging, which is why the cut-off
+  zeros collect there.

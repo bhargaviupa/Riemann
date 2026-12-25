@@ -17,3 +17,4 @@ output next to itself (ignored by git; snapshots of the reports are in `docs/O7/
 | `gonek_series` | zero-tracking series from Gonek's smoothed model (O7.5) | `docs/O7/gonek-series.md` | ~3 min |
 | `powers` | one prime-power term added per step, series starting from zero (O7.8) | `docs/O7/one-term-per-step.txt` | ~2 s |
 | `powers` (`alternating.py`) | the same products along alternating series started from zero (O7.8b) | `docs/O7/one-term-per-step-alternating.txt` | ~7 s |
+| `powers` (`shifted.py`) | brackets moved to 1/2: 1 + p^(1/2-s) + ... (O7.8c) | `docs/O7/one-term-per-step-shifted.txt` | ~7 s |

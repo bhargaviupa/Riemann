@@ -9,3 +9,4 @@ src/o7/**/*.npy
 src/o7/**/*.npz
 src/o7/**/*.pkl
 src/o7/**/cache/
+src/o7/**/*_output.txt

@@ -234,3 +234,24 @@ positive, so there are no real zeros.
 bracket can vanish. To get zeros at every step at real part ½, the brackets must be moved there by hand:
 1 + p^{½−s} + p^{2(½−s)} + … vanishes exactly on Re s = ½, at ½ + 2πij/((k+1) log p). As in the
 catalogue of O7.5, those zeros belong to single primes, not to ζ.
+
+### O7.8b Alternating series in the one-term-per-step products (script `src/o7/powers/alternating.py`, snapshot `O7/one-term-per-step-alternating.txt`)
+
+All series start from zero (s_1 = 0). Partial sums are exact fractions where possible, so s_N = 0 is detected
+exactly. Since every zero lies on Re s = 0, a step has an exact zero exactly when s_N = 0.
+
+| series | steps with an exact zero (N ≤ 30) | min_t \|F_N\| at the other steps, p^{−s} |
+|---|---|---|
+| A: 2/3 − 2/9 + 2/27 − … → ½ | 1 | 0.07–0.20; dips near 14.1–14.4 and 21.03–21.08 |
+| B: (2/π)(1 − 1/3 + 1/5 − …) → ½ | 1 | 0.07–0.19 |
+| C: alternating harmonic/(2 ln 2) → ½ | 1 | 0.07–0.22 |
+| F: ½ − ½ + ½ − ½ + ¼ + ⅛ + … → ½ | 1, 3, 5 | 0.07–0.16 |
+| E: ½ − ½ + ¼ − ¼ + ⅛ − ⅛ + … → 0 | every odd step | shrinks with s_N: 0.13, 0.035, 0.016, 0.0033, …, 8·10⁻¹² at step 30 |
+
+* **A series that converges to ½** can return to s_N = 0 only finitely often. So it gives exact zeros at
+  finitely many steps, and from then on behaves like the monotone series.
+* **Exact zeros at every other step** come from a series whose partial sums keep returning to 0. Then the sum
+  is 0, not ½, and the zeros sit on Re s = 0, at the bracket zeros 2πj/((k+1) log p).
+* **Moving it to ½.** With brackets moved to ½ (1 + p^{½−s} + …) and the series ½ + E, which converges to ½,
+  the same thing happens on Re s = ½: exact zeros at every other step, near-zeros in between. These zeros
+  still belong to single primes, not to ζ.

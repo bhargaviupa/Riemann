@@ -16,3 +16,4 @@ output next to itself (ignored by git; snapshots of the reports are in `docs/O7/
 | `symmetrised` | P_N(s) + chi(s) P_N(conj s) along the series (O7.5) | `docs/O7/symmetrised.md` | ~4 min |
 | `gonek_series` | zero-tracking series from Gonek's smoothed model (O7.5) | `docs/O7/gonek-series.md` | ~3 min |
 | `powers` | one prime-power term added per step, series starting from zero (O7.8) | `docs/O7/one-term-per-step.txt` | ~2 s |
+| `powers` (`alternating.py`) | the same products along alternating series started from zero (O7.8b) | `docs/O7/one-term-per-step-alternating.txt` | ~7 s |

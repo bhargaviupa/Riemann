@@ -201,3 +201,36 @@ aim in two places:
 2. In Gonek's pole-corrected model one can build a series whose every partial sum is an exact zero with real
    part exactly ½, and it converges numerically to ½ + iγ_n. Its zeros are produced by the symmetrisation
    with χ, not by the series.
+
+## O7.8 One term per step (script `src/o7/powers`, snapshot `O7/one-term-per-step.txt`)
+
+Second version of the proposal: each step adds ONE prime-power term, in the order of the prime powers
+2, 3, 4, 5, 7, 8, 9, 11, 13, 16, …:
+
+  (1+2^s), (1+2^s)(1+3^s), (1+2^s+2^{2s})(1+3^s), (1+2^s+2^{2s})(1+3^s)(1+5^s), …
+
+The exponent at step N is the partial sum of a series that starts from zero: s_1 = 0, s_2 = a_1,
+s_3 = a_1 + a_2, … Both signs p^{s} (as written) and p^{−s} (the zeta form) were run.
+
+**Where the zeros are (proved).** Each bracket is a finite geometric sum 1 + x + … + x^k with
+x = p^{±s}. It vanishes exactly when x^{k+1} = 1 and x ≠ 1. That forces |x| = 1, i.e. Re s = 0, at
+s = 2πij/((k+1) log p) with (k+1) ∤ j. So **every zero of every step lies on Re s = 0**, for either
+sign, and a step has a zero at real part s_N only if s_N = 0. Off that line,
+|1 + x + … + x^k| ≥ |1 − r^{k+1}|/(1 + r) with r = p^{±σ}, which is positive. For real s every term is
+positive, so there are no real zeros.
+
+**With 1/3 + 1/9 + … started from zero:**
+* **Step 1** is at s = 0. There 1 + 2^{it} vanishes at t = (2j+1)π/log 2 = 4.532, 13.597, 22.662, …: a
+  genuine zero, exact to 10⁻³⁰.
+* **From step 2 on**, s_N > 0 and there are no zeros. For p^{−s}, min_t |F_N(s_N + it)| over t ≤ 60 lies
+  between 0.07 and 0.18 up to step 30. The floor falls from 0.063 to 0.0046. As in O7.3, from about step 9
+  the deepest dips sit near 14.1–14.4 and 21.03–21.08.
+* **Real values** grow for both signs. For p^{−s} they are 2.0, 3.04, 3.67, 5.18, …, 254 at step 30,
+  smaller than the full product of O7.2 because the brackets are cut. For p^{s} they reach 5·10¹⁸.
+* **The zeros crowd the imaginary axis** as terms are added: 7 with t ≤ 60 at step 1, 716 at step 30. Some
+  lie close to the zeta ordinates, but the mean spacing is 0.084 at step 30, so that is what chance gives.
+
+**Reading.** Re s = 0 is where each geometric series stops converging, and that is the only place a cut
+bracket can vanish. To get zeros at every step at real part ½, the brackets must be moved there by hand:
+1 + p^{½−s} + p^{2(½−s)} + … vanishes exactly on Re s = ½, at ½ + 2πij/((k+1) log p). As in the
+catalogue of O7.5, those zeros belong to single primes, not to ζ.

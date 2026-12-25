@@ -15,3 +15,4 @@ output next to itself (ignored by git; snapshots of the reports are in `docs/O7/
 | `catalogue` | modified products that do vanish (O7.5) | `docs/O7/catalogue.md` | ~2 min |
 | `symmetrised` | P_N(s) + chi(s) P_N(conj s) along the series (O7.5) | `docs/O7/symmetrised.md` | ~4 min |
 | `gonek_series` | zero-tracking series from Gonek's smoothed model (O7.5) | `docs/O7/gonek-series.md` | ~3 min |
+| `powers` | one prime-power term added per step, series starting from zero (O7.8) | `docs/O7/one-term-per-step.txt` | ~2 s |

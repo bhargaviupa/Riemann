@@ -303,3 +303,35 @@ settings, with min over t of |·| at s_N + it (for (iv), t ≥ C₀; the smalles
   the symmetrised model sits at 14.12–14.16 from step 7 on. That is the horizontal shadow of the zero
   ½ + iγ₁.
 * **Real values** at s_N are all > 1 (2.0, 5.20, 11.6, 21.2, 32.3 for A in (i)).
+
+## O7.10 Series oscillating around ½ from both sides (script `src/o7/oscillate`, snapshot `O7/oscillate.txt`)
+
+Four series whose partial sums fall above and below ½ in turn, run in the four settings of O7.9:
+
+* **O1:** 2/3 − 2/9 + 2/27 − …; the gap shrinks by a factor of 3 per step.
+* **O2:** (2/π)(1 − 1/3 + 1/5 − …); the gap is about 1/(πN).
+* **O3:** s_N = ½ + (−1)^N/(2√N); very slow, with s_1 = 0.
+* **O4:** ½ + ½ − ½ − ¼ + ¼ + ⅛ − ⅛ − …; the partial sums are ½, 1, ½, ¼, ½, ⅝, ½, 7/16, …, alternately above
+  and below at even steps and exactly ½ at every odd step.
+
+Min over t at step 30 (for O4 also the odd steps):
+
+| series | (i) full product | (ii) one term per step | (iii) moved to ½ | (iv) symmetrised |
+|---|---|---|---|---|
+| O1, step 30 (below) | 0.077 at 14.141 | 0.073 | 6·10⁻²² | 5.6·10⁻¹⁶ |
+| O2, step 30 (below) | 0.075 at 14.142 | 0.071 | 2·10⁻⁹ | 3.2·10⁻⁴ at 14.136 |
+| O3, step 30 (above) / 29 (below) | 0.117 / 0.029 | 0.113 / 0.039 | 5·10⁻⁶ / 0.007 | 0.0084 / 0.0038, both at 14.14–14.15 |
+| O4, every odd step (s = ½) | 0.08–0.59 | 0.08–0.29 | exact zeros (bracket zeros) | **exact zeros near γ₁**: 14.140, 14.033, 14.211, 14.155, 14.139 at N = 1, 3, 5, 7, 9; 14.118, 14.137, 14.149 at N = 15, 25, 29 (|Z| ≤ 2·10⁻³⁷) |
+| O4, even steps | 0.08–0.50 | 0.07–0.34 | shrinking with the gap: 0.13 … 8·10⁻¹² | shrinking with the gap: 0.17 … 7·10⁻⁶ |
+
+* **Exact zeros come only from s_N landing on the zero line.** In (iii) and (iv) that line is Re s = ½;
+  in (ii) it is Re s = 0 (O3 at step 1, s = 0). Oscillating does not create zeros. A step on either side
+  is a near-miss that shrinks with |s_N − ½|, as in O7.9.
+* **Below is not the same as above in (i) and (ii).** A smaller real part lowers the floor
+  ∏1/(1 + p^{−σ}). So for O3 the below-side steps give smaller values (0.03 at s = 0.41) than the
+  above-side steps (0.12 at s = 0.59), but they are not zeros.
+* **O4 in the symmetrised model** is the closest any series has come to the original aim. A series
+  oscillating around ½ lands on an exact zero with real part exactly ½ at every other step, at heights
+  14.03–14.21, within 0.1 of γ₁. Two caveats: the zero and the ½ come from the χ-symmetrisation (O7.5),
+  and the sharp-product zeros drift away from γ₁ again beyond about 100 primes (O7.5,
+  `O7/symmetrised.md`).
